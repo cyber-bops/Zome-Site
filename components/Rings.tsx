@@ -2,33 +2,40 @@
 
 import { useEffect, useRef } from 'react'
 import { MARK, clamp, drawRings, glide, reducedMotion, smooth, type Ring } from '@/lib/rings'
+import type { Rings3D } from '@/lib/rings3d'
 
 // The rings behind the home page. In the hero the mark sits large; through the stage
 // (#stage) it opens up and lights one ring at a time, and the matching pane shows.
 // Every value glides toward where the scroll says it should be, so nothing jumps;
-// drawing stops when the rings are gone or the tab is hidden.
+// drawing stops when the rings are gone or the tab is hidden. Where WebGL is there,
+// the rings are real 3D chrome (three.js, loaded after the page); otherwise, or for
+// anyone who asks for less motion, the flat drawing stands in.
 export function Rings() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const cv = ref.current
     const stage = document.getElementById('stage')
     if (!cv || !stage) return
-    const ctx = cv.getContext('2d')
-    if (!ctx) return
     const reduce = reducedMotion()
+    let ctx: CanvasRenderingContext2D | null = null
+    let gl: Rings3D | null = null
+    let gone = false, none = false
     const panes = [...document.querySelectorAll<HTMLElement>('.pane')]
     const fill = document.getElementById('fill')
     let W = 0, H = 0, narrow = false
     const size = () => {
       W = innerWidth; H = innerHeight; narrow = W < 860
+      if (gl) { gl.resize(W, H); return }
+      if (!ctx) return
       const d = Math.min(devicePixelRatio || 1, narrow ? 1.75 : 2)
       cv.width = Math.round(W * d); cv.height = Math.round(H * d)
       ctx.setTransform(d, 0, 0, d, 0, 0)
     }
-    size()
+    W = innerWidth; H = innerHeight; narrow = W < 860
+    const flat = () => { ctx = cv.getContext('2d'); none = !ctx; size(); wake() }
 
     const s = { cx: 0, cy: 0, spread: 0, scale: 1, a: [1, 1, 1], f: [0, 0, 0], ready: false }
-    let lit = -1, raf = 0, last = 0, idle = 0
+    let lit = -1, raf = 0, last = 0, idle = 0, wasVisible = false
 
     const frame = (now: number) => {
       raf = 0
@@ -61,7 +68,8 @@ export function Rings() {
         if (Math.abs(wantA - s.a[i]) > .005) moving = true
       }
 
-      ctx.clearRect(0, 0, W, H)
+      if (!ctx && !gl) { if (!none) raf = requestAnimationFrame(frame); return } // the 3D drawing is still loading
+      ctx?.clearRect(0, 0, W, H)
       const visible = Math.max(...s.a) > .01
       if (visible) {
         const rings: Ring[] = MARK.map((m, i) => ({
@@ -72,8 +80,10 @@ export function Rings() {
           scale: 1 + s.f[i] * .07,
           alpha: s.a[i],
         }))
-        drawRings(ctx, s.cx, s.cy, S * s.scale, rings, { steps: narrow ? 22 : 40, shadow: !narrow })
-      }
+        if (gl) gl.render(s.cx, s.cy, S * s.scale, rings, t)
+        else if (ctx) drawRings(ctx, s.cx, s.cy, S * s.scale, rings, { steps: narrow ? 22 : 40, shadow: !narrow })
+      } else if (gl && wasVisible) gl.render(s.cx, s.cy, S * s.scale, [], t)
+      wasVisible = visible
       // Keep going while the rings are on screen (they breathe) or still settling.
       idle = visible || moving ? 0 : idle + 1
       if (!reduce && !document.hidden && idle < 2) raf = requestAnimationFrame(frame)
@@ -84,7 +94,15 @@ export function Rings() {
     addEventListener('resize', onResize)
     document.addEventListener('visibilitychange', wake)
     wake()
+    if (reduce) flat()
+    else import('@/lib/rings3d').then(m => {
+      if (gone) return
+      if (!m.canRender3D()) return flat()
+      try { gl = m.createRings3D(cv, narrow); size(); wake() } catch { gl = null; flat() }
+    }, flat)
     return () => {
+      gone = true
+      gl?.dispose()
       cancelAnimationFrame(raf)
       removeEventListener('scroll', wake)
       removeEventListener('resize', onResize)
