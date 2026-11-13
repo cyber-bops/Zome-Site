@@ -188,41 +188,60 @@ main { position: relative; z-index: 1; }
 .printer > * { min-width: 0; }
 .printer .lead { margin: 20px 0 26px; }
 @media (min-width: 860px) { .printer { grid-template-columns: 1fr 1fr; gap: 80px; } }
-.printer-slot { --p: 0; --rx: 12deg; --ry: -14deg; position: relative; width: 100%; max-width: 400px; justify-self: center; perspective: 1400px; padding: 10px 6px 34px; }
+.printer-slot { --p: 0; --mx: 0; --my: 0; --rx: 12deg; --ry: -14deg; position: relative; width: 100%; max-width: 400px; justify-self: center; perspective: 1400px; padding: 10px 6px 34px; }
 @media (min-width: 860px) { .printer-slot { --rx: 18deg; --ry: -20deg; max-width: 420px; } }
-.scene { position: relative; transform-style: preserve-3d; transform: rotateX(calc(var(--rx) * (1 - var(--p) * .7))) rotateY(calc(var(--ry) * (1 - var(--p) * .78))) rotateZ(calc(-2deg * (1 - var(--p)))); transform-origin: 50% 100%; will-change: transform; }
+.scene { position: relative; transform-style: preserve-3d; transform: rotateX(calc(var(--rx) * (1 - var(--p) * .7) - var(--my) * 6deg)) rotateY(calc(var(--ry) * (1 - var(--p) * .78) + var(--mx) * 9deg)) rotateZ(calc(-2deg * (1 - var(--p)))); transform-origin: 50% 100%; will-change: transform; }
 .feed { position: relative; z-index: 4; margin: 0 26px -10px; overflow: hidden; padding-top: 12px; }
-.receipt { position: relative; color: #2A2D33; font-family: var(--f-mono); font-size: 12px; padding: 24px 18px 28px; transform: translate3d(0, calc((1 - var(--p)) * 100%), 0); will-change: transform;
+/* Where the paper leaves the slot, the lid's lip throws a shadow on it. */
+.feed::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(0deg, rgba(10,12,16,.38), rgba(10,12,16,.12) 40%, rgba(10,12,16,0)); pointer-events: none; }
+.thump .feed { animation: thump .5s cubic-bezier(.3,1.5,.5,1); }
+@keyframes thump { 22% { transform: translateY(3px) scaleX(.994); } }
+.receipt { position: relative; color: #24272D; font-family: var(--f-mono); font-size: 12px; padding: 26px 18px 28px; transform: translate3d(0, calc((1 - var(--p)) * 100%), 0); will-change: transform;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.05), rgba(0,0,0,0) 6%, rgba(0,0,0,0) 94%, rgba(0,0,0,.06)),
-    linear-gradient(0deg, rgba(0,0,0,.16), rgba(0,0,0,0) 22px),
+    /* the paper bows a little, so its middle catches the light and its edges fall away */
+    linear-gradient(90deg, rgba(20,22,28,.10) 0, rgba(20,22,28,0) 8%, rgba(255,255,255,.32) 34%, rgba(255,255,255,0) 60%, rgba(20,22,28,0) 86%, rgba(20,22,28,.11) 100%),
+    /* the top still curls from the roll */
+    linear-gradient(180deg, rgba(20,22,28,.09) 0, rgba(255,255,255,.6) 9px, rgba(255,255,255,0) 30px, rgba(20,22,28,.035) 44px, rgba(20,22,28,0) 72px),
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"),
     var(--paper);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 18px 30px -18px rgba(21,23,26,.35); text-shadow: 0 0 .4px rgba(42,45,51,.5); }
-@media (min-width: 420px) { .receipt { font-size: 12.5px; padding: 26px 22px 30px; } }
-.receipt::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50px; background: linear-gradient(0deg, rgba(255,255,255,0), rgba(255,255,255,.4) 60%, rgba(0,0,0,.05)); pointer-events: none; }
-.receipt .zig { position: absolute; left: 0; right: 0; top: -9px; height: 10px; background: linear-gradient(-135deg, transparent 6px, var(--paper) 0) 0 0 / 12px 10px repeat-x, linear-gradient(135deg, transparent 6px, var(--paper) 0) 0 0 / 12px 10px repeat-x; }
-.receipt .rh { text-align: center; display: grid; gap: 2px; padding-bottom: 14px; border-bottom: 1.5px dashed #D8D9D3; font-size: 10.5px; color: #6A707A; }
-.receipt .rh b { font-family: var(--f-text); font-size: 18px; letter-spacing: -.02em; color: var(--ink); }
-.receipt .rl { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dotted #E1E2DC; }
-.receipt .rl span:first-child { color: #555A63; }
-.receipt .rl span:last-child, .receipt .tot span:last-child { white-space: nowrap; }
+  box-shadow: inset 1px 0 0 rgba(255,255,255,.8), inset -1px 0 0 rgba(0,0,0,.05), 0 18px 30px -18px rgba(21,23,26,.4); text-shadow: 0 0 .5px rgba(36,39,45,.55); }
+@media (min-width: 420px) { .receipt { font-size: 12.5px; padding: 28px 22px 30px; } }
+/* Thermal paper has a sheen: a soft band of light that follows the pointer and the feed. */
+.receipt .gloss { position: absolute; inset: 0; pointer-events: none; z-index: 2; background: linear-gradient(104deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.55) 48%, rgba(255,255,255,0) 58%) no-repeat; background-size: 260% 100%; background-position: calc(50% + var(--mx) * 40% + (1 - var(--p)) * 60%) 0; mix-blend-mode: soft-light; opacity: .9; }
+.receipt .zig { position: absolute; left: 0; right: 0; top: -9px; height: 10px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='10' preserveAspectRatio='none'><path fill='%23FBFBF8' d='M0 10V4l6-3 5 4 6-3 5 4 7-5 6 3 5-2 7 4 6-5 5 4 7-2 6 3 6-5 7 3 6-2 6 4 7-4 6 3 6-4 6 3 7-2 6 3 6-1v6z'/></svg>") 0 0 / 140px 10px repeat-x; filter: drop-shadow(0 -1px 0 rgba(0,0,0,.04)); }
+.receipt .rh { text-align: center; display: grid; gap: 2px; padding-bottom: 14px; border-bottom: 1.5px dashed #D3D4CD; font-size: 10.5px; color: #686E78; letter-spacing: .04em; }
+.receipt .rh b { font-family: var(--f-text); font-size: 18px; letter-spacing: -.02em; color: var(--ink); margin-bottom: 4px; }
+.receipt .rl { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dotted #DEDFD8; }
+.receipt .rl span:first-child { color: #50555E; }
+.receipt .rl span:last-child, .receipt .tot span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .receipt .rl.in span { color: var(--green); }
-.receipt .tot { display: flex; justify-content: space-between; padding: 14px 0 8px; font-size: 14.5px; font-weight: 500; border-top: 1.5px dashed #D8D9D3; margin-top: 10px; }
-.receipt .rf { color: #6A707A; font-size: 11px; padding-top: 2px; }
-.receipt .bars { height: 32px; margin-top: 14px; background: repeating-linear-gradient(90deg, #15171A 0 2px, transparent 2px 4px, #15171A 4px 5px, transparent 5px 8px, #15171A 8px 11px, transparent 11px 12px); }
-.stamp { position: absolute; right: 14px; bottom: 54px; font-family: var(--f-mono); font-weight: 500; font-size: 20px; letter-spacing: .14em; color: var(--green); border: 3px solid var(--green); border-radius: 8px; padding: 3px 12px; transform: rotate(-12deg) scale(2.4); opacity: 0; mix-blend-mode: multiply; transition: transform .35s cubic-bezier(.2,1.6,.4,1), opacity .2s; }
-.stamped .stamp { transform: rotate(-12deg) scale(1); opacity: .85; }
-.machine { position: relative; z-index: 5; height: 92px; }
-.machine .mouth { position: absolute; z-index: 2; left: 22px; right: 22px; top: 3px; height: 8px; border-radius: 8px; background: #050607; box-shadow: inset 0 2px 3px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.08); }
-.machine .lid { position: absolute; left: 0; right: 0; top: 0; height: 46px; border-radius: 18px 18px 6px 6px; background: linear-gradient(180deg, #4A4E57 0%, #2B2E34 55%, #1E2025 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.4); }
-.machine .lid::after { content: ""; position: absolute; left: 14%; right: 14%; top: 16px; height: 10px; border-radius: 10px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent); filter: blur(2px); }
-.machine .face { position: absolute; left: 0; right: 0; top: 44px; height: 40px; border-radius: 4px 4px 14px 14px; background: linear-gradient(180deg, #23262C, #121317); box-shadow: 0 24px 40px -14px rgba(10,12,16,.55), 0 8px 14px -6px rgba(10,12,16,.4), inset 0 1px 0 rgba(255,255,255,.06); display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+.receipt .tot { display: flex; justify-content: space-between; padding: 14px 0 8px; font-size: 14.5px; font-weight: 500; border-top: 1.5px dashed #D3D4CD; margin-top: 10px; }
+.receipt .tot span:last-child { font-size: 16px; }
+.receipt .rf { color: #686E78; font-size: 11px; padding-top: 2px; }
+.receipt .bars { height: 32px; margin-top: 14px; opacity: .92; background: repeating-linear-gradient(90deg, #15171A 0 2px, transparent 2px 4px, #15171A 4px 5px, transparent 5px 8px, #15171A 8px 11px, transparent 11px 12px, #15171A 12px 13px, transparent 13px 15px); }
+/* The stamp: inked, not drawn. A noise mask leaves the gaps a rubber stamp leaves. */
+.stamp { position: absolute; z-index: 3; right: 14px; bottom: 54px; font-family: var(--f-mono); font-weight: 600; font-size: 20px; letter-spacing: .16em; color: var(--green); border: 3px solid var(--green); border-radius: 9px; padding: 4px 13px 3px; box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3.5px var(--green); transform: rotate(-12deg) scale(2.4); opacity: 0; mix-blend-mode: multiply; transition: transform .38s cubic-bezier(.2,1.6,.4,1), opacity .18s;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 0 0 0 2.35'/></filter><rect width='140' height='140' filter='url(%23f)'/></svg>"); mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 0 0 0 2.35'/></filter><rect width='140' height='140' filter='url(%23f)'/></svg>"); -webkit-mask-size: 140px; mask-size: 140px; }
+.stamped .stamp { transform: rotate(-12deg) scale(1); opacity: .88; }
+.machine { position: relative; z-index: 5; height: 96px; }
+.machine .lid { position: absolute; left: 0; right: 0; top: 0; height: 46px; border-radius: 18px 18px 6px 6px;
+  background: radial-gradient(120% 110% at calc(50% + var(--mx, 0) * 35%) -10%, rgba(255,255,255,.2), rgba(255,255,255,0) 55%), linear-gradient(180deg, #50545E 0%, #2E3138 50%, #1C1E23 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 1px 0 0 rgba(255,255,255,.06), inset -1px 0 0 rgba(255,255,255,.06), inset 0 -1px 0 rgba(0,0,0,.45); }
+.machine .lid::after { content: ""; position: absolute; left: calc(16% + var(--mx, 0) * 10%); right: calc(16% - var(--mx, 0) * 10%); top: 20px; height: 9px; border-radius: 10px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); filter: blur(2px); }
+.machine .mouth { position: absolute; z-index: 2; left: 22px; right: 22px; top: 3px; height: 8px; border-radius: 8px; background: #040506; box-shadow: inset 0 2px 3px rgba(0,0,0,.95), inset 0 -2px 4px rgba(59,224,122,.12), 0 1px 0 rgba(255,255,255,.1); }
+/* The tear bar: a strip of brushed steel with teeth, just below the slot. */
+.machine .cutter { position: absolute; left: 26px; right: 26px; top: 11px; height: 4px; border-radius: 1px; background: linear-gradient(180deg, #E4E7EC, #9298A3 60%, #5D626C); box-shadow: 0 1px 1px rgba(0,0,0,.5);
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 2px no-repeat, repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 3px) 0 2px / 100% 2px no-repeat; mask: linear-gradient(#000 0 0) 0 0 / 100% 2px no-repeat, repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 3px) 0 2px / 100% 2px no-repeat; }
+.machine .screw { position: absolute; top: 28px; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6B707A, #1A1C20 70%); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+.machine .screw.l { left: 14px; } .machine .screw.r { right: 14px; }
+.machine .face { position: absolute; left: 0; right: 0; top: 44px; height: 42px; border-radius: 4px 4px 14px 14px; background: linear-gradient(180deg, #262930, #15161A 70%, #0E0F12); box-shadow: 0 24px 40px -14px rgba(10,12,16,.55), 0 8px 14px -6px rgba(10,12,16,.4), inset 0 1px 0 rgba(255,255,255,.07), inset 0 -2px 0 rgba(0,0,0,.4); display: flex; align-items: center; gap: 10px; padding: 0 18px; }
 .machine .led { width: 6px; height: 6px; border-radius: 50%; background: #3BE07A; box-shadow: 0 0 8px #3BE07A, 0 0 2px #3BE07A; animation: led 2.4s ease-in-out infinite; }
 @keyframes led { 50% { opacity: .45; } }
-.machine .brand { font-family: var(--f-mono); font-size: 9px; letter-spacing: .3em; color: #6C717C; }
-.machine .vent { margin-left: auto; width: 54px; height: 10px; background: repeating-linear-gradient(90deg, #0B0C0F 0 2px, #2A2D33 2px 5px); border-radius: 3px; }
-.floor { position: absolute; left: 0; right: 0; bottom: 8px; height: 56px; border-radius: 50%; background: radial-gradient(closest-side, rgba(21,23,26,.22), rgba(21,23,26,0)); filter: blur(8px); transform: scaleY(calc(.5 + var(--p) * .5)); opacity: calc(.4 + var(--p) * .6); }
+.machine .brand { font-family: var(--f-mono); font-size: 9px; letter-spacing: .3em; color: #6C717C; text-shadow: 0 -1px 0 rgba(0,0,0,.6); }
+.machine .vent { margin-left: auto; width: 54px; height: 10px; background: repeating-linear-gradient(90deg, #08090B 0 2px, #2C2F36 2px 5px); border-radius: 3px; box-shadow: inset 0 1px 2px rgba(0,0,0,.7); }
+.machine .leg { position: absolute; bottom: 4px; width: 38px; height: 8px; border-radius: 0 0 6px 6px; background: linear-gradient(180deg, #0D0E10, #1B1D21); }
+.machine .leg.l { left: 22px; } .machine .leg.r { right: 22px; }
+.floor { position: absolute; left: 0; right: 0; bottom: 8px; height: 56px; border-radius: 50%; background: radial-gradient(closest-side, rgba(21,23,26,.26), rgba(21,23,26,0)); filter: blur(8px); transform: translateX(calc(var(--mx) * -10px)) scaleY(calc(.5 + var(--p) * .5)); opacity: calc(.4 + var(--p) * .6); }
 
 /* ── Dark band ── */
 .dark { background: var(--night); color: #F2F3F5; margin-top: clamp(84px, 14vw, 160px); position: relative; overflow: hidden; }
