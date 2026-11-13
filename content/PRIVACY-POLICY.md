@@ -18,7 +18,7 @@ controller for everything described here.
   ever sees it.
 - **We keep what Care Purse and Care Fund need, and what the law asks of money
   services.** Nothing more.
-- **You can delete your account from the app in two taps, and ask us for a
+- **You can have your account deleted, and ask us for a
   copy of everything at any time.** Deletion is immediate; protected backup
   copies are gone within 35 days. Financial records the law
   requires are kept, locked away, as §7 says.
@@ -51,7 +51,7 @@ clinics, pharmacies and labs, and Care Fund lets family and friends help with a
 big bill. Doing that means holding details about you and your money, and
 checking who you are, as the law requires of money services. We hold what the
 product and the law need, we never sell it, no advertiser ever sees it, and
-you can delete your account from the app in one action.
+you can have your account deleted whenever you choose.
 
 **Zome does not read health data from your phone.** It does not connect to
 Apple Health or Health Connect, and it does not track your activity, sleep or
@@ -158,7 +158,7 @@ condition on top of it.
 | BVN, NIN, selfie and phone checks; large givers' details | Legal obligation (anti-money-laundering rules) | Not Health Data |
 | Sign-in notices and abuse prevention | Legitimate interests — keeping your account and money safe | Not Health Data |
 | Fault reporting | Legitimate interests — knowing when the product is broken | Not Health Data; see §6 |
-| Usage analytics | Legitimate interests — knowing which parts of Zome are used | Not Health Data; see §6. **You can turn it off in Settings → Privacy.** |
+| Usage analytics | Legitimate interests — knowing which parts of Zome are used | Not Health Data; see §6 |
 
 ### 4.1 Decisions made by rules
 
@@ -218,8 +218,7 @@ than by name:
 happen in the app — a screen opened, a step finished — written into the app's
 source in one file. It carries no name, no email and no amounts, and is not
 linked to your account: events are counted and never gathered into a person.
-**You can turn it off at any time in Settings → Privacy**, and turning it off
-stops it on your phone immediately.
+The web app runs none.
 
 **We do not sell your data. We do not share it with advertisers, insurers,
 employers or data brokers. There is no arrangement under which anybody pays us
@@ -290,8 +289,8 @@ and would tell an attacker more than it tells you.
 You have the right to see what we hold about you, correct it, have it deleted,
 restrict or object to how it is used, take it elsewhere, and withdraw consent.
 
-**Deletion is in the app.** In the iPhone or Android app: Settings → Account →
-Delete account. It removes your sign-in, sessions, devices, profile and next
+**Deleting your account.** Write to **privacy@myzome.app** from the email
+address on your account. Once we have confirmed it is you, deletion removes your sign-in, sessions, devices, profile and next
 of kin all at once, and keeps only the financial records §7
 describes. It cannot be undone and there is no grace period. Copies of the
 deleted data stay in our protected backups for up to 35 days and are then

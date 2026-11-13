@@ -26,7 +26,7 @@ word carries that meaning wherever it appears with a capital letter:
 | **Care Fund** | A page where someone raises money from others for a patient's medical care, described in §5. |
 | **Content** | Anything you enter into Zome, including what you write on a Care Fund and the notes you add to payments. |
 | **Provider**, **we**, **us**, **our** | Zome Lab Technology Ltd, a company registered in Nigeria under number RC 9907281, of Lagos, Nigeria. |
-| **Services** | The Zome apps for iPhone and Android, the web app at app.myzome.app, the website at myzome.app, and any related service we provide. |
+| **Services** | The web app at app.myzome.app, the website at myzome.app, and any related service we provide. |
 | **you**, **your** | The individual who has accepted this Agreement, whether or not they hold an Account. |
 
 **1.1** Headings are for convenience and do not affect interpretation.
@@ -226,8 +226,8 @@ What we collect and why is in the [Privacy Policy](PRIVACY-POLICY.md), which
 forms part of these terms.
 
 In short: we hold your data to run Zome for you, we never sell it, and no
-advertiser ever sees it. You can delete your account from the iPhone or
-Android app (Settings → Account → Delete account), subject to what §4 says
+advertiser ever sees it. You can have your account deleted by writing to
+privacy@myzome.app, subject to what §4 says
 about Care Purse records, and you can ask us for a copy of everything we hold
 about you.
 
@@ -294,10 +294,9 @@ something goes wrong with it.
 tell you in the app before it takes effect. Carrying on using Zome after that is
 how you accept the change; if you would rather not, delete your account.
 
-**Leaving.** Delete your account in the iPhone or Android app: Settings →
-Account → Delete account. It takes two taps and a check that it is you, and it
-happens immediately once Care Purse is empty (§4). We do not ask you to email
-anybody, and we will never make leaving harder than joining was.
+**Leaving.** Write to privacy@myzome.app from the email address on your
+account. Once we have confirmed it is you, your account is deleted, as soon as
+Care Purse is empty (§4). We will never make leaving harder than joining was.
 
 **What deletion does not reach**, said here because knowing afterwards
 is too late:
