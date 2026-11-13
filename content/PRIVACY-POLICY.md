@@ -19,12 +19,12 @@ controller for everything described here.
   ever sees it.
 - **A language model writes the wording of your plan and measures nothing.** It
   never sees your name or your email.
-- **You can take everything with you, or delete all of it, from inside the app**,
-  in two taps. Deletion is immediate; encrypted backups hold a copy for up to
-  35 days, then that goes too.
+- **You can delete all of it from the app in two taps, and ask us for a copy
+  of everything at any time.** Deletion is immediate; encrypted backups hold a
+  copy for up to 35 days, then that goes too.
 - **You must be 18.**
 
-The rest of this document is the detail behind those five lines.
+The rest of this document is the detail behind those lines.
 
 ---
 
@@ -36,8 +36,8 @@ two documents cannot drift apart on what they mean.
 
 | Term | Meaning |
 |---|---|
-| **Apple Health Data** | The categories of health data listed in §3.2, read from Apple Health on your device only after you permit each category. |
-| **Health Data** | Data concerning your physical or mental health. Under the NDPA this is *sensitive personal data*. It includes Apple Health Data, your assessment answers and your Profile. |
+| **Phone Health Data** | The categories of health data listed in §3.2, read from Apple Health on an iPhone or Health Connect on Android, only after you permit each category. |
+| **Health Data** | Data concerning your physical or mental health. Under the NDPA this is *sensitive personal data*. It includes Phone Health Data, your assessment answers and your Profile. |
 | **Personal Data** | Any information relating to you as an identified or identifiable person. |
 | **Plan** | The Proactive Path generated for you: a sequence of daily goals over a defined period. |
 | **Process** | Anything done with Personal Data, including collecting, storing, using, sharing and deleting it. |
@@ -55,7 +55,7 @@ sleep, what you eat, how you are feeling — and turns it into a plan for the ne
 28 days. Doing that means holding data about your health, which is the most
 strongly protected category of personal data there is. We hold as little of it
 as the product needs, we never sell it, no advertiser or insurer ever sees it,
-and you can delete all of it from inside the app in one action.
+and you can delete all of it from the app in one action.
 
 **Zome is not a medical device and does not diagnose anything.** See the Terms
 of Service.
@@ -83,12 +83,18 @@ Nigeria Data Protection Act 2023.
 | Your BVN, and your NIN *(only if you give it)*: we check them against the official record, then keep them encrypted, readable only by our servers, so we can match your selfie and open your Care Purse with our licensed partners without asking again. We show you the record to confirm it is you; once you do, the name on it becomes your name on Zome, and we keep your age band (such as 25 to 34) and that you are 18 or over. We do not keep the record's photo, its phone number or its date of birth | To confirm you are who you say, as the law requires of money services, and to confirm you are 18 or over | Our database |
 | A selfie *(only if you take one)*: sent to our identity partner to check it shows one live face and matches the photo on your BVN or NIN record. We do not keep the photo, only that it matched and how closely | To confirm you are who you say | Not kept |
 | Your next of kin *(only if you add one)*: their name, how they're related to you, and their phone number | So we can reach someone about your account and your Care Purse if we can't reach you | Our database |
+| Signing in with Apple or Google *(only if you choose to)*: the email address, and the name if they share it, that Apple or Google confirms to us | So you can sign in with that account | Our database |
+| The phones and browsers you have signed in on: a random key each one keeps, the name it gives itself (such as "Safari on iPhone") and when it was last used | So we can ask for an email code the first time you sign in somewhere new, and tell you when someone signs in | Our database |
+| A notification token from your phone *(only if you allow notifications)* | To send you notifications | Our database |
+| Payments you make: who you paid (a business on Zome, or a bank account's name, bank and number), the amount, your note, and any bill or pay code involved | To make the payment, show you your receipts, and keep the records the law requires | Our database |
+| Your family link *(only if you make one)*, and the gifts that arrive through it | So family can send money to your Care Purse | Our database |
+| A Care Fund *(only if you start one)*: its title, story, goal and updates, who it is for (their first name only), and every gift and payment | To run the fund and show its page; see §3.8 | Our database |
 
 ### 3.2 What your phone gives us, once you allow it
 
-Health data read from **Apple Health**. All of it is health data, which is the
-most strongly protected category there is, so here is the whole list rather
-than a summary of it:
+Health data read from **Apple Health** on an iPhone, or **Health Connect** on
+Android. All of it is health data, which is the most strongly protected
+category there is, so here is the whole list rather than a summary of it:
 
 | Category | What we read |
 |---|---|
@@ -99,19 +105,19 @@ than a summary of it:
 | **Sleep** | How long you slept and when |
 | **Body measurements** | Height and weight |
 
-**You choose exactly which of these in Apple's own permission screen, and you
-can change your mind at any time in the Health app.** We never receive anything
-you did not tick.
+**You choose exactly which of these in Apple's or Android's own permission
+screen, and you can change your mind at any time in the Health app or Health
+Connect.** We never receive anything you did not tick.
 
-**Kept on your phone only: your step counter.** When you start a walk in Zome,
-it reads your phone's step counter (Apple's Motion & Fitness) to count the walk
+**Kept on your phone only: your step counter.** When you start a walk in Zome
+on an iPhone, it reads your phone's step counter (Apple's Motion & Fitness) to count the walk
 as you take it. Those readings stay on your phone and never reach us. You allow
 it in Apple's own permission screen and can turn it off at any time in Settings.
 
 **We do not receive your medical records.** Nothing about diagnoses,
 medications, treatments, test results, reproductive or sexual health, or
 anything a clinician has written about you ever reaches us — Zome does not ask
-Apple Health for those categories at all.
+Apple Health or Health Connect for those categories at all.
 
 ### 3.3 What you tell us that is also health data
 
@@ -136,21 +142,24 @@ own right. They are held with everything else and deleted with it.
 
 - **Advertising identifiers.** There is no advertising in Zome and no ad network.
 - **Your location.** Zome never asks for it.
-- **Your contacts, photos, microphone or camera roll.** The camera is used only
-  to scan a barcode; that image is never stored and never leaves your phone.
+- **Your contacts, microphone or photo library.** The camera is used only when
+  you choose to: to scan a food barcode (the image never leaves your phone), to
+  take the selfie for the identity check (§3.1: sent to our identity partner,
+  not kept), and for the sticker camera on a day you finish your goals, whose
+  photos and films stay on your phone unless you share or save them yourself.
 - **Third-party trackers.** There are none in the app.
 
-### 3.6 Apple Health data, specifically
+### 3.6 Apple Health and Health Connect data, specifically
 
-Because Apple requires us to say so plainly, and because we mean it:
+Because Apple and Google require us to say so plainly, and because we mean it:
 
-- We **never** use Apple Health data for advertising, marketing or any similar
+- We **never** use Phone Health Data for advertising, marketing or any similar
   purpose.
-- We **never** sell Apple Health data, or disclose it to data brokers or
+- We **never** sell Phone Health Data, or disclose it to data brokers or
   information resellers.
-- We **never** share Apple Health data with a third party except the service
+- We **never** share Phone Health Data with a third party except the service
   providers in §6 that are necessary to run Zome for you.
-- We use Apple Health data only to provide the health and fitness features you
+- We use Phone Health Data only to provide the health and fitness features you
   came for.
 
 ### 3.7 This website
@@ -160,7 +169,31 @@ tracking scripts. Its fonts are served from our own address, so visiting it tell
 nobody else that you did. Like any web server, ours sees your IP address, the page
 you asked for and when, so it can send the page and keep the site safe; that is not
 linked to any Zome account. Signing in, and everything in your account, happen in
-the web app at app.myzome.app, under this policy.
+the web app at app.myzome.app, under this policy. The web app keeps you signed
+in with one cookie that only it can read, and remembers your browser with a
+second, so it can ask for an email code when you sign in somewhere new; it uses
+no other cookies and no trackers.
+
+### 3.8 Family links and Care Fund: what others see, and what we keep about givers
+
+**What anyone can see on a Care Fund page:** its title, story, goal and
+updates, the first name of the person it is for, the organiser's first name
+and the initial of their surname, what has been raised, each gift's amount
+with the name the giver chose (or "Anonymous"), and every payment to a
+provider. Never a giver's note, email or phone, and never a diagnosis or a
+document. **On a family link page,** a giver sees only your first name and the
+initial of your surname.
+
+**What we keep about a giver,** who needs no Zome account: the name they chose,
+their note, their email (for their receipt and to tell them where the money
+went), and, for a gift of ₦500,000 or more, their full name and phone number,
+which the law asks of large gifts. When a gift arrives we also keep the bank
+account it came from, as their bank passes it on, so that if Zome stops a fund
+we can return each giver's share to them. Only Zome sees these; the organiser
+sees the name the giver chose, their note and the amount.
+
+**If you start a Care Fund for someone else,** you confirm they (or their
+guardian) agreed to their first name and their care being shown on the page.
 
 ---
 
@@ -178,9 +211,12 @@ condition on top of it.
 | What | Lawful basis | Condition for sensitive/health data |
 |---|---|---|
 | Email, password, sessions | Performance of our contract with you | Not health data |
-| Health data from Apple Health | Contract, **and your explicit consent** | Explicit consent — NDPA s.30(1)(b) |
+| Phone Health Data | Contract, **and your explicit consent** | Explicit consent — NDPA s.30(1)(b) |
 | Assessment answers | Contract, **and your explicit consent** | Explicit consent |
 | Profile (age band, sex, height, weight) | Contract, **and your explicit consent** | Explicit consent |
+| Care Purse, payments, family links and Care Fund | Contract, and the legal obligation to keep financial records | Not health data |
+| BVN, NIN, selfie and phone checks; large givers' details | Legal obligation (anti-money-laundering rules) | Not health data |
+| Remembered devices, sign-in notices | Legitimate interests — keeping your account and money safe | Not health data |
 | Rate limiting and abuse prevention | Legitimate interests — stopping people breaking into accounts | Not health data |
 | Fault reporting | Legitimate interests — knowing when the product is broken | Not health data; see §6 |
 | Usage analytics | Legitimate interests — knowing which parts of Zome are used | Not health data; see §6. **You can turn it off in Settings → Privacy.** |
@@ -221,6 +257,7 @@ write to privacy@myzome.app and one of us will.
 | Application servers | Frankfurt, Germany |
 | Sign-in email delivery | `eu-west-1`, Ireland |
 | Rate-limiting cache | Frankfurt, Germany |
+| Encrypted backups and businesses' documents | Object storage, encrypted with a key only Zome holds before they are stored |
 | Fault reporting | See below |
 | Usage analytics | Frankfurt, Germany |
 | Language model | United States |
@@ -262,7 +299,7 @@ than by name:
 |---|---|---|
 | Our database and application hosting | Everything, because the product runs on it | Zome cannot run without it |
 | Rate limiting | No personal data, only counters that stand for an account or a device | To stop somebody guessing their way into accounts |
-| Email delivery | Your email address and a six-digit code | To send you the code |
+| Email delivery | Your email address and what each email says: sign-in codes, receipts, notices about your account and money, and givers' receipts | To send you the email |
 | Food barcode lookup | The barcode you scanned, and nothing else | To look up the food |
 | Fault reporting *(United States)* | Fault reports, configured to exclude personal data | To know when Zome is broken |
 | Usage analytics *(European Union)* | Which screens are used and how far people get, with no identifier attached | To know which parts of Zome are worth building on |
@@ -270,6 +307,10 @@ than by name:
 | Identity checks | Your phone number, your BVN or NIN when you give them, and your full name to match against the record. Never any health data | To send you a code and to check your BVN or NIN against the official record |
 | Payment processing for Care Purse | Your full name, your email, and each amount you add. Never any health data | To give you an account to pay into, and to confirm what you paid |
 | Linking a bank account *(only if you link one)* | Your name, your email, and the bank account you link. Never any health data | To set up the direct debit you agree to with your bank |
+| Sending money to bank accounts | The account's bank, number and name, and the amount. Never any health data | To pay a bank account you choose, pay a provider from a Care Fund, or return a giver's share |
+| Sign in with Apple or Google *(only if you use it)* | They confirm your email to us; we send them nothing about you | To sign you in |
+| Push notifications (Apple and Google) | Your phone's notification token and the words of each notification | To deliver notifications to your phone |
+| Object storage | Encrypted backups and businesses' documents, which it cannot read | To keep the backups described in §7 |
 
 **The barcode lookup receives a barcode and nothing about you** — no account, no
 identifier, no history.
@@ -322,7 +363,9 @@ for access to it.**
 |---|---|
 | Your account and everything in it | Until you delete it |
 | Sign-in codes | 10 minutes, then deleted; single use |
-| Sessions | 30 days, or until you sign out |
+| Sessions | On a phone, 30 days or until you sign out; on the web, 15 minutes with nothing done and 12 hours at most |
+| Remembered phones and browsers | Until you delete your account |
+| Gifts, Care Fund records and givers' details | As Care Purse records below: kept as long as the law requires financial records to be |
 | Database change history (for disaster recovery) | 6 hours |
 | Encrypted backups of the database | 35 days, then deleted automatically |
 | Fault reports | 90 days |
@@ -362,8 +405,12 @@ tokens are stored in a form we cannot read back, so neither we nor anybody who
 obtained a copy of the database could recover them. Sign-in is rate limited to
 make guessing impractical, and an account locks after repeated wrong attempts.
 
-If you lose a device you can end every session at once from inside the app,
-without waiting for anything to expire.
+The first time you sign in on a phone or browser we have not seen, we email you
+a code before letting you in, and we tell you by email and notification
+whenever someone signs in. On the web you are signed out after 15 minutes with
+nothing done. If you lose a device you can end every session at once from
+Profile on the web (Sign out everywhere), or ask us to, without waiting for
+anything to expire.
 
 We keep the specifics of how this is implemented out of this document on
 purpose. Naming a particular algorithm here would turn a security decision into
@@ -375,7 +422,8 @@ and would tell an attacker more than it tells you.
 You have the right to see what we hold about you, correct it, have it deleted,
 restrict or object to how it is used, take it elsewhere, and withdraw consent.
 
-**Deletion is in the app.** Settings → Account → Delete account. It removes your
+**Deletion is in the app.** In the iPhone or Android app: Settings → Account →
+Delete account. It removes your
 observations, derived metrics, cycles, plans, food logs, assessment answers,
 consents and every session, in one database transaction. It
 cannot be undone and there is no grace period. Copies of the deleted data stay
@@ -386,6 +434,10 @@ What survives is a single line recording that *an* account was deleted at a
 particular time, with nothing in it that connects to you. That is what lets us
 evidence the deletion without keeping you.
 
+**A copy of everything.** Write to **privacy@myzome.app** and we send you
+everything we hold about you, in a file you can open and take elsewhere,
+within one month. Credentials such as your password are left out.
+
 For anything else, write to **privacy@myzome.app**. We answer within one month.
 
 You can also complain to the **Nigeria Data Protection Commission**
@@ -395,8 +447,9 @@ You can also complain to the **Nigeria Data Protection Commission**
 
 **When you delete your account, one thing is outside our reach.** Everything we
 hold goes from the live service immediately (backups follow within 35 days,
-§7), but data your phone has already saved into Apple Health
-belongs to your phone, not to us. Remove it in the Health app.
+§7), but data your phone has already saved into Apple Health or Health Connect
+belongs to your phone, not to us. Remove it in the Health app on iPhone, or in
+Health Connect on Android.
 
 ## 10. Children
 

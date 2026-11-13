@@ -6,12 +6,12 @@ export const metadata: Metadata = { title: 'Help', description: 'Answers about C
 
 type QA = [q: string, a: React.ReactNode]
 const PERSONAL: QA[] = [
-  ['What is Care Purse?', 'Money you set aside for your health, in your name. It’s collected and held by licensed payment partners; Zome keeps the record of what’s yours. Zome is not a bank.'],
+  ['What is Care Purse?', 'Money you set aside for your health, in your name, ready whenever you need care. It earns while it waits, and family can add to it.'],
   ['How do I add money?', 'By bank transfer from any bank app: Zome shows the account, the amount and the fee before you pay. You can also link a bank account and add money by direct debit, on a schedule you set.'],
   ['How do I pay a clinic or pharmacy?', 'Open your pay code and read the six digits to them, or approve the bill they send you with your PIN. Nothing leaves your Care Purse without your PIN.'],
   ['What is a family link?', 'A link you share with family. Anyone can send money to your Care Purse through it, without a Zome account, and they get a receipt.'],
   ['Why does Zome ask for my BVN?', 'Every wallet in Nigeria has to know who it belongs to. You can save before you add it; adding it lets you pay and add more.'],
-  ['I signed in on a new browser and got an email code. Why?', 'It keeps your account safe: the first time you sign in somewhere new, we check it’s really you. On the web you’re also signed out after 15 minutes with nothing done.'],
+  ['I signed in on a new browser and got an email code. Why?', 'It keeps your account safe: the first time you sign in somewhere new, we check it’s really you. On the web, we also sign you out if you step away for a while.'],
 ]
 const FUND: QA[] = [
   ['Who can start a Care Fund?', 'Anyone fully set up on Zome. If it’s for someone else, they (or their guardian) must agree to their name and care being shown.'],

@@ -17,7 +17,7 @@ export default function CareFund() {
       <section className="wrap page-hero">
         <span className="tag">Care Fund</span>
         <h1 className="h1 rise"><span>When the bill is</span><span className="soft">bigger than the purse.</span></h1>
-        <p className="lead fade">Raise money for someone’s medical care in minutes. Everyone gives by bank transfer, and every naira is paid straight to the hospital, clinic or pharmacy.</p>
+        <p className="lead fade">Raise money for someone’s care in minutes. Family and friends give from any bank app, and every naira goes straight to the hospital, clinic or pharmacy.</p>
         <div className="go fade">
           <a className="pill-btn" href={links.personal.careFund}><span className="dot" />Start a Care Fund</a>
           <Link className="ulink" href="/terms#11-care-fund">The Care Fund terms <Arrow /></Link>
@@ -27,9 +27,9 @@ export default function CareFund() {
       <section className="wrap sect">
         <div className="sect-head"><span className="tag">How it works</span></div>
         <div className="steps">
-          <div className="fade"><span className="step">Start</span><h3>Tell the story</h3><p>Who it’s for, what the care is, and how much it costs. If it’s for someone else, they agree first.</p></div>
-          <div className="fade"><span className="step">Share</span><h3>Family and friends give</h3><p>They give by bank transfer from any bank app. No Zome account needed, and each gets a receipt.</p></div>
-          <div className="fade"><span className="step">Pay</span><h3>Pay the provider</h3><p>Pay the hospital, clinic or pharmacy whenever a bill is due, in parts if you need to. Never to a person.</p></div>
+          <div className="fade"><span className="step">Start</span><h3>Tell the story</h3><p>Who it’s for, what the care is, and what it costs. It takes a few minutes.</p></div>
+          <div className="fade"><span className="step">Share</span><h3>Family and friends give</h3><p>Share the link anywhere. Anyone can give from their bank app, no download needed.</p></div>
+          <div className="fade"><span className="step">Pay</span><h3>Pay the provider</h3><p>Pay the hospital, clinic or pharmacy whenever a bill is due, even before the goal is reached.</p></div>
         </div>
       </section>
 
@@ -38,7 +38,7 @@ export default function CareFund() {
         <div className="printer">
           <div>
             <h2 className="h2 rise"><span>Every naira</span><span>leaves a receipt</span></h2>
-            <p className="lead fade">Givers see each payment the fund makes, on its page and by email: which provider, how much, and when.</p>
+            <p className="lead fade">Everyone who gave sees what their kindness paid for. That trust is why people share it.</p>
           </div>
           <Printer title="Mum’s knee surgery" sub={['CARE FUND · FOR NGOZI', 'OPENED 02 NOV 2026']}
             lines={[
@@ -57,12 +57,12 @@ export default function CareFund() {
         <div className="wrap sect">
           <div className="sect-head"><span className="tag">Our promises</span></div>
           <div className="split">
-            <h2 className="h2 rise"><span>Held for care.</span><span className="dim">Paid only to providers.</span></h2>
+            <h2 className="h2 rise"><span>Kindness you</span><span className="dim">can trust.</span></h2>
             <div className="rows">
-              <div className="row"><h3>Never to a personal account</h3><p>Not the organiser’s, not the patient’s, not family’s. Only verified hospitals, clinics, labs and pharmacies.</p></div>
-              <div className="row"><h3>Short of the target? It still helps</h3><p>Everything raised, less fees, still pays for the patient’s care.</p></div>
-              <div className="row"><h3>Stopped funds go back to givers</h3><p>If Zome stops a fund, what’s left is returned to each giver’s bank account, in proportion to their gift, less the transfer fee.</p></div>
-              <div className="row"><h3>Big gifts are checked</h3><p>Gifts of ₦500,000 or more ask for a full name and phone. A transfer of ₦5,000,000 or more is checked by the bank first.</p></div>
+              <div className="row"><h3>Straight to care</h3><p>Money goes to hospitals, clinics, labs and pharmacies, never to a personal account.</p></div>
+              <div className="row"><h3>Every gift counts</h3><p>Even if the goal isn’t reached, everything raised still goes to the patient’s care.</p></div>
+              <div className="row"><h3>Givers are protected</h3><p>If we ever stop a fund, what’s left goes back to the people who gave.</p></div>
+              <div className="row"><h3>We keep watch</h3><p>We check funds and step in quickly if something isn’t right.</p></div>
             </div>
           </div>
         </div>

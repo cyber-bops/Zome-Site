@@ -290,6 +290,7 @@ main { position: relative; z-index: 1; }
 .secure > div { background: #16181B; border: 1px solid #222428; border-radius: 16px; padding: 22px; display: grid; gap: 10px; align-content: start; }
 .secure h3 { font-size: 18px; letter-spacing: -.02em; }
 .secure ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; color: var(--night-2); }
+.secure p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--night-2); max-width: 34ch; }
 .secure li::before { content: "– "; color: #4D525B; }
 @media (min-width: 860px) { .secure { grid-template-columns: repeat(3, 1fr); } }
 

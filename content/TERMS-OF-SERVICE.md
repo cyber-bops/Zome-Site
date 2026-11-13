@@ -22,12 +22,12 @@ word carries that meaning wherever it appears with a capital letter:
 |---|---|
 | **Account** | The record created when you register to use Zome, identified by your email address. |
 | **Agreement** | These Terms, together with the Privacy Policy, which is incorporated into them by reference. |
-| **Content** | Anything you enter into Zome, including your answers and your food entries. |
-| **Health Data** | Data concerning your physical or mental health, including the data read from Apple Health with your permission, your assessment answers and your Profile. |
+| **Content** | Anything you enter into Zome, including your answers, your food entries, and what you write on a Care Fund. |
+| **Health Data** | Data concerning your physical or mental health, including the data read from Apple Health or Health Connect with your permission, your assessment answers and your Profile. |
 | **Plan** | The Proactive Path generated for you: a sequence of daily goals over a defined period. |
 | **Profile** | Your age band, sex, height, weight, name and nickname. |
 | **Provider**, **we**, **us**, **our** | Zome Lab Technology Ltd, a company registered in Nigeria under number RC 9907281, of Lagos, Nigeria. |
-| **Services** | The Zome mobile application and any related service we provide. |
+| **Services** | The Zome apps for iPhone and Android, the web app at app.myzome.app, the website at myzome.app, and any related service we provide. |
 | **you**, **your** | The individual who has accepted this Agreement and holds an Account. |
 
 **1.1** Headings are for convenience and do not affect interpretation.
@@ -49,8 +49,12 @@ what you tell it, and turns that into a plan for the next 28 days. It scores
 areas of your health — movement, food, recovery, strength and how you are
 feeling — and suggests one small thing to do each day.
 
-That is all it is. It is a way of noticing what your own measurements are
-already saying, and acting on it a little at a time.
+It is a way of noticing what your own measurements are already saying, and
+acting on it a little at a time.
+
+Zome also helps you pay for care. **Care Purse** (§10) keeps money for your
+health and pays clinics, pharmacies and labs. **Care Fund** (§11) lets family
+and friends help with a bill that is bigger than the purse.
 
 ---
 
@@ -87,8 +91,12 @@ not making a finding about your health.
   and your device secure.
 - **You must be 18 or over.** Zome is for adults; see the Privacy Policy for
   why the bar is there and not lower.
+- The first time you sign in on a device or browser we have not seen, we email
+  you a code to check it is you. On the web, you are signed out after 15
+  minutes with nothing done.
 - If you think somebody else has got into your account, tell us at
-  support@myzome.app and end every session from Settings → Account.
+  support@myzome.app. You can end every session at once from Profile on the web
+  (Sign out everywhere), or we will do it for you.
 
 ---
 
@@ -99,8 +107,9 @@ forms part of these terms.
 
 In short: your health data is yours. We hold it to run the product for you, we
 never sell it, no advertiser or insurer ever sees it, and you can delete all of
-it from inside the app — Settings → Account → Delete account. That deletion is
-immediate, permanent and unrecoverable.
+it from the iPhone or Android app — Settings → Account → Delete account. That
+deletion is immediate, permanent and unrecoverable. You can also ask us for a
+copy of everything we hold about you.
 
 ---
 
@@ -146,8 +155,9 @@ law does not allow us to limit.
 - We are not liable for any decision you make about your health. Section 2 is
   the whole of it: Zome is not medical care, and nothing it shows you is a
   finding about your body. If something is wrong, see a doctor.
-- We are not liable for what other people's services do — Apple Health, the
-  network your phone is on, the services listed in §14.
+- We are not liable for what other people's services do — Apple Health,
+  Health Connect, your bank, the network your phone is on, the services listed
+  in §14.
 - Where liability cannot be excluded but can be limited, ours is limited to the
   greater of the amount you have paid us in the twelve months before the claim,
   or ten thousand naira.
@@ -161,13 +171,13 @@ when you ask, and telling you if something goes wrong with it.
 ## 9. What Zome costs
 
 Zome is **free** while it is in beta. There is no subscription and no trial
-that converts. Care Purse (§10) has its own fees, shown before you pay.
+that converts. Care Purse (§10) and Care Fund (§11) have their own fees, always
+shown before you pay.
 
 If that changes, we will tell you in the app before it does, and nothing you
 already have will start costing money without you choosing it. Any future
-subscription would be sold and billed by Apple through your App Store account,
-managed in your Apple ID settings, and subject to Apple's terms as well as
-these.
+subscription would be billed through the App Store or Google Play, managed in
+your account there, and subject to Apple's or Google's terms as well as these.
 
 ---
 
@@ -180,9 +190,11 @@ and held with a licensed financial institution. Zome keeps the record of how
 much of it is yours, and Care Purse shows you that record. Zome is not a bank,
 and Care Purse is not a bank account.
 
-**Checking who you are.** We ask for your BVN when you sign up, as the law
-requires of money services. Your profile also asks for your NIN and a photo of
-your face. Care Purse works without them: you can save before you add them.
+**Checking who you are.** Before you add money to Care Purse or pay from it,
+we ask you to confirm your BVN or NIN, as the law requires of money services.
+How much Care Purse can hold, and pay in a day, depends on what you have
+confirmed; matching a selfie to your record raises those limits. The app shows
+your limits.
 
 **Adding money by transfer.** The app shows the account to pay into, the
 amount to send and the fee, before you pay. The account is for that one
@@ -197,7 +209,7 @@ payment and closes after the time shown.
   arrives always goes into your Care Purse.
 
 **Linking a bank account.** Where it is available, you can link a bank account
-in your own name, so money comes from it when you tap Fund, or on a schedule
+in your own name, so money comes from it when you add money, or on a schedule
 you set. Your bank approves the link, which can take up to three days. We
 never take more than the limit you set, and never without your tap or your
 schedule. Stop the schedule or unlink the account in the app at any time.
@@ -209,12 +221,21 @@ you confirm. Zome adds no fee of its own to adding money.
 no rate is shown, it earns none. A rate can change: the app shows a new rate
 before it applies.
 
-**Spending it.** Care Purse pays for care: clinics, pharmacies and other health
-services. Nothing leaves without your PIN.
+**Family link.** You can share a link through which anyone can send money to
+your Care Purse, without a Zome account. Money that arrives this way is a gift
+for your care: it pays clinics, pharmacies and labs, but it cannot be taken out
+as cash or sent to a bank account in your own name.
 
-**Taking money out in an emergency.** You can ask to withdraw to a bank account
-in your own name. It goes out 72 hours after you ask, with any fee shown before
-you confirm. The wait protects you if someone else has your phone.
+**Spending it.** Care Purse pays for care: clinics, pharmacies and labs on
+Zome. You read out your pay code (six digits that work once, for a few
+minutes), or approve a bill the provider sends you. Some payments earn
+cashback, shown when you pay. Nothing leaves without your PIN.
+
+**Paying a bank account.** You can also pay any Nigerian bank account from Care
+Purse with your PIN, for example a clinic that is not on Zome yet. The fee is
+shown before you confirm. After you reset your PIN, payments to bank accounts
+wait 24 hours, in case someone else has got into your email; paying a provider
+on Zome still works.
 
 **Records.** Every amount added, paid or taken out is recorded and never
 changed. If you delete your Zome account after using Care Purse, those records
@@ -332,16 +353,18 @@ advice, and Zome does not offer any.
 tell you in the app before it takes effect. Carrying on using Zome after that is
 how you accept the change; if you would rather not, delete your account.
 
-**Leaving.** Delete your account in the app: Settings → Account → Delete my
-account. It takes two taps and a Face ID check, and it happens immediately. We
+**Leaving.** Delete your account in the iPhone or Android app: Settings →
+Account → Delete account. It takes two taps and a check that it is you, and it
+happens immediately. We
 do not ask you to email anybody, and we will never make leaving harder than
 joining was.
 
 **What deletion does not reach**, said here because knowing afterwards
 is too late:
 
-- **Apple Health.** Data your phone saved into Apple Health is your phone's, not
-  ours. Remove it in the Health app, under your profile.
+- **Apple Health and Health Connect.** Data your phone saved there is your
+  phone's, not ours. Remove it in the Health app on iPhone, or in Health
+  Connect on Android.
 - **Care Purse records**, if you used Care Purse, kept as §10 says.
 - **The fact that a deletion happened.** We keep a dated record with nothing in
   it that identifies you, because being able to show that we deleted something
@@ -359,11 +382,13 @@ Zome depends on services from others, and their terms apply to their part:
 
 | Service | What it does |
 |---|---|
-| **Apple Health** | Supplies the data you allow, from your phone |
+| **Apple Health** and **Health Connect** | Supply the data you allow, from your phone |
+| **Sign in with Apple** and **Google** | Let you sign in with those accounts, if you choose |
 | **Open Food Facts** | Supplies nutrient information |
-| Licensed payment partners | Collect and hold Care Purse money, and link bank accounts |
+| Licensed payment partners | Collect and hold Care Purse and Care Fund money, send payments to bank accounts, and link bank accounts |
 | Identity checks | Confirm who you are for Care Purse |
-| Hosting, database and email delivery | Run the product |
+| Push notifications (Apple and Google) | Deliver notifications to your phone |
+| Hosting, database, storage and email delivery | Run the product |
 
 **Nutrient information comes from Open Food Facts, a public database maintained
 by volunteers. It can be wrong, and we do not verify it.** Treat it as a guide,
@@ -373,72 +398,73 @@ not a measurement.
 
 ## 15. Disputes and governing law
 
-**13.1 Talk to us first.** If you have a complaint, write to
+**15.1 Talk to us first.** If you have a complaint, write to
 support@myzome.app setting out what has happened and what you would like us to
 do. We will acknowledge within 5 working days and give a substantive response
 within 30 days. Most things end here, and neither of us needs a court.
 
-**13.2 Governing law.** This Agreement, and any dispute arising out of or in
+**15.2 Governing law.** This Agreement, and any dispute arising out of or in
 connection with it, including any non-contractual dispute, is governed by the
 laws of the Federal Republic of Nigeria.
 
-**13.3 Jurisdiction.** The courts of the Federal Republic of Nigeria have
+**15.3 Jurisdiction.** The courts of the Federal Republic of Nigeria have
 jurisdiction. **This does not take away a right you have under Nigerian
 consumer protection law**, including protections that cannot be contracted out
 of.
 
-**13.4 Regulators.** Nothing in this section affects your right to complain to
+**15.4 Regulators.** Nothing in this section affects your right to complain to
 the Nigeria Data Protection Commission. That route is set out in the Privacy
 Policy.
 
-**13.5 No class actions are waived, and no arbitration is imposed.** We have
+**15.5 No class actions are waived, and no arbitration is imposed.** We have
 deliberately not required you to arbitrate or to give up any collective remedy.
 
 ---
 
 ## 16. General
 
-**15.1 Entire agreement.** This Agreement is the whole agreement between you
+**16.1 Entire agreement.** This Agreement is the whole agreement between you
 and us about the Services, and replaces anything said or written before it.
 Nothing in this clause limits liability for fraud or fraudulent
 misrepresentation.
 
-**15.2 Severability.** If any provision of this Agreement is found to be
+**16.2 Severability.** If any provision of this Agreement is found to be
 unlawful or unenforceable, it is severed to the minimum extent necessary and
 the rest continues in force. Where a provision can be made enforceable by
 narrowing it, it applies as narrowed rather than being struck out.
 
-**15.3 Waiver.** If we do not enforce a provision, or delay in doing so, that
+**16.3 Waiver.** If we do not enforce a provision, or delay in doing so, that
 is not a waiver of it and does not prevent us enforcing it later. A waiver is
 effective only if we give it in writing.
 
-**15.4 Assignment.** You may not assign or transfer this Agreement or your
+**16.4 Assignment.** You may not assign or transfer this Agreement or your
 Account. We may assign this Agreement to a group company, or to a buyer of the
 business or its assets, provided your rights under it are not reduced. We will
 tell you in the app before any such transfer takes effect, and the Privacy
 Policy sets out what happens to your data.
 
-**15.5 Force majeure.** Neither party is liable for a failure to perform caused
+**16.5 Force majeure.** Neither party is liable for a failure to perform caused
 by something outside its reasonable control, including a failure of the public
 internet, a power failure, an act of a government or regulator, or an outage at
 a supplier named in the Privacy Policy. This does not excuse a failure to
 refund money owed to you.
 
-**15.6 Notices.** We give you notice through the app or by email to the address
+**16.6 Notices.** We give you notice through the app or by email to the address
 on your Account, and it is treated as received when sent. You give us notice by
 email to support@myzome.app, and it is treated as received when we acknowledge
 it. Keep your email address current: it is the only way we can reach you.
 
-**15.7 Survival.** Clauses 1, 3, 5, 9, 14 and 15 survive the ending of this
+**16.7 Survival.** Sections 1, 3, 5 and 8, what §10 says about records, what
+§11 says about refunds, and sections 15 and 16 survive the ending of this
 Agreement, together with anything else which by its nature is intended to.
 
-**15.8 No third-party rights.** Nobody who is not a party to this Agreement may
+**16.8 No third-party rights.** Nobody who is not a party to this Agreement may
 enforce it.
 
-**15.9 Language.** This Agreement is made in English. Any translation is for
+**16.9 Language.** This Agreement is made in English. Any translation is for
 convenience, and the English text governs.
 
-**15.10 Relationship.** Nothing here makes either of us the agent, partner or
+**16.10 Relationship.** Nothing here makes either of us the agent, partner or
 employee of the other.
 
 ---

@@ -5,7 +5,7 @@ import { links } from '@/lib/links'
 
 export const metadata: Metadata = {
   title: 'For merchants',
-  description: 'For clinics, pharmacies and labs: take payment from a patient’s Care Purse with a six-digit code, send bills they approve with a PIN, and pay out to your bank when you choose.',
+  description: 'For clinics, pharmacies and labs: get paid on the spot, by patients and the families helping them, and move it to your bank whenever you like.',
 }
 
 // Merchant: a till tape that keeps printing and a flip-board pay code (Gumloop and
@@ -17,7 +17,7 @@ export default function Merchant() {
         <div>
           <a className="kicker fade" href="#care-fund"><b>NEW</b>Get paid from patients’ Care Funds <Arrow /></a>
           <h1 className="h1 rise"><span>Get paid for care.</span><span className="soft">Without the chasing.</span></h1>
-          <p className="lead fade">For clinics, pharmacies and labs. Type the patient’s pay code and the money is yours. Pay out to your bank whenever you choose.</p>
+          <p className="lead fade">For clinics, pharmacies and labs. Get paid on the spot, by patients and by the families helping them, and move it to your bank whenever you like.</p>
           <div className="fade"><Flip /></div>
           <div className="btns fade">
             <a className="btn-blue" href={links.merchant.start}>Get started <Arrow /></a>
@@ -30,9 +30,9 @@ export default function Merchant() {
       <section className="wrap sect">
         <div className="sect-head"><span className="tag">How you get paid</span></div>
         <div className="mfeat">
-          <div><span className="big">6</span><h3>Digits, and it’s paid</h3><p className="fade">The patient opens their pay code. You type it in. It works once, for five minutes, so it can’t be reused.</p></div>
-          <div><span className="big">1</span><h3>PIN, for bigger bills</h3><p className="fade">Send a bill to the patient’s app. They approve it with their PIN, and it’s paid.</p></div>
-          <div><span className="big">0</span><h3>Card machines needed</h3><p className="fade">No terminal, no transfer to check. A receipt for you and the patient, every time.</p></div>
+          <div><span className="big">6</span><h3>Digits, and it’s paid</h3><p className="fade">The patient shows a code, you type it in, and you’re paid. Quick at the counter, and safe.</p></div>
+          <div><span className="big">1</span><h3>PIN, for bigger bills</h3><p className="fade">Send the bill to the patient’s phone. One tap from them and it’s paid.</p></div>
+          <div><span className="big">0</span><h3>Card machines needed</h3><p className="fade">No terminal, no transfer to chase. A receipt for you and the patient, every time.</p></div>
         </div>
       </section>
 
@@ -53,11 +53,11 @@ export default function Merchant() {
         <div className="wrap sect">
           <div className="sect-head"><span className="tag">Care Fund</span></div>
           <h2 className="h2 rise wide-h"><span>When family raise the money,</span><span className="dim">it comes to you.</span></h2>
-          <p className="lead fade">Care Funds pay only verified hospitals, clinics and pharmacies, so a deposit for an admission reaches your account, not a person’s.</p>
+          <p className="lead fade">When families raise money for a patient’s care, it’s paid straight to you. Deposits arrive before admission, not after a chase.</p>
           <div className="secure">
-            <div><h3>Verified businesses</h3><ul><li>Checked before you take a payment</li><li>Your bank account confirmed by name</li><li>Hospitals outside the network confirmed by Zome</li></ul></div>
-            <div><h3>Your payouts, your timing</h3><ul><li>Payments build up as your balance</li><li>Pay out to your bank when you choose</li><li>Any fee shown before you confirm</li></ul></div>
-            <div><h3>Safe sign-in</h3><ul><li>Passkeys, no passwords to steal</li><li>Roles for owners and front desk</li><li>Every payout needs the owner</li></ul></div>
+            <div><h3>A trusted network</h3><p>Every business on Zome is checked, so patients and families pay with confidence.</p></div>
+            <div><h3>Your money, your timing</h3><p>Payments build up in your balance. Move them to your bank whenever you like.</p></div>
+            <div><h3>Built for your team</h3><p>Owners and the front desk each get their own sign-in. Only owners move money.</p></div>
           </div>
         </div>
       </section>
