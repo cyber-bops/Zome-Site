@@ -7,7 +7,8 @@ import { links } from '@/lib/links'
 import { Mark } from './Mark'
 
 // Kuda's switch, centred: the whole site is either Personal or Merchant. On a phone the
-// header keeps the logo, the switch and a menu; the menu holds everything else.
+// header is just the logo and the menu button; opening the menu brings Help and Sign in
+// into the bar, and the Personal / Merchant switch heads the menu.
 export function Header() {
   const path = usePathname() || '/'
   const merchant = path.startsWith('/merchant')
@@ -31,7 +32,7 @@ export function Header() {
           <span className="word">Zome</span>
           {merchant && <span className="sub">Merchant</span>}
         </Link>
-        <nav className="glass switch" aria-label="Who Zome is for">
+        <nav className="glass switch in-bar" aria-label="Who Zome is for">
           <Link href="/" aria-current={!merchant ? 'page' : undefined}>Personal</Link>
           <Link href="/merchant" aria-current={merchant ? 'page' : undefined}>Merchant</Link>
         </nav>
@@ -46,11 +47,12 @@ export function Header() {
       </div>
       <div id="menu" className="menu" hidden={!open}>
         <div className="wrap menu-in">
+          <nav className="glass switch in-menu" aria-label="Who Zome is for">
+            <Link href="/" aria-current={!merchant ? 'page' : undefined}>Personal</Link>
+            <Link href="/merchant" aria-current={merchant ? 'page' : undefined}>Merchant</Link>
+          </nav>
           <a className="cta wide" href={to.start}>Get started</a>
-          <a className="quiet wide" href={to.signIn}>Sign in</a>
           <nav className="menu-links" aria-label="Pages">
-            <Link href="/">Personal</Link>
-            <Link href="/merchant">Merchant</Link>
             <Link href="/care-fund">Care Fund</Link>
             <Link href="/help">Help</Link>
             <Link href="/privacy">Privacy</Link>
