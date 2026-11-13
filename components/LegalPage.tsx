@@ -15,7 +15,7 @@ export function LegalPage({ doc, intro, other }: { doc: LegalDoc; intro: string;
         <p className="lead fade">{intro}</p>
         <div className="legal-meta fade">
           <span><b>Last updated</b>{doc.updated}</span>
-          <span><b>Who we are</b>Zome Lab Technology Ltd, RC 9907281, Lagos</span>
+          <span><b>Who we are</b>Zome Lab Technology Ltd, Lagos</span>
           <span><b>Law</b>Federal Republic of Nigeria</span>
         </div>
       </section>

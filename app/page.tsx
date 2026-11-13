@@ -29,7 +29,7 @@ export default function Personal() {
         <section className="stage" id="stage" aria-label="How Zome works">
           <div className="pin wrap">
             <div className="panes">
-              <Pane on word="Save" title="Care Purse" lead="Money set aside for your health, in your name, held by licensed partners. It earns while it waits."
+              <Pane on word="Save" title="Care Purse" lead="Money set aside for your health, in your name. It earns while it waits."
                 facts={[['Add money', 'Bank transfer or direct debit'], ['Family link', 'Anyone can send to it'], ['Interest', 'Shown before it applies']]} />
               <Pane word="Pay" title="Pay for care" lead="At clinics, pharmacies and labs on Zome. Read out your pay code, or approve their bill with your PIN."
                 facts={[['Pay code', 'Six digits, five minutes, once'], ['Bills', 'Approved with your PIN'], ['Cashback', 'On some payments']]} />

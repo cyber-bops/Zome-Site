@@ -26,7 +26,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap legal-line">
-        <span>© 2026 Zome Lab Technology Ltd · RC 9907281 · Lagos, Nigeria</span>
+        <span>© 2026 Zome Lab Technology Ltd · Lagos, Nigeria</span>
         <span>Payments are collected and held by licensed payment partners. Zome is not a bank.</span>
       </div>
     </footer>
