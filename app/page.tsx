@@ -78,7 +78,7 @@ export default function Personal() {
 
         <section className="wrap closer">
           <span className="tag">app.myzome.app</span>
-          <h2 className="h2 rise"><span>Start on the web.</span><span className="soft">The apps are on the way.</span></h2>
+          <h2 className="h2 rise"><span>Start today.</span><span className="soft">Be ready when care can’t wait.</span></h2>
           <div className="btns fade"><a className="pill-btn" href={links.personal.start}><span className="dot" />Get started</a></div>
         </section>
       </main>
