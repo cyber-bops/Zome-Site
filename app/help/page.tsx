@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Faq, type QA } from '@/components/Faq'
 import { links } from '@/lib/links'
 
 export const metadata: Metadata = { title: 'Help', description: 'Answers about Care Purse, paying for care, Care Fund and getting paid as a merchant, and how to reach Zome.' }
 
-type QA = [q: string, a: React.ReactNode]
 const PERSONAL: QA[] = [
   ['What is Care Purse?', 'Money you set aside for your health, in your name, ready whenever you need care. It earns while it waits, and family can add to it.'],
   ['How do I add money?', 'By bank transfer from any bank app: Zome shows the account, the amount and the fee before you pay. You can also link a bank account and add money by direct debit, on a schedule you set.'],
@@ -26,9 +26,6 @@ const MERCHANT: QA[] = [
   ['Can our front desk use it?', 'Yes. Add team members with their own sign-in. Only owners can pay out.'],
 ]
 
-function List({ items }: { items: QA[] }) {
-  return <div className="faq">{items.map(([q, a]) => <details key={q}><summary>{q}<i aria-hidden="true" /></summary><div className="ans">{a}</div></details>)}</div>
-}
 
 export default function Help() {
   return (
@@ -42,9 +39,9 @@ export default function Help() {
           <span><b>Privacy</b><span className="sel">{links.privacy}</span></span>
         </div>
       </section>
-      <section className="wrap sect" id="personal"><div className="sect-head"><span className="tag">Care Purse</span></div><List items={PERSONAL} /></section>
-      <section className="wrap sect" id="care-fund"><div className="sect-head"><span className="tag">Care Fund</span></div><List items={FUND} /></section>
-      <section className="wrap sect" id="merchants"><div className="sect-head"><span className="tag">Merchants</span></div><List items={MERCHANT} /></section>
+      <section className="wrap sect" id="personal"><div className="sect-head"><span className="tag">Care Purse</span></div><Faq items={PERSONAL} /></section>
+      <section className="wrap sect" id="care-fund"><div className="sect-head"><span className="tag">Care Fund</span></div><Faq items={FUND} /></section>
+      <section className="wrap sect" id="merchants"><div className="sect-head"><span className="tag">Merchants</span></div><Faq items={MERCHANT} /></section>
       <section className="wrap closer">
         <p className="lead center">The full rules are in the <Link href="/terms">Terms of Service</Link> and the <Link href="/privacy">Privacy Policy</Link>.</p>
       </section>
