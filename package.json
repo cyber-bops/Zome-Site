@@ -1,0 +1,24 @@
+{
+  "name": "zome-site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "myzome.app: the Zome website (Personal and Merchant), exported as static pages.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "node tools/sync-legal.mjs && next build",
+    "typecheck": "tsc --noEmit",
+    "sync-legal": "node tools/sync-legal.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "next": "16.4.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "@types/react": "19.1.2",
+    "@types/react-dom": "19.1.2",
+    "typescript": "5.8.3"
+  }
+}

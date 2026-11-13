@@ -1,0 +1,95 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import { MARK, clamp, drawRings, glide, reducedMotion, smooth, type Ring } from '@/lib/rings'
+
+// The rings behind the home page. In the hero the mark sits large; through the stage
+// (#stage) it opens up and lights one ring at a time, and the matching pane shows.
+// Every value glides toward where the scroll says it should be, so nothing jumps;
+// drawing stops when the rings are gone or the tab is hidden.
+export function Rings() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const cv = ref.current
+    const stage = document.getElementById('stage')
+    if (!cv || !stage) return
+    const ctx = cv.getContext('2d')
+    if (!ctx) return
+    const reduce = reducedMotion()
+    const panes = [...document.querySelectorAll<HTMLElement>('.pane')]
+    const fill = document.getElementById('fill')
+    let W = 0, H = 0, narrow = false
+    const size = () => {
+      W = innerWidth; H = innerHeight; narrow = W < 860
+      const d = Math.min(devicePixelRatio || 1, narrow ? 1.75 : 2)
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d)
+      ctx.setTransform(d, 0, 0, d, 0, 0)
+    }
+    size()
+
+    const s = { cx: 0, cy: 0, spread: 0, scale: 1, a: [1, 1, 1], f: [0, 0, 0], ready: false }
+    let lit = -1, raf = 0, last = 0, idle = 0
+
+    const frame = (now: number) => {
+      raf = 0
+      const t = reduce ? 0 : now / 1000
+      const dt = Math.min(.05, last ? (now - last) / 1000 : 1 / 60); last = now
+      const g = reduce ? 1 : glide(dt, 6)
+      const r = stage.getBoundingClientRect()
+      const p = clamp(-r.top / Math.max(1, r.height - H))
+      const S = narrow ? Math.min(W * .28, 124) : Math.min(H * .25, W * .14, 210)
+      const heroX = narrow ? W / 2 : W * .73
+      const heroY = narrow ? 64 + S * 1.45 - scrollY * .55 : H * .5 - scrollY * .15
+      const stageX = narrow ? W / 2 : W * .73, stageY = narrow ? H * .25 : H * .5
+      const e = smooth(clamp((H - r.top) / H))
+      const target = { cx: heroX + (stageX - heroX) * e, cy: heroY + (stageY - heroY) * e, spread: e * (narrow ? .28 : .55), scale: narrow ? .82 + .18 * (1 - e) : 1 }
+
+      const n = Math.min(2, Math.floor(p * 3 * .999))
+      if (n !== lit) { lit = n; panes.forEach((el, i) => el.classList.toggle('on', i === lit)) }
+      if (fill) fill.style.transform = `scaleX(${p.toFixed(3)})`
+
+      const base = 1 - clamp((H * .9 - r.bottom) / (H * .6))
+      if (!s.ready) { Object.assign(s, target); s.ready = true }
+      s.cx += (target.cx - s.cx) * g; s.cy += (target.cy - s.cy) * g
+      s.spread += (target.spread - s.spread) * g; s.scale += (target.scale - s.scale) * g
+      let moving = Math.abs(target.cy - s.cy) > .3 || Math.abs(target.cx - s.cx) > .3
+      for (let i = 0; i < 3; i++) {
+        const focused = e > .2 && i === lit
+        const wantA = base * (e > .2 ? (focused ? 1 : .18) : 1)
+        s.a[i] += (wantA - s.a[i]) * g * .8
+        s.f[i] += ((focused ? 1 : 0) - s.f[i]) * g * .8
+        if (Math.abs(wantA - s.a[i]) > .005) moving = true
+      }
+
+      ctx.clearRect(0, 0, W, H)
+      const visible = Math.max(...s.a) > .01
+      if (visible) {
+        const rings: Ring[] = MARK.map((m, i) => ({
+          dy: m.dy * (1 + s.spread),
+          // A slow breath: each ring tips a little, out of step with the others.
+          tilt: m.tilt * (1 - s.spread * .3) + Math.sin(t * .5 + i * 1.7) * .035,
+          squash: .42 + Math.sin(t * .4 + i * 2.3) * .035 + s.f[i] * .05,
+          scale: 1 + s.f[i] * .07,
+          alpha: s.a[i],
+        }))
+        drawRings(ctx, s.cx, s.cy, S * s.scale, rings, { steps: narrow ? 22 : 40, shadow: !narrow })
+      }
+      // Keep going while the rings are on screen (they breathe) or still settling.
+      idle = visible || moving ? 0 : idle + 1
+      if (!reduce && !document.hidden && idle < 2) raf = requestAnimationFrame(frame)
+    }
+    const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame) } }
+    const onResize = () => { size(); wake() }
+    addEventListener('scroll', wake, { passive: true })
+    addEventListener('resize', onResize)
+    document.addEventListener('visibilitychange', wake)
+    wake()
+    return () => {
+      cancelAnimationFrame(raf)
+      removeEventListener('scroll', wake)
+      removeEventListener('resize', onResize)
+      document.removeEventListener('visibilitychange', wake)
+    }
+  }, [])
+  return <canvas ref={ref} className="rings-canvas" aria-hidden="true" />
+}
