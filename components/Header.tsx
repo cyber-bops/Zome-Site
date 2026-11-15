@@ -8,14 +8,25 @@ import { Mark } from './Mark'
 
 // Kuda's switch, centred: the whole site is either Personal or Merchant. On a phone the
 // header is just the logo and the menu button; opening the menu brings Help and Sign in
-// into the bar, and the Personal / Merchant switch heads the menu.
+// into the bar, and the Personal / Merchant switch heads the menu. On a wide screen,
+// scrolling turns the bar into a dark glass pill (see globals.css, "Floating pill").
 export function Header() {
   const path = usePathname() || '/'
   const merchant = path.startsWith('/merchant')
   const to = merchant ? links.merchant : links.personal
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => { setOpen(false) }, [path])
+  // Superpower's bar: once the page moves, the bar gathers into a floating glass pill.
+  useEffect(() => {
+    let raf = 0
+    const check = () => { raf = 0; setScrolled(scrollY > 12) }
+    const on = () => { if (!raf) raf = requestAnimationFrame(check) }
+    check()
+    addEventListener('scroll', on, { passive: true })
+    return () => { removeEventListener('scroll', on); cancelAnimationFrame(raf) }
+  }, [path])
   useEffect(() => {
     document.documentElement.classList.toggle('menu-open', open)
     if (!open) return
@@ -25,7 +36,7 @@ export function Header() {
   }, [open])
 
   return (
-    <header className="site">
+    <header className={`site${scrolled ? ' scrolled' : ''}`}>
       <div className="wrap bar">
         <Link href={merchant ? '/merchant' : '/'} className="logo" aria-label={merchant ? 'Zome Merchant home' : 'Zome home'}>
           <Mark />
