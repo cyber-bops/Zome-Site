@@ -19,9 +19,7 @@ const COLUMNS: { title: string; items: Item[] }[] = [
   ] },
   { title: 'Help', items: [
     { label: 'Help centre', href: '/help' },
-    { label: 'Care Purse questions', href: '/help#personal' },
-    { label: 'Care Fund questions', href: '/help#care-fund' },
-    { label: 'Merchant questions', href: '/help#merchants' },
+    { label: 'FAQs', href: '/help#personal' },
     { label: 'Contact support', href: `mailto:${links.support}` },
   ] },
   { title: 'Company', items: [
