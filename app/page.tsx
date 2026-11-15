@@ -65,12 +65,12 @@ export default function Personal() {
           <div className="wrap sect">
             <div className="sect-head"><span className="tag">Your money, your control</span></div>
             <div className="split">
-              <h2 className="h2 rise"><span>Your money should</span><span className="dim">stay yours.</span></h2>
+              <h2 className="h2 rise"><span>Your money stays</span><span className="dim">in your hands.</span></h2>
               <div className="rows">
-                <div className="row"><h3>Only you can approve payments.</h3><p>Every payment needs your PIN. Your money can’t be spent without your approval.</p></div>
-                <div className="row"><h3>We check new sign-ins.</h3><p>Signing in from a new device or browser needs an extra verification code.</p></div>
-                <div className="row"><h3>Know when someone signs in.</h3><p>We let you know whenever someone signs in to your account.</p></div>
-                <div className="row"><h3>Your data stays private.</h3><p>We don’t sell your personal data or share it with advertisers.</p></div>
+                <div className="row"><h3>You approve every payment.</h3><p>No payment goes through without your PIN.</p></div>
+                <div className="row"><h3>Your account stays protected.</h3><p>New devices must pass an extra security check.</p></div>
+                <div className="row"><h3>You’re always in the know.</h3><p>Get notified when someone signs in to your account.</p></div>
+                <div className="row"><h3>Your data is yours.</h3><p>We don’t sell your personal information or share it with advertisers.</p></div>
               </div>
             </div>
           </div>
