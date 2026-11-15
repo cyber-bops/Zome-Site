@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { links } from '@/lib/links'
 
-type Item = { label: string; href: string; out?: boolean }
+type Item = { label: string; href: string; out?: boolean; tab?: boolean }
 
 // The footer's link columns: a bold heading over plain links. Links that leave the
-// site (the web app, the merchant dashboard) carry a small ↗.
+// site (the web app, the merchant dashboard, social accounts) carry a small ↗.
 const COLUMNS: { title: string; items: Item[] }[] = [
   { title: 'Personal', items: [
     { label: 'How it works', href: '/#stage' },
@@ -23,6 +23,11 @@ const COLUMNS: { title: string; items: Item[] }[] = [
     { label: 'Care Fund questions', href: '/help#care-fund' },
     { label: 'Merchant questions', href: '/help#merchants' },
     { label: 'Contact support', href: `mailto:${links.support}` },
+  ] },
+  { title: 'Company', items: [
+    { label: 'Contact', href: `mailto:${links.support}` },
+    { label: 'Instagram', href: links.social.instagram, out: true, tab: true },
+    { label: 'X', href: links.social.x, out: true, tab: true },
   ] },
   { title: 'Legal', items: [
     { label: 'Privacy Policy', href: '/privacy' },
@@ -45,7 +50,7 @@ export function Footer() {
             <h2>{c.title}</h2>
             {c.items.map(i => i.href.startsWith('/') && !i.out
               ? <Link key={i.label} href={i.href}>{i.label}</Link>
-              : <a key={i.label} href={i.href}>{i.label}{i.out && <> <Out /></>}</a>)}
+              : <a key={i.label} href={i.href} {...(i.tab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{i.label}{i.out && <> <Out /></>}</a>)}
           </nav>
         ))}
       </div>
