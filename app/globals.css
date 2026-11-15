@@ -121,8 +121,10 @@ h1, h2, h3 { font-weight: 500; margin: 0; text-wrap: balance; }
 .row { display: grid; gap: 6px; padding: 20px 0 22px; border-top: 1px solid var(--rule); }
 .row h3 { font-size: 19px; letter-spacing: -.02em; line-height: 1.25; }
 .row p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 42ch; }
+.row p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .closer { text-align: center; padding-block: clamp(90px, 14vw, 150px) clamp(40px, 6vw, 60px); }
 .closer .h2 { max-width: 16ch; margin: 16px auto 0; }
+.closer .lead { margin: 18px auto 0; }
 .closer .btns { justify-content: center; }
 
 /* ── Reveals (armed only when script runs and motion is welcome) ── */

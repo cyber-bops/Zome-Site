@@ -7,8 +7,8 @@ import { Reveals } from '@/components/Reveals'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://myzome.app'),
-  title: { default: 'Zome · Money kept for your care', template: '%s · Zome' },
-  description: 'Put money aside for your health, pay for care in seconds, and let family help with the big bills. For clinics, pharmacies and labs: get paid on the spot.',
+  title: { default: 'Zome · Be ready for the cost of care', template: '%s · Zome' },
+  description: 'Save for healthcare, pay clinics, pharmacies and labs from your Care Purse, and get help from family and friends with a Care Fund.',
   openGraph: { siteName: 'Zome', type: 'website', locale: 'en_NG' },
   robots: { index: true, follow: true },
 }

@@ -7,7 +7,7 @@ import { Rings } from '@/components/Rings'
 import { links } from '@/lib/links'
 
 // Personal: the mark's three rings carry the story (Save, Pay, Give), then a Care Fund
-// receipt prints, then safety. Cypher's quiet white page, with one dark band.
+// receipt prints, then safety and control. Cypher's quiet white page, with one dark band.
 export default function Personal() {
   return (
     <>
@@ -16,37 +16,37 @@ export default function Personal() {
       <main className="personal">
         <section className="wrap hero">
           <div>
-            <h1 className="h1 rise"><span>Save it.</span><span>Spend it on care.</span><span className="soft">Share the load.</span></h1>
-            <p className="lead fade">Put money aside for your health, pay for care in seconds, and let the people who love you help when it matters most.</p>
+            <h1 className="h1 rise"><span>Be ready for</span><span className="soft">the cost of care.</span></h1>
+            <p className="lead fade">Save for healthcare, pay when you need it, and get help from the people around you.</p>
             <div className="go fade">
               <a className="pill-btn" href={links.personal.start}><span className="dot" />Get started</a>
-              <a className="ulink" href="#stage">How Zome works <Arrow /></a>
+              <a className="ulink" href="#stage">How it works <Arrow /></a>
             </div>
             <div className="scrollcue fade" aria-hidden="true"><i /><span className="tag">Scroll</span></div>
           </div>
         </section>
 
-        <section className="stage" id="stage" aria-label="How Zome works">
+        <section className="stage" id="stage" aria-label="How it works">
           <div className="pin wrap">
             <div className="panes">
-              <Pane on word="Save" title="Care Purse" lead="Money for your health, kept apart from everyday spending, so it’s there the moment you need it."
-                facts={[['Top up', 'From any bank app'], ['Family can add to it', 'With one link'], ['It grows', 'Earns while it waits']]} />
-              <Pane word="Pay" title="Pay for care" lead="Pay at clinics, pharmacies and labs in seconds. No cash, no card, no transfer to confirm."
-                facts={[['At the counter', 'Show a code, done'], ['Bigger bills', 'Approve with a tap'], ['Rewards', 'Cashback on some visits']]} />
-              <Pane word="Give" title="Care Fund" lead="When a bill is too big for one person, raise help in minutes. Every naira goes straight to the hospital."
-                facts={[['Anyone can give', 'No app needed'], ['Where it goes', 'The hospital, never a person'], ['Fully open', 'Givers see where it went']]} />
+              <Pane on word="Save" title="Give your health money a place of its own." lead="Save for healthcare at your own pace with Care Purse, and have money ready when you need care."
+                facts={[['Add money', 'From your bank account'], ['Family contributions', 'Loved ones can add to it'], ['Earn interest', 'At the rate shown in the app']]} />
+              <Pane word="Pay" title="Pay for care without the usual back and forth." lead="Pay at clinics, pharmacies and labs on Zome from your Care Purse. No waiting for a transfer to be confirmed."
+                facts={[['At the counter', 'Show your payment code'], ['Larger bills', 'Approve with your PIN'], ['Cashback', 'On eligible payments']]} />
+              <Pane word="Give" title="Some bills are easier to handle together." lead="Create a Care Fund and bring friends and family together to help pay for someone’s healthcare."
+                facts={[['Anyone can contribute', 'No Zome account needed'], ['Money goes to care', 'Verified providers only'], ['Full visibility', 'See how it’s used']]} />
               <div className="progress" aria-hidden="true"><i id="fill" /></div>
             </div>
           </div>
         </section>
 
         <section className="wrap sect" id="where">
-          <div className="sect-head"><span className="tag">Where it went</span></div>
+          <div className="sect-head"><span className="tag">Transparency</span></div>
           <div className="printer">
             <div>
-              <h2 className="h2 rise"><span>Every naira</span><span>leaves a receipt</span></h2>
-              <p className="lead fade">Families can see exactly what their kindness paid for. That’s why people give, and give again.</p>
-              <div className="fade"><Link className="ulink" href="/care-fund">How Care Fund works <Arrow /></Link></div>
+              <h2 className="h2 rise"><span>Know where every</span><span>contribution goes.</span></h2>
+              <p className="lead fade">Every contribution and payment is recorded, so families can see exactly how the money was used.</p>
+              <div className="fade"><Link className="ulink" href="/care-fund">See how Care Fund works <Arrow /></Link></div>
             </div>
             <Printer title="Mum’s knee surgery" sub={['CARE FUND · FOR NGOZI', 'OPENED 02 NOV 2026']}
               lines={[
@@ -63,14 +63,14 @@ export default function Personal() {
         <section className="dark">
           <GoldLines />
           <div className="wrap sect">
-            <div className="sect-head"><span className="tag">Safety</span></div>
+            <div className="sect-head"><span className="tag">Your money, your control</span></div>
             <div className="split">
-              <h2 className="h2 rise"><span>Built to keep</span><span className="dim">your money yours</span></h2>
+              <h2 className="h2 rise"><span>Your money should</span><span className="dim">stay yours.</span></h2>
               <div className="rows">
-                <div className="row"><h3>Only you can pay</h3><p>Every payment needs your PIN. Nobody else can spend your money, even with your phone.</p></div>
-                <div className="row"><h3>New phone? We check it’s you</h3><p>Signing in somewhere new takes a quick code, so a stolen password isn’t enough.</p></div>
-                <div className="row"><h3>We keep watch</h3><p>We tell you whenever someone signs in, so you’re never the last to know.</p></div>
-                <div className="row"><h3>Your data stays yours</h3><p>We never sell it, and no advertiser ever sees it.</p></div>
+                <div className="row"><h3>Only you can approve payments.</h3><p>Every payment needs your PIN. Your money can’t be spent without your approval.</p></div>
+                <div className="row"><h3>We check new sign-ins.</h3><p>Signing in from a new device or browser needs an extra verification code.</p></div>
+                <div className="row"><h3>Know when someone signs in.</h3><p>We let you know whenever someone signs in to your account.</p></div>
+                <div className="row"><h3>Your data stays private.</h3><p>We don’t sell your personal data or share it with advertisers.</p></div>
               </div>
             </div>
           </div>
@@ -78,7 +78,8 @@ export default function Personal() {
 
         <section className="wrap closer">
           <span className="tag">app.myzome.app</span>
-          <h2 className="h2 rise"><span>Start today.</span><span className="soft">Be ready when care can’t wait.</span></h2>
+          <h2 className="h2 rise"><span>Be ready before</span><span className="soft">you need care.</span></h2>
+          <p className="lead center fade">Start putting money aside for your healthcare today.</p>
           <div className="btns fade"><a className="pill-btn" href={links.personal.start}><span className="dot" />Get started</a></div>
         </section>
       </main>

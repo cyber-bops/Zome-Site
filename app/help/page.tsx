@@ -1,49 +1,49 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { Faq, type QA } from '@/components/Faq'
 import { links } from '@/lib/links'
 
-export const metadata: Metadata = { title: 'Help', description: 'Answers about Care Purse, paying for care, Care Fund and getting paid as a merchant, and how to reach Zome.' }
+export const metadata: Metadata = { title: 'Help', description: 'Answers about Care Purse, payments, Care Funds and merchant accounts, and how to reach the Zome team.' }
 
 const PERSONAL: QA[] = [
-  ['What is Care Purse?', 'Money you set aside for your health, in your name, ready whenever you need care. It earns while it waits, and family can add to it.'],
-  ['How do I add money?', 'By bank transfer from any bank app: Zome shows the account, the amount and the fee before you pay. You can also link a bank account and add money by direct debit, on a schedule you set.'],
-  ['How do I pay a clinic or pharmacy?', 'Open your pay code and read the six digits to them, or approve the bill they send you with your PIN. Nothing leaves your Care Purse without your PIN.'],
-  ['What is a family link?', 'A link you share with family. Anyone can send money to your Care Purse through it, without a Zome account, and they get a receipt.'],
-  ['Why does Zome ask for my BVN?', 'Every wallet in Nigeria has to know who it belongs to. You can save before you add it; adding it lets you pay and add more.'],
-  ['I signed in on a new browser and got an email code. Why?', 'It keeps your account safe: the first time you sign in somewhere new, we check it’s really you. On the web, we also sign you out if you step away for a while.'],
+  ['What is Care Purse?', 'Care Purse is where you keep money specifically for healthcare. Add money, earn interest where available, and use your balance to pay for care.'],
+  ['How do I add money?', 'You can add money by bank transfer from any bank app. Zome shows you the account details, amount and applicable fee before you make the transfer. You can also link your bank account and use direct debit where available.'],
+  ['How do I pay a clinic or pharmacy?', 'Open your payment code and show the six digits to the provider. You can also approve a bill sent to your phone using your PIN.'],
+  ['Can family and friends add money to my Care Purse?', 'Yes. Share your family link and anyone can send money to your Care Purse, even if they don’t have a Zome account.'],
+  ['Why does Zome ask for my BVN?', 'We use your BVN or NIN to verify your identity, as required for financial services. You can start saving before completing verification, but you’ll need to verify your identity to access additional features and limits.'],
+  ['Why did I receive a sign-in verification code?', 'We send a code when you sign in from a new device or browser. It’s an extra layer of protection to make sure it’s really you.'],
 ]
 const FUND: QA[] = [
-  ['Who can start a Care Fund?', 'Anyone fully set up on Zome. If it’s for someone else, they (or their guardian) must agree to their name and care being shown.'],
-  ['Where does the money go?', 'It’s held for care and paid only to verified hospitals, clinics, labs and pharmacies. Never to a personal account.'],
-  ['What if the target isn’t reached?', 'Everything raised, less fees, still pays for the patient’s care.'],
-  ['What if a fund is stopped?', 'What’s left goes back to each giver’s bank account, in proportion to their gift, less the transfer fee. If the bank didn’t pass on your account, we’ll contact you to arrange it.'],
+  ['Who can start a Care Fund?', 'Anyone with a fully set-up Zome account can start one. If the fund is for someone else, you must have their consent, or their guardian’s consent, before sharing their details.'],
+  ['Where does the money go?', 'Money raised through Care Fund is held for the patient’s healthcare and paid only to verified hospitals, clinics, laboratories and pharmacies. It is never paid into a personal account.'],
+  ['What happens if we don’t reach the target?', 'The money raised still goes towards the patient’s healthcare, less applicable fees. You don’t have to reach the full target before payments can be made.'],
+  ['What happens if a Care Fund is stopped?', 'Any remaining money is returned to contributors according to their contributions, less applicable transfer fees. If we need additional bank details to process a refund, our support team will contact you.'],
 ]
 const MERCHANT: QA[] = [
-  ['How do patients pay us?', 'They read out their six-digit pay code and you type it in, or you send a bill they approve with their PIN. Patients can pay from Care Purse, family gifts and Care Funds.'],
-  ['When do we get the money?', 'Payments build up as your balance. You pay out to your bank account whenever you choose, and any fee is shown before you confirm.'],
-  ['How do we join?', <>Sign up on the <a href={links.merchant.start}>merchant dashboard</a>. We check your business and confirm your bank account by name before you take payments.</>],
-  ['Can our front desk use it?', 'Yes. Add team members with their own sign-in. Only owners can pay out.'],
+  ['How do patients pay us?', 'Patients can show you their six-digit payment code, or you can send them a bill to approve with their PIN. They can pay using their Care Purse or eligible Care Fund contributions.'],
+  ['When do we receive our money?', 'Payments appear in your merchant balance. You can transfer available funds to your business bank account whenever you choose. Any applicable fee is shown before you confirm.'],
+  ['How do we join Zome as a merchant?', <>Sign up through the <a href={links.merchant.start}>merchant dashboard</a>. We’ll verify your business and confirm your business bank account before you start accepting payments.</>],
+  ['Can other members of our team use Zome?', 'Yes. You can invite team members and give them their own sign-ins. Only business owners can withdraw funds.'],
 ]
-
 
 export default function Help() {
   return (
     <main className="help">
       <section className="wrap page-hero">
         <span className="tag">Help</span>
-        <h1 className="h1 rise"><span>How can we help?</span></h1>
-        <p className="lead fade">Answers to what people ask most. Can’t find yours? Write to us; a person answers.</p>
+        <h1 className="h1 rise"><span>What would you like to know?</span></h1>
+        <p className="lead fade">Find answers about your Care Purse, payments, Care Funds and merchant accounts. Still need help? Send us a message.</p>
         <div className="contact-strip fade">
-          <span><b>Support</b><span className="sel">{links.support}</span></span>
-          <span><b>Privacy</b><span className="sel">{links.privacy}</span></span>
+          <span><b>Support</b><a className="sel" href={`mailto:${links.support}`}>{links.support}</a></span>
+          <span><b>Privacy</b><a className="sel" href={`mailto:${links.privacy}`}>{links.privacy}</a></span>
         </div>
       </section>
       <section className="wrap sect" id="personal"><div className="sect-head"><span className="tag">Care Purse</span></div><Faq items={PERSONAL} /></section>
       <section className="wrap sect" id="care-fund"><div className="sect-head"><span className="tag">Care Fund</span></div><Faq items={FUND} /></section>
       <section className="wrap sect" id="merchants"><div className="sect-head"><span className="tag">Merchants</span></div><Faq items={MERCHANT} /></section>
       <section className="wrap closer">
-        <p className="lead center">The full rules are in the <Link href="/terms">Terms of Service</Link> and the <Link href="/privacy">Privacy Policy</Link>.</p>
+        <h2 className="h2 rise"><span>Still have a question?</span></h2>
+        <p className="lead center fade">We’re happy to help. Send us an email and someone from our team will get back to you.</p>
+        <div className="btns center fade"><a className="pill-btn" href={`mailto:${links.support}`}><span className="dot" />Contact support</a></div>
       </section>
     </main>
   )
