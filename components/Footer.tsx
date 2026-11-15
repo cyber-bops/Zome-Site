@@ -1,29 +1,53 @@
 import Link from 'next/link'
 import { links } from '@/lib/links'
 
-// Cypher's footer: the pages in large type on the left, small columns on the right.
+type Item = { label: string; href: string; out?: boolean }
+
+// The footer's link columns: a bold heading over plain links. Links that leave the
+// site (the web app, the merchant dashboard) carry a small ↗.
+const COLUMNS: { title: string; items: Item[] }[] = [
+  { title: 'Personal', items: [
+    { label: 'How it works', href: '/#stage' },
+    { label: 'Care Fund', href: '/care-fund' },
+    { label: 'Get started', href: links.personal.start, out: true },
+    { label: 'Sign in', href: links.personal.signIn, out: true },
+  ] },
+  { title: 'Merchant', items: [
+    { label: 'For healthcare businesses', href: '/merchant' },
+    { label: 'Get started', href: links.merchant.start, out: true },
+    { label: 'Sign in', href: links.merchant.signIn, out: true },
+  ] },
+  { title: 'Help', items: [
+    { label: 'Help centre', href: '/help' },
+    { label: 'Care Purse questions', href: '/help#personal' },
+    { label: 'Care Fund questions', href: '/help#care-fund' },
+    { label: 'Merchant questions', href: '/help#merchants' },
+    { label: 'Contact support', href: `mailto:${links.support}` },
+  ] },
+  { title: 'Legal', items: [
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Care Fund terms', href: '/terms#5-care-fund' },
+    { label: 'Privacy requests', href: `mailto:${links.privacy}` },
+  ] },
+]
+
+const Out = () => (
+  <svg className="out" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+)
+
 export function Footer() {
   return (
     <footer className="site-foot">
       <div className="wrap foot">
-        <nav className="big" aria-label="Pages">
-          <Link href="/">Personal</Link>
-          <Link href="/merchant">Merchant</Link>
-          <Link href="/care-fund">Care Fund</Link>
-          <Link href="/help">Help</Link>
-        </nav>
-        <div className="col">
-          <span className="tag">Zome</span>
-          <a href={links.personal.start}>Get started</a>
-          <a href={links.personal.signIn}>Sign in</a>
-          <a href={links.merchant.dashboard}>Merchant dashboard</a>
-        </div>
-        <div className="col">
-          <span className="tag">Legal</span>
-          <Link href="/privacy">Privacy Policy</Link>
-          <Link href="/terms">Terms of Service</Link>
-          <span className="sel">{links.support}</span>
-        </div>
+        {COLUMNS.map(c => (
+          <nav key={c.title} className="col" aria-label={c.title}>
+            <h2>{c.title}</h2>
+            {c.items.map(i => i.href.startsWith('/') && !i.out
+              ? <Link key={i.label} href={i.href}>{i.label}</Link>
+              : <a key={i.label} href={i.href}>{i.label}{i.out && <> <Out /></>}</a>)}
+          </nav>
+        ))}
       </div>
       <div className="wrap legal-line">
         <span>© 2026 Zome Lab Technology Ltd · Lagos, Nigeria</span>

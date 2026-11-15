@@ -28,7 +28,7 @@ export function Header() {
     <header className="site">
       <div className="wrap bar">
         <Link href={merchant ? '/merchant' : '/'} className="logo" aria-label={merchant ? 'Zome Merchant home' : 'Zome home'}>
-          <Mark chrome />
+          <Mark />
           <span className="word">Zome</span>
           {merchant && <span className="sub">Merchant</span>}
         </Link>
