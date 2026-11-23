@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 // The product, shown as it is: a claims screen and a Treasury screen drawn in the
 // dashboard's own pieces. Flat and quiet; colour only where it means something (a
 // claim's status, the growth bars). Names, HMOs and amounts are made up for the
@@ -96,79 +98,106 @@ export function TreasuryStage() {
   )
 }
 
-export function CarePurseStage() {
-  const moves: [string, string, string, boolean][] = [
-    ['Added from your bank', 'Monthly saving', '+₦20,000', true],
-    ['Healing Hands Pharmacy', 'Prescription · receipt', '−₦5,000', false],
-    ['From Mum', '“For your check-up”', '+₦10,000', true],
-    ['Clinix Diagnostics', 'Blood test · receipt', '−₦8,500', false],
-  ]
+// ── Personal: the app on a phone, in its own pieces (mono labels, date tiles, mono
+// amounts, outlined chips, the airmail card, the tab bar), with a few of its
+// notifications and receipts floating beside it.
+
+function Phone({ tab, children }: { tab: 'Purse' | 'Receipts' | 'Family' | 'You'; children: ReactNode }) {
   return (
-    <div className="p-stage fade" aria-hidden="true">
-      <div className="p-ui">
-        <div className="p-ui-top">
-          <span className="p-ui-title">Care Purse</span>
-          <span className="p-meta">November</span>
-        </div>
-        <div className="p-tiles two">
-          <div className="p-t"><span>Ready for care</span><b>₦184,250.00</b><small className="up">+₦30,000 this month</small></div>
-          <div className="p-t"><span>Paid for care</span><b>₦13,500</b><small>2 payments</small></div>
-        </div>
-        <div className="p-rows">
-          {moves.map(([who, what, amt, inn]) => (
-            <div className="p-row two" key={who}>
-              <span className="p-who"><b>{who}</b><span>{what}</span></span>
-              <span className={`p-amt${inn ? ' in' : ''}`}>{amt}</span>
-            </div>
-          ))}
-        </div>
+    <div className="ph">
+      <div className="ph-screen">
+        <div className="ph-status"><span>9:41</span><i /></div>
+        <div className="ph-bar"><span className="ph-logo">Zome</span><span className="ph-av">AO</span></div>
+        <div className="ph-body">{children}</div>
+        <nav className="ph-tabs">{(['Purse', 'Receipts', 'Family', 'You'] as const).map(t => <span key={t} className={t === tab ? 'on' : ''}>{t}</span>)}</nav>
       </div>
-      <div className="p-ui">
-        <div className="p-ui-top"><span className="p-ui-title">Pay at the counter</span></div>
-        <div className="p-code"><span>8</span><span>2</span><span>4</span><i /><span>5</span><span>0</span><span>6</span></div>
-        <p className="p-note">Show this code at the counter.</p>
-        <div className="p-rows">
-          <div className="p-ev"><span><b>Lagoon Hospital</b>Asks for ₦12,500 · Consultation</span><time>Now</time></div>
-          <div className="p-ev"><span><b>Approve with your PIN</b>Paid from your Care Purse, receipt to both of you.</span></div>
-        </div>
+    </div>
+  )
+}
+
+function Receipt({ day, title, chip, sub, amt, inn }: { day: string; title: string; chip?: 'paid' | 'gift'; sub: string; amt: string; inn?: boolean }) {
+  return (
+    <div className="ph-rc">
+      <span className="ph-day">{day}</span>
+      <span className="ph-rc-t"><b>{title}</b><span>{chip && <em className={`ph-chip ${chip}`}>{chip}</em>}{sub}</span></span>
+      <span className={`ph-amt${inn ? ' in' : ''}`}>{amt}</span>
+    </div>
+  )
+}
+
+function Toast({ k, title, sub, amt, className = '' }: { k: string; title: string; sub: string; amt?: string; className?: string }) {
+  return (
+    <div className={`ph-toast ${className}`}>
+      <span className="ph-tk">{k}</span>
+      <span className="ph-tt"><b>{title}</b><span>{sub}</span></span>
+      {amt && <span className="ph-amt in">{amt}</span>}
+    </div>
+  )
+}
+
+export function CarePurseStage() {
+  return (
+    <div className="ph-stage fade" aria-hidden="true">
+      <div className="ph-col">
+        <Phone tab="Purse">
+          <span className="ph-label">Care Purse</span>
+          <span className="ph-bal">₦184,250.00</span>
+          <span className="ph-sub">Ready for care · +₦30,000 this month</span>
+          <div className="ph-btns"><span className="ph-btn blue">Add money</span><span className="ph-btn">Pay</span></div>
+          <span className="ph-label mt">Receipts</span>
+          <Receipt day="14" title="From Mum" chip="gift" sub="Through your family link" amt="+₦10,000.00" inn />
+          <Receipt day="13" title="Healing Hands" chip="paid" sub="From your Care Purse" amt="−₦5,000.00" />
+          <Receipt day="12" title="Added" sub="Bank transfer" amt="+₦20,000.00" inn />
+          <Receipt day="11" title="Cashback" sub="For paying with Zome" amt="+₦25.00" inn />
+        </Phone>
+      </div>
+      <div className="ph-col">
+        <Phone tab="Purse">
+          <span className="ph-label">Pay at the counter</span>
+          <div className="ph-code"><span>8</span><span>2</span><span>4</span><i /><span>5</span><span>0</span><span>6</span></div>
+          <span className="ph-sub">Show this code at the counter.</span>
+          <div className="ph-sheet">
+            <span className="ph-grab" />
+            <span className="ph-label">Lagoon Hospital asks</span>
+            <span className="ph-bal sm">₦12,500.00</span>
+            <span className="ph-sub">Consultation</span>
+            <div className="ph-pin"><i className="on" /><i className="on" /><i className="on" /><i className="on" /><i /><i /></div>
+            <span className="ph-btn blue wide">Approve</span>
+          </div>
+        </Phone>
+      </div>
+      <div className="ph-float">
+        <Toast k="₦" title="From Mum" sub="“For your check-up”" amt="+₦10,000" className="t1" />
+        <Toast k="✓" title="Paid Lagoon Hospital" sub="Receipt sent to you both" className="t2" />
+        <Toast k="%" title="Cashback" sub="For paying with Zome" amt="+₦25.00" className="t3" />
       </div>
     </div>
   )
 }
 
 export function CareFundStage() {
-  const gifts: [string, string, string][] = [
-    ['Tunde O.', '“Get well soon, Mama.”', '₦20,000'],
-    ['Anonymous', '', '₦5,000'],
-    ['Ada & Chidi', '“We’re praying for you.”', '₦50,000'],
-    ['Church family', '', '₦75,000'],
-  ]
   return (
-    <div className="p-stage fade" aria-hidden="true">
-      <div className="p-ui">
-        <div className="p-ui-top">
-          <span className="p-ui-title">Mum’s knee surgery</span>
-          <span className="p-meta">For Ngozi</span>
-        </div>
-        <div className="p-raised"><b>₦496,000</b><span>raised of ₦600,000 · 38 gifts</span></div>
-        <span className="p-pb light"><i style={{ width: '83%' }} /></span>
-        <div className="p-rows gap">
-          {gifts.map(([who, note, amt]) => (
-            <div className="p-row two" key={who}>
-              <span className="p-who"><b>{who}</b>{note && <span>{note}</span>}</span>
-              <span className="p-amt in">{amt}</span>
-            </div>
-          ))}
-        </div>
+    <div className="ph-stage fade" aria-hidden="true">
+      <div className="ph-col">
+        <Phone tab="Family">
+          <span className="ph-label">Family</span>
+          <span className="ph-h">Let family add to your care.</span>
+          <div className="ph-air">
+            <span className="ph-label">Care Fund · 30 days left</span>
+            <span className="ph-h sm">Mum’s knee surgery at Lagoon Hospital</span>
+            <span className="ph-bal sm">₦496,000.00</span>
+            <span className="ph-sub">of ₦600,000.00 · 38 gifts</span>
+            <span className="ph-pb"><i style={{ width: '83%' }} /></span>
+            <div className="ph-btns"><span className="ph-btn blue">Share on WhatsApp</span></div>
+          </div>
+          <Receipt day="14" title="Tunde O." chip="gift" sub="“Get well soon, Mama.”" amt="+₦20,000.00" inn />
+          <Receipt day="13" title="Lagoon Hospital" chip="paid" sub="Surgery, part payment" amt="−₦250,000.00" />
+        </Phone>
       </div>
-      <div className="p-ui">
-        <div className="p-ui-top"><span className="p-ui-title">Paid for care</span></div>
-        <div className="p-rows">
-          <div className="p-ev"><span><b>Lagoon Hospital</b>Surgery, part payment · ₦250,000</span><time>Verified</time></div>
-          <div className="p-ev"><span><b>Clinix Diagnostics</b>Knee MRI · ₦65,000</span><time>Verified</time></div>
-          <div className="p-ev"><span><b>Healing Hands Pharmacy</b>Prescription · ₦5,000</span><time>Verified</time></div>
-        </div>
-        <p className="p-note">Paid straight to the provider, never to a personal account.</p>
+      <div className="ph-float side">
+        <Toast k="₦" title="Ada & Chidi gave" sub="“We’re praying for you.”" amt="+₦50,000" className="t1" />
+        <Toast k="✓" title="Paid Clinix Diagnostics" sub="Knee MRI · verified provider" className="t2" />
+        <Toast k="↗" title="Anyone can give" sub="From their bank app, no Zome account" className="t3" />
       </div>
     </div>
   )
