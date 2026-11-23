@@ -193,8 +193,10 @@ export function TreasuryStage() {
 
 function Phone({ tab, children }: { tab: 'Purse' | 'Receipts' | 'Family' | 'You'; children: ReactNode }) {
   return (
+    <>
+    <div className="ph-shot">
     <div className="ph">
-      <span className="ph-edge r" /><span className="ph-edge l" /><span className="ph-floor" />
+      <span className="ph-edge r" /><span className="ph-edge l" />
       <span className="ph-key k1" /><span className="ph-key k2" /><span className="ph-key k3" /><span className="ph-key k4" />
       <div className="ph-bezel"><div className="ph-screen">
         <span className="ph-glare" />
@@ -205,6 +207,9 @@ function Phone({ tab, children }: { tab: 'Purse' | 'Receipts' | 'Family' | 'You'
         <span className="ph-home" />
       </div></div>
     </div>
+    </div>
+    <span className="ph-contact" /><span className="ph-ambient" />
+    </>
   )
 }
 
