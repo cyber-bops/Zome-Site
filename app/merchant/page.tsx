@@ -30,7 +30,7 @@ export default function Merchant() {
 
       <section className="wrap sect">
         <div className="sect-head"><span className="tag">How it works</span></div>
-        <h2 className="h2 rise mfeat-h"><span>Getting paid should be</span><span className="soft">the easy part.</span></h2>
+        <h2 className="h2 rise mfeat-h"><span className="soft">Getting paid should be</span><span>the easy part.</span></h2>
         <div className="mfeat">
           <div><span className="big">6</span><h3>Patient payment codes</h3><p className="fade">Patients show their six-digit payment code. Enter it to collect payment and receive confirmation.</p></div>
           <div><span className="big">1</span><h3>Payment requests</h3><p className="fade">Send a bill directly to a patient’s phone. They review the amount and approve it with their PIN.</p></div>
@@ -39,9 +39,9 @@ export default function Merchant() {
       </section>
 
       <section className="wrap sect" id="claims">
-        <div className="sect-head"><span className="tag c-violet">HMO claims</span></div>
+        <div className="sect-head"><span className="tag">HMO claims</span></div>
         <div className="stage-head">
-          <h2 className="h2 rise"><span>HMO claims, sent right</span><span className="soft">and paid sooner.</span></h2>
+          <h2 className="h2 rise"><span className="soft">HMO claims, sent right</span><span>and paid sooner.</span></h2>
           <a className="btn-blue fade" href={links.merchant.start}>Start billing HMOs <Arrow /></a>
         </div>
         <ClaimsStage />
@@ -55,9 +55,9 @@ export default function Merchant() {
       <section className="wrap" id="treasury">
         <div className="inset">
           <div className="inset-in">
-            <span className="tag c-amber">Treasury</span>
+            <span className="tag">Treasury</span>
             <div className="stage-head">
-              <h2 className="h2 rise"><span>Money you don’t need yet</span><span className="dim">can grow meanwhile.</span></h2>
+              <h2 className="h2 rise"><span className="dim">Money you don’t need yet</span><span>can grow meanwhile.</span></h2>
               <a className="btn-light fade" href={links.merchant.start}>Open a plan <Arrow /></a>
             </div>
             <TreasuryStage />
@@ -86,8 +86,8 @@ export default function Merchant() {
         <div className="sunrise" aria-hidden="true" />
         <div className="wrap sect">
           <div className="sect-head"><span className="tag">Another way to receive payments</span></div>
-          <h2 className="h2 rise wide-h"><span>Healthcare payments don’t</span><span className="dim">always come from one person.</span></h2>
-          <p className="lead fade">When a patient needs help covering the cost of care, their family and friends can contribute through a Zome Care Fund. Once ready, the money goes directly to your verified business.</p>
+          <h2 className="h2 rise wide-h"><span className="dim">Healthcare payments don’t</span><span>always come from one person.</span></h2>
+          <p className="lead fade">When a patient needs help covering the cost of care, their family and friends can contribute through a Zome Care Fund. Once ready, <em className="hl">the money goes directly to your verified business.</em></p>
           <div className="secure">
             <div><h3>Verified healthcare providers</h3><p>Only verified healthcare businesses can receive Care Fund payments.</p></div>
             <div><h3>All your payments in one place</h3><p>See incoming payments and track your merchant balance from your dashboard.</p></div>
@@ -98,7 +98,7 @@ export default function Merchant() {
 
       <section className="wrap closer">
         <span className="tag">partners.myzome.app</span>
-        <h2 className="h2 rise"><span>Make it easier</span><span className="soft">to get paid.</span></h2>
+        <h2 className="h2 rise"><span className="soft">Make it easier</span><span>to get paid.</span></h2>
         <p className="lead center fade">Join Zome to get paid by patients and HMOs, and let what you’ve earned grow.</p>
         <div className="btns center fade">
           <a className="btn-blue" href={links.merchant.start}>Get started <Arrow /></a>

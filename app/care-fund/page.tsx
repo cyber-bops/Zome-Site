@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { GoldLines } from '@/components/GoldLines'
 import { Arrow } from '@/components/Mark'
 import { Printer } from '@/components/Printer'
 import { CareFundStage } from '@/components/Stages'
@@ -17,8 +16,8 @@ export default function CareFund() {
     <main className="carefund">
       <section className="wrap page-hero">
         <span className="tag">Care Fund</span>
-        <h1 className="h1 rise"><span>When the bill is</span><span className="soft">bigger than the purse.</span></h1>
-        <p className="lead fade">Bring friends and family together to raise money for someone’s healthcare. Everyone can contribute, and every payment goes towards care.</p>
+        <h1 className="h1 rise"><span className="soft">When the bill is</span><span>bigger than the purse.</span></h1>
+        <p className="lead fade">Bring friends and family together to raise money for someone’s healthcare. Everyone can contribute, and <em className="hl">every payment goes towards care.</em></p>
         <div className="go fade">
           <a className="pill-btn" href={links.personal.careFund}><span className="dot" />Start a Care Fund</a>
           <a className="ulink" href="#how">How it works <Arrow /></a>
@@ -26,7 +25,7 @@ export default function CareFund() {
       </section>
 
       <section className="wrap sect" id="how">
-        <div className="sect-head"><span className="tag c-green">How it works</span></div>
+        <div className="sect-head"><span className="tag">How it works</span></div>
         <div className="steps">
           <div className="fade"><span className="step">Start</span><h3>Tell us what the care is for.</h3><p>Create a Care Fund with the patient’s details, what they need and how much it will cost.</p></div>
           <div className="fade"><span className="step">Share</span><h3>Share it with people who care.</h3><p>Send your link to friends and family. Anyone can contribute from their bank app, without downloading Zome.</p></div>
@@ -55,11 +54,10 @@ export default function CareFund() {
       </section>
 
       <section className="dark">
-        <GoldLines />
         <div className="wrap sect">
           <div className="sect-head"><span className="tag">Trust</span></div>
           <div className="split">
-            <h2 className="h2 rise"><span>Giving should come</span><span className="dim">with peace of mind.</span></h2>
+            <h2 className="h2 rise"><span className="dim">Giving should come</span><span>with peace of mind.</span></h2>
             <div className="rows">
               <div className="row"><h3>Money goes towards healthcare.</h3><p>Care Fund contributions are paid only to verified healthcare providers, never to an organiser’s personal account.</p></div>
               <div className="row"><h3>Every contribution matters.</h3><p>Even when the target isn’t reached, the money raised still goes towards the patient’s care, less applicable fees.</p></div>
@@ -71,7 +69,7 @@ export default function CareFund() {
       </section>
 
       <section className="wrap closer">
-        <h2 className="h2 rise"><span>Start with a link.</span><span className="soft">Bring everyone together.</span></h2>
+        <h2 className="h2 rise"><span className="soft">Start with a link.</span><span>Bring everyone together.</span></h2>
         <p className="lead center fade">Create a Care Fund and share it with the people who can help.</p>
         <div className="btns center fade"><a className="pill-btn" href={links.personal.careFund}><span className="dot" />Start a Care Fund</a></div>
       </section>

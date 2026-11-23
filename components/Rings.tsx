@@ -55,10 +55,10 @@ export function Rings() {
         const k = smooth(clamp((H * .7 - r.top) / (H * .7)))
         const heroY = 64 + S * 1.45 - scrollY
         const stageY = Math.max(r.top, 0) + Math.min(r.bottom - H, 0) + H * .26
-        dip = 1 - Math.sin(Math.PI * k) * .97
+        dip = smooth(clamp((Math.abs(k - .5) - .04) / .22)) // the rings shrink away and grow back, never fade
         target = { cx: W / 2, cy: k < .5 ? heroY : stageY, spread: k * .28, scale: .86 + .14 * (1 - k) }
       } else {
-        const heroY = H * .5 - scrollY * .15, stageY = H * .5
+        const heroY = H * .5 - scrollY * .15, stageY = H * .5 + Math.min(r.bottom - H, 0)
         target = { cx: W * .73, cy: heroY + (stageY - heroY) * e, spread: e * .55, scale: 1 }
       }
 
@@ -66,31 +66,32 @@ export function Rings() {
       if (n !== lit) { lit = n; panes.forEach((el, i) => el.classList.toggle('on', i === lit)) }
       if (fill) fill.style.transform = `scaleX(${p.toFixed(3)})`
 
-      const base = 1 - clamp((H * .9 - r.bottom) / (H * .6))
+      const base = r.bottom > -S * 2 ? 1 : 0 // solid until they've scrolled off with the stage
       if (!s.ready) { Object.assign(s, target); s.ready = true }
       s.cx += (target.cx - s.cx) * g
-      s.cy = narrow ? target.cy : s.cy + (target.cy - s.cy) * g // a phone's rings move with the page, exactly
+      // Rings that ride the page move with it exactly; only the hero-to-stage move glides.
+      s.cy = narrow || r.bottom < H ? target.cy : s.cy + (target.cy - s.cy) * g
       s.spread += (target.spread - s.spread) * g; s.scale += (target.scale - s.scale) * g
       let moving = Math.abs(target.cy - s.cy) > .3 || Math.abs(target.cx - s.cx) > .3
       for (let i = 0; i < 3; i++) {
         const focused = e > .2 && i === lit
-        const wantA = base * (e > .2 ? (focused ? 1 : .18) : 1)
-        s.a[i] += (wantA - s.a[i]) * g * .8
+        const wantA = base
+        s.a[i] = wantA // never see-through: a ring is either there or not drawn
         s.f[i] += ((focused ? 1 : 0) - s.f[i]) * g * .8
         if (Math.abs(wantA - s.a[i]) > .005) moving = true
       }
 
       if (!ctx && !gl) { if (!none) raf = requestAnimationFrame(frame); return } // the 3D drawing is still loading
       ctx?.clearRect(0, 0, W, H)
-      const visible = Math.max(...s.a) * dip > .01
+      const visible = Math.max(...s.a) > .01 && dip > .01
       if (visible) {
         const rings: Ring[] = MARK.map((m, i) => ({
           dy: m.dy * (1 + s.spread),
           // A slow breath: each ring tips a little, out of step with the others.
           tilt: m.tilt * (1 - s.spread * .3) + Math.sin(t * .5 + i * 1.7) * .035,
           squash: .42 + Math.sin(t * .4 + i * 2.3) * .035 + s.f[i] * .05,
-          scale: 1 + s.f[i] * .07,
-          alpha: s.a[i] * dip,
+          scale: dip * (1 + s.f[i] * .12 - (e > .2 ? (1 - s.f[i]) * .1 : 0)),
+          alpha: s.a[i],
         }))
         if (gl) gl.render(s.cx, s.cy, S * s.scale, rings, t)
         else if (ctx) drawRings(ctx, s.cx, s.cy, S * s.scale, rings, { steps: narrow ? 22 : 40, shadow: !narrow })

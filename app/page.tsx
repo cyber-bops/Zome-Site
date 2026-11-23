@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { Intro } from '@/components/Intro'
-import { GoldLines } from '@/components/GoldLines'
 import { Arrow } from '@/components/Mark'
 import { Printer } from '@/components/Printer'
 import { Rings } from '@/components/Rings'
@@ -42,9 +41,9 @@ export default function Personal() {
         </section>
 
         <section className="wrap sect purse-sect" id="purse">
-          <div className="sect-head"><span className="tag c-blue">Care Purse</span></div>
+          <div className="sect-head"><span className="tag">Care Purse</span></div>
           <div className="stage-head">
-            <h2 className="h2 rise"><span>Health money, kept apart</span><span className="soft">and ready at the counter.</span></h2>
+            <h2 className="h2 rise"><span className="soft">Your health money,</span><span>ready at the counter.</span></h2>
             <a className="pill-btn fade" href={links.personal.start}><span className="dot" />Get started</a>
           </div>
           <CarePurseStage />
@@ -55,7 +54,7 @@ export default function Personal() {
           <div className="printer">
             <div>
               <h2 className="h2 rise"><span>Know where every</span><span>contribution goes.</span></h2>
-              <p className="lead fade">Every contribution and payment is recorded, so families can see exactly how the money was used.</p>
+              <p className="lead fade">Every contribution and payment is recorded, so families can <em className="hl">see exactly how the money was used.</em></p>
               <div className="fade"><Link className="ulink" href="/care-fund">See how Care Fund works <Arrow /></Link></div>
             </div>
             <Printer title="Mum’s knee surgery" sub={['CARE FUND · FOR NGOZI', 'OPENED 02 NOV 2026']}
@@ -71,11 +70,10 @@ export default function Personal() {
         </section>
 
         <section className="dark">
-          <GoldLines />
           <div className="wrap sect">
             <div className="sect-head"><span className="tag">Your money, your control</span></div>
             <div className="split">
-              <h2 className="h2 rise"><span>Your money stays</span><span className="dim">in your hands.</span></h2>
+              <h2 className="h2 rise"><span className="dim">Your money stays</span><span>in your hands.</span></h2>
               <div className="rows">
                 <div className="row"><h3>You approve every payment.</h3><p>No payment goes through without your PIN.</p></div>
                 <div className="row"><h3>Your account stays protected.</h3><p>New devices must pass an extra security check.</p></div>

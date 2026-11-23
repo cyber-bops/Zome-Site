@@ -37,6 +37,33 @@ function useStep(live: boolean, n: number, ms: number) {
   return step
 }
 
+/** Turns the phones a little as the page scrolls past and, with a mouse, toward the pointer. */
+function useTilt(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0, px = 0, py = 0
+    const draw = () => {
+      raf = 0
+      const r = el.getBoundingClientRect()
+      const k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)) // -1 above … 1 below
+      el.style.setProperty('--ty', `${(k * 10 + px * 8).toFixed(2)}deg`)
+      el.style.setProperty('--tx', `${(4 - k * 5 - py * 5).toFixed(2)}deg`)
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw) }
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      const r = el.getBoundingClientRect()
+      px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5; kick()
+    }
+    const leave = () => { px = 0; py = 0; kick() }
+    draw()
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick)
+    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave)
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', kick); removeEventListener('resize', kick); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave) }
+  }, [ref])
+}
+
 type Status = 'paid' | 'wait' | 'query' | 'part'
 const LABEL: Record<Status, string> = { paid: 'Paid', wait: 'Sent', query: 'Queried', part: 'Part paid' }
 const CLAIMS: [string, string, number][] = [
@@ -167,19 +194,23 @@ export function TreasuryStage() {
 function Phone({ tab, children }: { tab: 'Purse' | 'Receipts' | 'Family' | 'You'; children: ReactNode }) {
   return (
     <div className="ph">
-      <div className="ph-screen">
-        <div className="ph-status"><span>9:41</span><i /></div>
+      <span className="ph-edge r" /><span className="ph-edge l" /><span className="ph-floor" />
+      <span className="ph-key k1" /><span className="ph-key k2" /><span className="ph-key k3" /><span className="ph-key k4" />
+      <div className="ph-bezel"><div className="ph-screen">
+        <span className="ph-glare" />
+        <div className="ph-status"><span>9:41</span><i /><span className="ph-sig"><b /><b /><b /><b /><em /></span></div>
         <div className="ph-bar"><span className="ph-logo">Zome</span><span className="ph-av">AO</span></div>
         <div className="ph-body">{children}</div>
         <nav className="ph-tabs">{(['Purse', 'Receipts', 'Family', 'You'] as const).map(t => <span key={t} className={t === tab ? 'on' : ''}>{t}</span>)}</nav>
-      </div>
+        <span className="ph-home" />
+      </div></div>
     </div>
   )
 }
 
-function Receipt({ day, title, chip, sub, amt, inn }: { day: string; title: string; chip?: 'paid' | 'gift'; sub: string; amt: string; inn?: boolean }) {
+function Receipt({ day, title, chip, sub, amt, inn, fresh }: { day: string; title: string; chip?: 'paid' | 'gift'; sub: string; amt: string; inn?: boolean; fresh?: boolean }) {
   return (
-    <div className="ph-rc">
+    <div className={`ph-rc${fresh ? ' fresh' : ''}`}>
       <span className="ph-day">{day}</span>
       <span className="ph-rc-t"><b>{title}</b><span>{chip && <em className={`ph-chip ${chip}`}>{chip}</em>}{sub}</span></span>
       <span className={`ph-amt${inn ? ' in' : ''}`}>{amt}</span>
@@ -200,23 +231,35 @@ function Toast({ k, title, sub, amt, className = '' }: { k: string; title: strin
 export function CarePurseStage() {
   const ref = useRef<HTMLDivElement>(null)
   const live = useLive(ref)
+  useTilt(ref)
   // The PIN goes in a digit at a time, the payment goes through, and after a moment it starts over.
   const step = useStep(live, 13, 420)
   const digits = live ? Math.min(step, 6) : 4
   const paid = live && step >= 7
+  const beat = useStep(live, 3, 2900)
+  type R = { day: string; title: string; chip?: 'paid' | 'gift'; sub: string; amt: string; inn?: boolean }
+  const base: R[] = [
+    { day: '14', title: 'From Mum', chip: 'gift', sub: 'Through your family link', amt: '+₦10,000.00', inn: true },
+    { day: '13', title: 'Healing Hands', chip: 'paid', sub: 'From your Care Purse', amt: '−₦5,000.00' },
+    { day: '12', title: 'Added', sub: 'Bank transfer', amt: '+₦20,000.00', inn: true },
+    { day: '11', title: 'Cashback', sub: 'For paying with Zome', amt: '+₦25.00', inn: true },
+  ]
+  const arrivals: R[] = [
+    { day: '15', title: 'From Dad', chip: 'gift', sub: '“Get the check-up done”', amt: '+₦5,000.00', inn: true },
+    { day: '15', title: 'Clinix Diagnostics', chip: 'paid', sub: 'From your Care Purse', amt: '−₦8,500.00' },
+  ]
+  const receipts = [...arrivals.slice(0, beat).reverse(), ...base].slice(0, 4)
+  const balance = [18425000, 18925000, 18075000][beat]
   return (
     <div ref={ref} className="ph-stage fade" aria-hidden="true">
       <div className="ph-col">
         <Phone tab="Purse">
           <span className="ph-label">Care Purse</span>
-          <span className="ph-bal">₦184,250.00</span>
+          <span className="ph-bal" key={balance}>{naira(balance, true)}</span>
           <span className="ph-sub">Ready for care · +₦30,000 this month</span>
           <div className="ph-btns"><span className="ph-btn blue">Add money</span><span className="ph-btn">Pay</span></div>
           <span className="ph-label mt">Receipts</span>
-          <Receipt day="14" title="From Mum" chip="gift" sub="Through your family link" amt="+₦10,000.00" inn />
-          <Receipt day="13" title="Healing Hands" chip="paid" sub="From your Care Purse" amt="−₦5,000.00" />
-          <Receipt day="12" title="Added" sub="Bank transfer" amt="+₦20,000.00" inn />
-          <Receipt day="11" title="Cashback" sub="For paying with Zome" amt="+₦25.00" inn />
+          {receipts.map((r, i) => <Receipt key={r.title + r.amt} {...r} fresh={live && beat > 0 && i === 0} />)}
         </Phone>
       </div>
       <div className="ph-col">
@@ -244,8 +287,19 @@ export function CarePurseStage() {
 }
 
 export function CareFundStage() {
+  const ref = useRef<HTMLDivElement>(null)
+  const live = useLive(ref)
+  useTilt(ref)
+  const beat = useStep(live, 3, 2700)
+  const gifts = [
+    { day: '15', title: 'Kemi & family', sub: '“Strength, Mama.”', amt: '+₦25,000.00' },
+    { day: '15', title: 'Bisi A.', sub: '“Praying for you.”', amt: '+₦10,000.00' },
+  ]
+  const raised = [49600000, 50600000, 53100000][beat]
+  const count = 38 + beat
+  const shown = [...gifts.slice(2 - beat)]
   return (
-    <div className="ph-stage fade" aria-hidden="true">
+    <div ref={ref} className="ph-stage fade" aria-hidden="true">
       <div className="ph-col">
         <Phone tab="Family">
           <span className="ph-label">Family</span>
@@ -253,13 +307,15 @@ export function CareFundStage() {
           <div className="ph-air">
             <span className="ph-label">Care Fund · 30 days left</span>
             <span className="ph-h sm">Mum’s knee surgery at Lagoon Hospital</span>
-            <span className="ph-bal sm">₦496,000.00</span>
-            <span className="ph-sub">of ₦600,000.00 · 38 gifts</span>
-            <span className="ph-pb"><i style={{ width: '83%' }} /></span>
+            <span className="ph-bal sm" key={raised}>{naira(raised, true)}</span>
+            <span className="ph-sub">of ₦600,000.00 · {count} gifts</span>
+            <span className="ph-pb"><i style={{ width: `${(raised / 60000000) * 100}%` }} /></span>
             <div className="ph-btns"><span className="ph-btn blue">Share on WhatsApp</span></div>
           </div>
-          <Receipt day="14" title="Tunde O." chip="gift" sub="“Get well soon, Mama.”" amt="+₦20,000.00" inn />
-          <Receipt day="13" title="Lagoon Hospital" chip="paid" sub="Surgery, part payment" amt="−₦250,000.00" />
+          {[...shown.map(g => ({ ...g, chip: 'gift' as const, inn: true })),
+            { day: '14', title: 'Tunde O.', chip: 'gift' as const, sub: '“Get well soon, Mama.”', amt: '+₦20,000.00', inn: true },
+            { day: '13', title: 'Lagoon Hospital', chip: 'paid' as const, sub: 'Surgery, part payment', amt: '−₦250,000.00' }]
+            .slice(0, 3).map((r, i) => <Receipt key={r.title} {...r} fresh={live && beat > 0 && i === 0} />)}
         </Phone>
       </div>
       <div className="ph-float side">
