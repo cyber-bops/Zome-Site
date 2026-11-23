@@ -14,6 +14,8 @@ const COLUMNS: { title: string; items: Item[] }[] = [
   ] },
   { title: 'Merchant', items: [
     { label: 'For healthcare businesses', href: '/merchant' },
+    { label: 'HMO claims', href: '/merchant#claims' },
+    { label: 'Treasury', href: '/merchant#treasury' },
     { label: 'Get started', href: links.merchant.start, out: true },
     { label: 'Sign in', href: links.merchant.signIn, out: true },
   ] },
