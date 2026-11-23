@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { GoldLines } from '@/components/GoldLines'
 import { Arrow } from '@/components/Mark'
 import { Printer } from '@/components/Printer'
+import { CareFundStage } from '@/components/Stages'
 import { links } from '@/lib/links'
 
 export const metadata: Metadata = {
@@ -25,12 +26,13 @@ export default function CareFund() {
       </section>
 
       <section className="wrap sect" id="how">
-        <div className="sect-head"><span className="tag">How it works</span></div>
+        <div className="sect-head"><span className="tag c-green">How it works</span></div>
         <div className="steps">
           <div className="fade"><span className="step">Start</span><h3>Tell us what the care is for.</h3><p>Create a Care Fund with the patient’s details, what they need and how much it will cost.</p></div>
           <div className="fade"><span className="step">Share</span><h3>Share it with people who care.</h3><p>Send your link to friends and family. Anyone can contribute from their bank app, without downloading Zome.</p></div>
           <div className="fade"><span className="step">Pay</span><h3>Pay for the care needed.</h3><p>Contributions pay verified hospitals, clinics, laboratories and pharmacies, even before the target is reached.</p></div>
         </div>
+        <div className="cf-stage"><CareFundStage /></div>
       </section>
 
       <section className="wrap sect">

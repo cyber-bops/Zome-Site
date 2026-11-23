@@ -4,6 +4,7 @@ import { GoldLines } from '@/components/GoldLines'
 import { Arrow } from '@/components/Mark'
 import { Printer } from '@/components/Printer'
 import { Rings } from '@/components/Rings'
+import { CarePurseStage } from '@/components/Stages'
 import { links } from '@/lib/links'
 
 // Personal: the mark's three rings carry the story (Save, Pay, Give), then a Care Fund
@@ -38,6 +39,15 @@ export default function Personal() {
               <div className="progress" aria-hidden="true"><i id="fill" /></div>
             </div>
           </div>
+        </section>
+
+        <section className="wrap sect purse-sect" id="purse">
+          <div className="sect-head"><span className="tag c-blue">Care Purse</span></div>
+          <div className="stage-head">
+            <h2 className="h2 rise"><span>Health money, kept apart</span><span className="soft">and ready at the counter.</span></h2>
+            <a className="pill-btn fade" href={links.personal.start}><span className="dot" />Get started</a>
+          </div>
+          <CarePurseStage />
         </section>
 
         <section className="wrap sect" id="where">

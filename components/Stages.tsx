@@ -95,3 +95,81 @@ export function TreasuryStage() {
     </div>
   )
 }
+
+export function CarePurseStage() {
+  const moves: [string, string, string, boolean][] = [
+    ['Added from your bank', 'Monthly saving', '+₦20,000', true],
+    ['Healing Hands Pharmacy', 'Prescription · receipt', '−₦5,000', false],
+    ['From Mum', '“For your check-up”', '+₦10,000', true],
+    ['Clinix Diagnostics', 'Blood test · receipt', '−₦8,500', false],
+  ]
+  return (
+    <div className="p-stage fade" aria-hidden="true">
+      <div className="p-ui">
+        <div className="p-ui-top">
+          <span className="p-ui-title">Care Purse</span>
+          <span className="p-meta">November</span>
+        </div>
+        <div className="p-tiles two">
+          <div className="p-t"><span>Ready for care</span><b>₦184,250.00</b><small className="up">+₦30,000 this month</small></div>
+          <div className="p-t"><span>Paid for care</span><b>₦13,500</b><small>2 payments</small></div>
+        </div>
+        <div className="p-rows">
+          {moves.map(([who, what, amt, inn]) => (
+            <div className="p-row two" key={who}>
+              <span className="p-who"><b>{who}</b><span>{what}</span></span>
+              <span className={`p-amt${inn ? ' in' : ''}`}>{amt}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="p-ui">
+        <div className="p-ui-top"><span className="p-ui-title">Pay at the counter</span></div>
+        <div className="p-code"><span>8</span><span>2</span><span>4</span><i /><span>5</span><span>0</span><span>6</span></div>
+        <p className="p-note">Show this code at the counter.</p>
+        <div className="p-rows">
+          <div className="p-ev"><span><b>Lagoon Hospital</b>Asks for ₦12,500 · Consultation</span><time>Now</time></div>
+          <div className="p-ev"><span><b>Approve with your PIN</b>Paid from your Care Purse, receipt to both of you.</span></div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function CareFundStage() {
+  const gifts: [string, string, string][] = [
+    ['Tunde O.', '“Get well soon, Mama.”', '₦20,000'],
+    ['Anonymous', '', '₦5,000'],
+    ['Ada & Chidi', '“We’re praying for you.”', '₦50,000'],
+    ['Church family', '', '₦75,000'],
+  ]
+  return (
+    <div className="p-stage fade" aria-hidden="true">
+      <div className="p-ui">
+        <div className="p-ui-top">
+          <span className="p-ui-title">Mum’s knee surgery</span>
+          <span className="p-meta">For Ngozi</span>
+        </div>
+        <div className="p-raised"><b>₦496,000</b><span>raised of ₦600,000 · 38 gifts</span></div>
+        <span className="p-pb light"><i style={{ width: '83%' }} /></span>
+        <div className="p-rows gap">
+          {gifts.map(([who, note, amt]) => (
+            <div className="p-row two" key={who}>
+              <span className="p-who"><b>{who}</b>{note && <span>{note}</span>}</span>
+              <span className="p-amt in">{amt}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="p-ui">
+        <div className="p-ui-top"><span className="p-ui-title">Paid for care</span></div>
+        <div className="p-rows">
+          <div className="p-ev"><span><b>Lagoon Hospital</b>Surgery, part payment · ₦250,000</span><time>Verified</time></div>
+          <div className="p-ev"><span><b>Clinix Diagnostics</b>Knee MRI · ₦65,000</span><time>Verified</time></div>
+          <div className="p-ev"><span><b>Healing Hands Pharmacy</b>Prescription · ₦5,000</span><time>Verified</time></div>
+        </div>
+        <p className="p-note">Paid straight to the provider, never to a personal account.</p>
+      </div>
+    </div>
+  )
+}

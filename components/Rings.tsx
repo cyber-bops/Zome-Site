@@ -45,11 +45,22 @@ export function Rings() {
       const r = stage.getBoundingClientRect()
       const p = clamp(-r.top / Math.max(1, r.height - H))
       const S = narrow ? Math.min(W * .28, 124) : Math.min(H * .25, W * .14, 210)
-      const heroX = narrow ? W / 2 : W * .73
-      const heroY = narrow ? 64 + S * 1.45 - scrollY * .55 : H * .5 - scrollY * .15
-      const stageX = narrow ? W / 2 : W * .73, stageY = narrow ? H * .25 : H * .5
       const e = smooth(clamp((H - r.top) / H))
-      const target = { cx: heroX + (stageX - heroX) * e, cy: heroY + (stageY - heroY) * e, spread: e * (narrow ? .28 : .55), scale: narrow ? .82 + .18 * (1 - e) : 1 }
+      let target: { cx: number; cy: number; spread: number; scale: number }
+      // On a phone the rings never cross the words: they ride with the page above the
+      // headline, fade as the hero leaves, and come back in the empty top of the stage,
+      // then scroll away with the stage when it lets go.
+      let dip = 1
+      if (narrow) {
+        const k = smooth(clamp((H * .7 - r.top) / (H * .7)))
+        const heroY = 64 + S * 1.45 - scrollY
+        const stageY = Math.max(r.top, 0) + Math.min(r.bottom - H, 0) + H * .26
+        dip = 1 - Math.sin(Math.PI * k) * .97
+        target = { cx: W / 2, cy: k < .5 ? heroY : stageY, spread: k * .28, scale: .86 + .14 * (1 - k) }
+      } else {
+        const heroY = H * .5 - scrollY * .15, stageY = H * .5
+        target = { cx: W * .73, cy: heroY + (stageY - heroY) * e, spread: e * .55, scale: 1 }
+      }
 
       const n = Math.min(2, Math.floor(p * 3 * .999))
       if (n !== lit) { lit = n; panes.forEach((el, i) => el.classList.toggle('on', i === lit)) }
@@ -57,7 +68,8 @@ export function Rings() {
 
       const base = 1 - clamp((H * .9 - r.bottom) / (H * .6))
       if (!s.ready) { Object.assign(s, target); s.ready = true }
-      s.cx += (target.cx - s.cx) * g; s.cy += (target.cy - s.cy) * g
+      s.cx += (target.cx - s.cx) * g
+      s.cy = narrow ? target.cy : s.cy + (target.cy - s.cy) * g // a phone's rings move with the page, exactly
       s.spread += (target.spread - s.spread) * g; s.scale += (target.scale - s.scale) * g
       let moving = Math.abs(target.cy - s.cy) > .3 || Math.abs(target.cx - s.cx) > .3
       for (let i = 0; i < 3; i++) {
@@ -70,7 +82,7 @@ export function Rings() {
 
       if (!ctx && !gl) { if (!none) raf = requestAnimationFrame(frame); return } // the 3D drawing is still loading
       ctx?.clearRect(0, 0, W, H)
-      const visible = Math.max(...s.a) > .01
+      const visible = Math.max(...s.a) * dip > .01
       if (visible) {
         const rings: Ring[] = MARK.map((m, i) => ({
           dy: m.dy * (1 + s.spread),
@@ -78,7 +90,7 @@ export function Rings() {
           tilt: m.tilt * (1 - s.spread * .3) + Math.sin(t * .5 + i * 1.7) * .035,
           squash: .42 + Math.sin(t * .4 + i * 2.3) * .035 + s.f[i] * .05,
           scale: 1 + s.f[i] * .07,
-          alpha: s.a[i],
+          alpha: s.a[i] * dip,
         }))
         if (gl) gl.render(s.cx, s.cy, S * s.scale, rings, t)
         else if (ctx) drawRings(ctx, s.cx, s.cy, S * s.scale, rings, { steps: narrow ? 22 : 40, shadow: !narrow })
