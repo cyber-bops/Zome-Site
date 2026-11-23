@@ -32,9 +32,9 @@ export default function Merchant() {
         <div className="sect-head"><span className="tag">How it works</span></div>
         <h2 className="h2 rise mfeat-h"><span>Getting paid should be</span><span className="soft">the easy part.</span></h2>
         <div className="mfeat">
-          <div><span className="big c-blue">6</span><h3>Patient payment codes</h3><p className="fade">Patients show their six-digit payment code. Enter it to collect payment and receive confirmation.</p></div>
-          <div><span className="big c-violet">1</span><h3>Payment requests</h3><p className="fade">Send a bill directly to a patient’s phone. They review the amount and approve it with their PIN.</p></div>
-          <div><span className="big c-green">0</span><h3>No card terminal required</h3><p className="fade">Accept payments without a card machine. Every completed transaction comes with a receipt for both you and your patient.</p></div>
+          <div><span className="big">6</span><h3>Patient payment codes</h3><p className="fade">Patients show their six-digit payment code. Enter it to collect payment and receive confirmation.</p></div>
+          <div><span className="big">1</span><h3>Payment requests</h3><p className="fade">Send a bill directly to a patient’s phone. They review the amount and approve it with their PIN.</p></div>
+          <div><span className="big">0</span><h3>No card terminal required</h3><p className="fade">Accept payments without a card machine. Every completed transaction comes with a receipt for both you and your patient.</p></div>
         </div>
       </section>
 
@@ -42,7 +42,7 @@ export default function Merchant() {
         <div className="sect-head"><span className="tag c-violet">HMO claims</span></div>
         <div className="stage-head">
           <h2 className="h2 rise"><span>HMO claims, sent right</span><span className="soft">and paid sooner.</span></h2>
-          <a className="btn-dark fade" href={links.merchant.start}>Start billing HMOs <Arrow /></a>
+          <a className="btn-blue fade" href={links.merchant.start}>Start billing HMOs <Arrow /></a>
         </div>
         <ClaimsStage />
         <div className="trio">
@@ -54,12 +54,11 @@ export default function Merchant() {
 
       <section className="wrap" id="treasury">
         <div className="inset">
-          <div className="glow" aria-hidden="true" />
           <div className="inset-in">
             <span className="tag c-amber">Treasury</span>
             <div className="stage-head">
               <h2 className="h2 rise"><span>Money you don’t need yet</span><span className="dim">can grow meanwhile.</span></h2>
-              <a className="btn-dark on-dark fade" href={links.merchant.start}>Open a plan <Arrow /></a>
+              <a className="btn-light fade" href={links.merchant.start}>Open a plan <Arrow /></a>
             </div>
             <TreasuryStage />
             <div className="trio">
