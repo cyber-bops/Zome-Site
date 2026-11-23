@@ -1,28 +1,77 @@
-import type { ReactNode } from 'react'
+'use client'
+
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 // The product, shown as it is: a claims screen and a Treasury screen drawn in the
-// dashboard's own pieces. Flat and quiet; colour only where it means something (a
-// claim's status, the growth bars). Names, HMOs and amounts are made up for the
-// picture; nothing here is a price or a rate.
+// dashboard's own pieces, and the personal app on a phone. Flat and quiet; colour
+// only where it means something. Each picture quietly works while it's on screen (a
+// claim gets paid, interest ticks, a payment is approved), and stays still for anyone
+// who asks for less motion. Names, HMOs and amounts are made up for the picture;
+// nothing here is a price or a rate.
 
 const months = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']
+const naira = (kobo: number, dp = false) =>
+  '₦' + (kobo / 100).toLocaleString('en-NG', { minimumFractionDigits: dp ? 2 : 0, maximumFractionDigits: dp ? 2 : 0 })
+
+/** True while the element is on screen and motion is welcome. */
+function useLive(ref: RefObject<HTMLElement | null>) {
+  const [live, setLive] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold: .35 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref])
+  return live
+}
+
+/** A step that moves on every `ms` while live, wrapping at `n`. */
+function useStep(live: boolean, n: number, ms: number) {
+  const [step, setStep] = useState(0)
+  useEffect(() => {
+    if (!live) return
+    const t = setInterval(() => setStep(s => (s + 1) % n), ms)
+    return () => clearInterval(t)
+  }, [live, n, ms])
+  return step
+}
+
+type Status = 'paid' | 'wait' | 'query' | 'part'
+const LABEL: Record<Status, string> = { paid: 'Paid', wait: 'Sent', query: 'Queried', part: 'Part paid' }
+const CLAIMS: [string, string, number][] = [
+  ['A. Okafor', 'Consultation, malaria test', 1850000],
+  ['T. Bello', 'Antenatal visit', 1200000],
+  ['C. Eze', 'Chest X-ray', 2500000],
+  ['M. Yusuf', 'Admission, 2 nights', 9600000],
+  ['F. Adeyemi', 'Physiotherapy, 3 sessions', 4500000],
+]
+// The story the claims screen plays: one claim paid, a queried one fixed and sent
+// again, a short payment made good after the appeal; then it starts over.
+const SCRIPT: { st: Status[]; paid: number; today: number; queried: number; ev?: [string, string] }[] = [
+  { st: ['paid', 'wait', 'query', 'part', 'paid'], paid: 190625000, today: 18450000, queried: 3 },
+  { st: ['paid', 'paid', 'query', 'part', 'paid'], paid: 191825000, today: 19650000, queried: 3, ev: ['Crestline HMO', 'Paid ₦12,000 for T. Bello.'] },
+  { st: ['paid', 'paid', 'wait', 'part', 'paid'], paid: 191825000, today: 19650000, queried: 2, ev: ['You', 'Fixed the code the HMO queried and sent C. Eze again.'] },
+  { st: ['paid', 'paid', 'wait', 'paid', 'paid'], paid: 193225000, today: 21050000, queried: 2, ev: ['Northgate HMO', 'Paid the ₦14,000 short on M. Yusuf after your appeal.'] },
+]
+const EVENTS: [string, string, string][] = [
+  ['Claim Checker', 'Fixed 4 claims against your tariff before they went out.', '9:41'],
+  ['Crestline HMO', 'Paid ₦184,500 on batch 0412.', '9:12'],
+  ['Appeal Writer', 'Letter ready: ₦14,000 short on M. Yusuf.', 'Yesterday'],
+  ['Follow-up', 'Reminded Northgate HMO: batch 45 days unpaid.', 'Mon'],
+]
 
 export function ClaimsStage() {
-  const rows: [string, string, string, 'paid' | 'wait' | 'query' | 'part', string][] = [
-    ['A. Okafor', 'Consultation, malaria test', '₦18,500', 'paid', 'Paid'],
-    ['T. Bello', 'Antenatal visit', '₦12,000', 'wait', 'Sent'],
-    ['C. Eze', 'Chest X-ray', '₦25,000', 'query', 'Queried'],
-    ['M. Yusuf', 'Admission, 2 nights', '₦96,000', 'part', 'Part paid'],
-    ['F. Adeyemi', 'Physiotherapy, 3 sessions', '₦45,000', 'paid', 'Paid'],
-  ]
-  const events: [string, string, string][] = [
-    ['Claim Checker', 'Fixed 4 claims against your tariff before they went out.', '9:41'],
-    ['Crestline HMO', 'Paid ₦184,500 on batch 0412.', '9:12'],
-    ['Appeal Writer', 'Letter ready: ₦14,000 short on M. Yusuf.', 'Yesterday'],
-    ['Follow-up', 'Reminded Northgate HMO: batch 45 days unpaid.', 'Mon'],
-  ]
+  const ref = useRef<HTMLDivElement>(null)
+  const step = useStep(useLive(ref), SCRIPT.length + 1, 2600) // one beat of rest before it starts over
+  const at = SCRIPT[Math.min(step, SCRIPT.length - 1)]
+  const fresh = SCRIPT.slice(1, Math.min(step, SCRIPT.length - 1) + 1).filter(s => s.ev).map(s => s.ev!).reverse()
+  const events: [string, string, string, boolean][] = [
+    ...fresh.map(([w, t], i) => [w, t, 'Now', i === 0] as [string, string, string, boolean]),
+    ...EVENTS.map(e => [...e, false] as [string, string, string, boolean]),
+  ].slice(0, 4)
   return (
-    <div className="p-stage fade" aria-hidden="true">
+    <div ref={ref} className="p-stage fade" aria-hidden="true">
       <div className="p-ui">
         <div className="p-ui-top">
           <span className="p-ui-title">Claims</span>
@@ -30,15 +79,15 @@ export function ClaimsStage() {
         </div>
         <div className="p-tiles">
           <div className="p-t"><span>Sent</span><b>₦2,418,600</b><small>38 claims</small></div>
-          <div className="p-t"><span>Paid</span><b>₦1,906,250</b><small className="up">+₦184,500 today</small></div>
-          <div className="p-t"><span>Queried</span><b>3</b><small>Letters ready</small></div>
+          <div className="p-t"><span>Paid</span><b key={at.paid} className="p-tick">{naira(at.paid)}</b><small className="up">+{naira(at.today)} today</small></div>
+          <div className="p-t"><span>Queried</span><b key={at.queried} className="p-tick">{at.queried}</b><small>Letters ready</small></div>
         </div>
         <div className="p-rows">
-          {rows.map(([who, what, amt, k, label]) => (
+          {CLAIMS.map(([who, what, amt], i) => (
             <div className="p-row" key={who}>
               <span className="p-who"><b>{who}</b><span>{what}</span></span>
-              <span className="p-amt">{amt}</span>
-              <span className={`p-st p-${k}`}>{label}</span>
+              <span className="p-amt">{naira(amt)}</span>
+              <span key={at.st[i]} className={`p-st p-${at.st[i]} p-tick`}>{LABEL[at.st[i]]}</span>
             </div>
           ))}
         </div>
@@ -46,8 +95,8 @@ export function ClaimsStage() {
       <div className="p-ui">
         <div className="p-ui-top"><span className="p-ui-title">Activity</span></div>
         <div className="p-rows">
-          {events.map(([who, what, when]) => (
-            <div className="p-ev" key={who}><span><b>{who}</b>{what}</span><time>{when}</time></div>
+          {events.map(([who, what, when, isNew]) => (
+            <div className={`p-ev${isNew ? ' new' : ''}`} key={who + what}><span><b>{who}</b>{what}</span><time>{when}</time></div>
           ))}
         </div>
       </div>
@@ -55,11 +104,24 @@ export function ClaimsStage() {
   )
 }
 
+/** "Earned so far", counting up a little at a time while it's on screen. */
+function Earned({ from, live }: { from: number; live: boolean }) {
+  const [k, setK] = useState(from)
+  useEffect(() => {
+    if (!live) return
+    const t = setInterval(() => setK(v => v + 7), 450)
+    return () => clearInterval(t)
+  }, [live])
+  return <b className="p-mono">{naira(k, true)}</b>
+}
+
 export function TreasuryStage() {
   // A year of what's in Treasury, each month a little more.
   const bal = [38, 42, 44, 52, 55, 61, 64, 70, 74, 80, 86, 94]
+  const ref = useRef<HTMLDivElement>(null)
+  const live = useLive(ref)
   return (
-    <div className="p-stage p-dark fade" aria-hidden="true">
+    <div ref={ref} className="p-stage p-dark fade" aria-hidden="true">
       <div className="p-ui">
         <div className="p-ui-top">
           <span className="p-ui-title">Treasury</span>
@@ -67,7 +129,7 @@ export function TreasuryStage() {
         </div>
         <div className="p-tiles two">
           <div className="p-t"><span>In plans</span><b>₦11,250,000</b></div>
-          <div className="p-t"><span>Earned so far</span><b>₦612,480.37</b><small className="up">Added monthly</small></div>
+          <div className="p-t"><span>Earned so far</span><Earned from={61248037} live={live} /><small className="up">Counted daily, added monthly</small></div>
         </div>
         <div className="p-bars">
           {bal.map((b, i) => (
@@ -136,8 +198,14 @@ function Toast({ k, title, sub, amt, className = '' }: { k: string; title: strin
 }
 
 export function CarePurseStage() {
+  const ref = useRef<HTMLDivElement>(null)
+  const live = useLive(ref)
+  // The PIN goes in a digit at a time, the payment goes through, and after a moment it starts over.
+  const step = useStep(live, 13, 420)
+  const digits = live ? Math.min(step, 6) : 4
+  const paid = live && step >= 7
   return (
-    <div className="ph-stage fade" aria-hidden="true">
+    <div ref={ref} className="ph-stage fade" aria-hidden="true">
       <div className="ph-col">
         <Phone tab="Purse">
           <span className="ph-label">Care Purse</span>
@@ -161,14 +229,14 @@ export function CarePurseStage() {
             <span className="ph-label">Lagoon Hospital asks</span>
             <span className="ph-bal sm">₦12,500.00</span>
             <span className="ph-sub">Consultation</span>
-            <div className="ph-pin"><i className="on" /><i className="on" /><i className="on" /><i className="on" /><i /><i /></div>
-            <span className="ph-btn blue wide">Approve</span>
+            <div className="ph-pin">{[0, 1, 2, 3, 4, 5].map(i => <i key={i} className={i < digits ? 'on' : ''} />)}</div>
+            <span className={`ph-btn wide ${paid ? 'done' : 'blue'}`}>{paid ? 'Paid ✓' : 'Approve'}</span>
           </div>
         </Phone>
       </div>
       <div className="ph-float">
         <Toast k="₦" title="From Mum" sub="“For your check-up”" amt="+₦10,000" className="t1" />
-        <Toast k="✓" title="Paid Lagoon Hospital" sub="Receipt sent to you both" className="t2" />
+        <Toast k="✓" title="Paid Lagoon Hospital" sub="Receipt sent to you both" className={`t2${paid ? ' pop' : ''}`} key={paid ? 'paid' : 'wait'} />
         <Toast k="%" title="Cashback" sub="For paying with Zome" amt="+₦25.00" className="t3" />
       </div>
     </div>

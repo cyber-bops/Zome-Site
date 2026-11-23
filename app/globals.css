@@ -612,3 +612,17 @@ main { position: relative; z-index: 1; }
   .ph-toast.t3 { display: none; }
 }
 @media (max-width: 640px) { .ph-col + .ph-col { display: none; } .ph-stage { padding-bottom: 0; } .ph { border-radius: 44px 44px 0 0; padding-bottom: 0; } .ph-screen { border-radius: 36px 36px 0 0; height: 500px; } }
+
+/* ── The pictures at work ── */
+@keyframes tick-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes ev-in { from { opacity: 0; transform: translateY(-6px); background: rgba(23,148,74,.08); } 60% { opacity: 1; transform: none; } to { background: transparent; } }
+@keyframes pop { 0% { transform: scale(.94); opacity: .4; } 60% { transform: scale(1.03); opacity: 1; } 100% { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .p-tick { animation: tick-in .5s var(--ease); }
+  .p-ev.new { animation: ev-in 1.2s var(--ease); border-radius: 8px; }
+  .ph-pin i { transition: background .15s, border-color .15s; }
+  .ph-btn { transition: background .25s; }
+  .ph-toast.pop { animation: pop .6s var(--ease); }
+}
+.p-mono { font-variant-numeric: tabular-nums; }
+.ph-btn.done { background: var(--green); color: #fff; }
