@@ -3,7 +3,7 @@ import { Intro } from '@/components/Intro'
 import { Arrow } from '@/components/Mark'
 import { Printer } from '@/components/Printer'
 import { Rings } from '@/components/Rings'
-import { PurseScene } from '@/components/PurseScene'
+import { HeroScene } from '@/components/HeroScene'
 import { links } from '@/lib/links'
 
 // Personal: the mark's three rings carry the story (Save, Pay, Give), then a Care Fund
@@ -14,17 +14,7 @@ export default function Personal() {
       <Intro />
       <Rings />
       <main className="personal">
-        <section className="wrap hero">
-          <div>
-            <h1 className="h1 rise"><span>Be ready for</span><span className="soft">the cost of care.</span></h1>
-            <p className="lead fade">Save for healthcare, pay when you need it, and get help from the people around you.</p>
-            <div className="go fade">
-              <a className="pill-btn" href={links.personal.start}><span className="dot" />Get started</a>
-              <a className="ulink" href="#stage">How it works <Arrow /></a>
-            </div>
-            <div className="scrollcue fade" aria-hidden="true"><i /><span className="tag">Scroll</span></div>
-          </div>
-        </section>
+        <HeroScene />
 
         <section className="stage" id="stage" aria-label="How it works">
           <div className="pin wrap">
@@ -40,7 +30,6 @@ export default function Personal() {
           </div>
         </section>
 
-        <PurseScene />
 
         <section className="wrap sect" id="where">
           <div className="sect-head"><span className="tag">Transparency</span></div>

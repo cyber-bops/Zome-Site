@@ -129,9 +129,12 @@ treat them as Health Data:
 
 ### 3.5 This website
 
-The website at myzome.app sets no cookies and runs no analytics, advertising or
-tracking scripts. Its fonts are served from our own address, so visiting it tells
-nobody else that you did. Like any web server, ours sees your IP address, the page
+The website at myzome.app sets no cookies and runs no advertising or tracking
+scripts. To see how the website is used, we count visits with Cloudflare Web
+Analytics, which stores nothing on your device and does not identify you: it
+records the page you opened, the page that sent you, and your rough location and
+type of device, from your browser's request. Its fonts are served from our own
+address. Like any web server, ours sees your IP address, the page
 you asked for and when, so it can send the page and keep the site safe; that is not
 linked to any Zome account. Signing in, and everything in your account, happen in
 the web app at app.myzome.app, under this policy. The web app keeps you signed

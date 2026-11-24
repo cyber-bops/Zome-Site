@@ -53,30 +53,25 @@ export function Rings() {
       const S = narrow ? Math.min(W * .36, 152) : Math.min(H * .25, W * .14, 210)
       const e = smooth(clamp((H - r.top) / H))
       let target: { cx: number; cy: number; spread: number; scale: number }
-      // On a phone the rings never cross the words: they ride with the page above the
-      // headline, fade as the hero leaves, and come back in the empty top of the stage,
-      // then scroll away with the stage when it lets go.
-      let dip = 1
+      // The rings belong to the stage: they rise in with it from below, opening and
+      // growing as they come, hold while it plays, and leave with it. Never faded.
+      const k = smooth(clamp(1 - r.top / H))          // 0 as the stage enters … 1 once it's pinned
+      const dip = .55 + .45 * k
+      const ride = Math.max(r.top, 0) + Math.min(r.bottom - H, 0)
       if (narrow) {
-        const k = smooth(clamp((H * .7 - r.top) / (H * .7)))
-        const heroY = 64 + S * 1.4 - scrollY
-        const stageY = Math.max(r.top, 0) + Math.min(r.bottom - H, 0) + (top + bottom) / 2
-        dip = smooth(clamp((Math.abs(k - .5) - .04) / .22)) // the rings shrink away and grow back, never fade
-        target = { cx: W / 2, cy: k < .5 ? heroY : stageY, spread: k * .18, scale: k < .5 ? 1 : stageS / S }
+        target = { cx: W / 2, cy: ride + (top + bottom) / 2, spread: k * .18, scale: stageS / S }
       } else {
-        const heroY = H * .5 - scrollY * .15, stageY = H * .5 + Math.min(r.bottom - H, 0)
-        target = { cx: W * .73, cy: heroY + (stageY - heroY) * e, spread: e * .55, scale: 1 }
+        target = { cx: W * .73, cy: ride + H * .5, spread: k * .55, scale: 1 }
       }
 
       const n = Math.min(2, Math.floor(p * 3 * .999))
       if (n !== lit) { lit = n; panes.forEach((el, i) => el.classList.toggle('on', i === lit)) }
       if (fill) fill.style.transform = `scaleX(${p.toFixed(3)})`
 
-      const base = r.bottom > -S * 2 ? 1 : 0 // solid until they've scrolled off with the stage
+      const base = r.bottom > -S * 2 && r.top < H + S * 2 ? 1 : 0 // there only while the stage is
       if (!s.ready) { Object.assign(s, target); s.ready = true }
       s.cx += (target.cx - s.cx) * g
-      // Rings that ride the page move with it exactly; only the hero-to-stage move glides.
-      s.cy = narrow || r.bottom < H ? target.cy : s.cy + (target.cy - s.cy) * g
+      s.cy = target.cy // they ride the page exactly
       s.spread += (target.spread - s.spread) * g; s.scale += (target.scale - s.scale) * g
       let moving = Math.abs(target.cy - s.cy) > .3 || Math.abs(target.cx - s.cx) > .3
       for (let i = 0; i < 3; i++) {

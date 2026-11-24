@@ -817,3 +817,41 @@ main { position: relative; z-index: 1; }
 .p-ev .blob { width: 30px; height: 30px; }
 .p-ev-ic { width: 30px; height: 30px; border-radius: 9px; background: #F1F2F4; display: grid; place-items: center; font-weight: 600; color: var(--ink-2); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { .p-agents-on::before { animation: none; } }
+
+/* ── Home hero: the studio photograph grows to fill the screen ── */
+.hs { position: relative; height: 175vh; height: 175svh; }
+.hs-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* --g: 1 = inset under the header, 0 = the whole screen. */
+.hs-card { position: absolute; overflow: hidden; background: #EDEDED;
+  top: calc(var(--g, 1) * (var(--head) + 12px)); bottom: calc(var(--g, 1) * 20px);
+  left: calc(var(--g, 1) * max(20px, (100vw - 1280px) / 2 + 32px)); right: calc(var(--g, 1) * max(20px, (100vw - 1280px) / 2 + 32px));
+  border-radius: calc(var(--g, 1) * 36px); }
+.hs-hand { position: absolute; left: -4%; bottom: -1px; width: min(52%, 100vh); }
+.hs-copy { position: absolute; top: 50%; left: 52%; right: max(32px, 5%); max-width: 560px; transform: translateY(-50%); display: grid; gap: 22px; }
+.hs-copy .h1 { font-size: clamp(38px, 4.1vw, 64px); }
+.hs-copy .h1 > span { white-space: nowrap; }
+.hs-copy .lead { margin: 0; }
+.hs-copy .ph-toast { background: #fff; box-shadow: 0 1px 2px rgba(17,19,24,.06); }
+.hs-copy .go { margin-top: clamp(10px, 1.6vw, 22px); }
+@media (max-width: 959px) {
+  .hs-copy { top: calc(28px + (1 - var(--g, 1)) * var(--head)); left: 22px; right: 22px; width: auto; transform: none; gap: 14px; }
+  .hs-copy .hm-notes { display: none; }
+  .hs-copy .h1 { font-size: clamp(30px, 9.4vw, 52px); }
+  .hs-hand { width: 112%; left: -24%; }
+  .hs-card { bottom: calc(var(--g, 1) * 12px); }
+}
+@media (max-width: 959px) and (max-height: 720px) { .hs-copy .lead { display: none; } }
+/* Less motion: the photograph simply fills the first screen. */
+.hs:not(.moving) { height: auto; }
+.hs:not(.moving) .hs-pin { position: relative; }
+.hs:not(.moving) .hs-card { --g: 0; }
+/* The hero's words: headline and line together, then the notes, then the actions. */
+.hs-copy { gap: 0; }
+.hs-copy .h1 { margin: 0; }
+.hs-copy .lead { margin-top: clamp(16px, 1.6vw, 22px); max-width: 44ch; }
+.hs-copy .hm-notes { margin-top: clamp(28px, 3vw, 40px); gap: 10px; }
+.hs-copy .go { margin-top: clamp(32px, 3.6vw, 48px); display: flex; align-items: center; gap: 24px; }
+@media (max-width: 959px) {
+  .hs-copy .lead { margin-top: 14px; }
+  .hs-copy .go { margin-top: 22px; }
+}
