@@ -6,7 +6,7 @@ import { Machine } from './Printer'
 
 // The merchant's till: payments keep printing at the slot and push the older ones up
 // until they fade. Example payments, not real ones.
-const PEOPLE: [string, string][] = [['Ada O.', 'Pay code'], ['Mum’s knee surgery', 'Care Fund'], ['Tunde B.', 'Bill approved'], ['Chiamaka E.', 'Pay code'], ['Family of Bayo', 'Care Fund'], ['Ngozi A.', 'Bill approved'], ['Ifeanyi K.', 'Pay code']]
+const PEOPLE: [string, string][] = [['Ada O.', 'At the counter'], ['Mum’s knee surgery', 'Care Fund'], ['Tunde B.', 'Bill approved'], ['Chiamaka E.', 'At the counter'], ['Family of Bayo', 'Care Fund'], ['Ngozi A.', 'Bill approved'], ['Ifeanyi K.', 'At the counter']]
 const AMOUNTS = [5000, 100000, 12800, 3500, 45000, 22000, 7600, 15000, 2500]
 type Row = { id: number; who: string; how: string; amount: number; at: string }
 const make = (n: number): Row => {
@@ -44,30 +44,6 @@ export function Till() {
         </div>
       </div>
       <Machine />
-    </div>
-  )
-}
-
-// The pay code on a flip board: every few seconds a new code clatters in.
-export function Flip() {
-  const [code, setCode] = useState('917633')
-  const [tick, setTick] = useState(0)
-  useEffect(() => {
-    if (reducedMotion()) return
-    const t = setInterval(() => {
-      if (document.hidden) return
-      setCode(String(Math.floor(Math.random() * 1e6)).padStart(6, '0'))
-      setTick(x => x + 1)
-    }, 4200)
-    return () => clearInterval(t)
-  }, [])
-  return (
-    <div className="flip" role="img" aria-label="A six-digit pay code">
-      {code.split('').map((d, i) => (
-        <span key={`${i}-${tick}`} className={`d${i === 3 ? ' gap' : ''}${tick ? ' go' : ''}`}>
-          <span style={{ animationDelay: `${i * 90}ms` }}>{d}</span>
-        </span>
-      ))}
     </div>
   )
 }

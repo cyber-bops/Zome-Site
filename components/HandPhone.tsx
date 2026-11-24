@@ -36,7 +36,7 @@ export function HandPhone() {
   }, [])
 
   return (
-    <div ref={box} className="hm" aria-label="The Zome app on a phone: Care Purse, a pay code, receipts and Care Fund" role="img">
+    <div ref={box} className="hm" aria-label="The Zome app on a phone: Care Purse, receipts and Care Fund" role="img">
       <div className="hm-stage">
         <img className="hm-photo" src="/mockup/hand.webp" alt="" width={STAGE.w / 2} height={STAGE.h / 2} decoding="async" />
         <div className="hm-screen" style={{

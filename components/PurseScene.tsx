@@ -42,7 +42,7 @@ export function PurseScene() {
         <div className="ps-copy">
           <span className="tag">Care Purse</span>
           <h2 className="h2" id="purse-h"><span className="soft">Your health money,</span><span>ready at the counter.</span></h2>
-          <p className="lead">Save at your own pace, let family add to it, and pay any clinic, pharmacy or lab on Zome with a code.</p>
+          <p className="lead">Save at your own pace, let family add to it, and pay any clinic, pharmacy or lab on Zome from the app.</p>
           <div className="hm-notes" aria-hidden="true">
             <div className="ph-toast"><span className="ph-tk">₦</span><span className="ph-tt"><b>From Mum</b><span>“For your check-up”</span></span><span className="ph-amt in">+₦10,000</span></div>
             <div className="ph-toast"><span className="ph-tk">✓</span><span className="ph-tt"><b>Paid Lagoon Hospital</b><span>Receipt sent to you both</span></span></div>

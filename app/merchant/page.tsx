@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
 import { Arrow } from '@/components/Mark'
-import { Flip, Till } from '@/components/Till'
+import { Till } from '@/components/Till'
 import { links } from '@/lib/links'
 import { ClaimsStage, TreasuryStage } from '@/components/Stages'
 
 export const metadata: Metadata = {
   title: 'For merchants',
-  description: 'Get paid by patients and HMOs without the chase: payment codes at the counter, HMO claims checked and followed up, Care Fund payments, and Treasury for money you don’t need yet.',
+  description: 'Get paid for every patient you see: payments from patients’ phones, HMO claims checked and followed up, Care Fund payments, and Treasury for money you don’t need yet.',
 }
 
-// Merchant: a till tape that keeps printing and a flip-board pay code (Gumloop and
+// Merchant: a till tape that keeps printing (Gumloop and
 // Span's product-first page, in Cypher's style).
 export default function Merchant() {
   return (
@@ -17,9 +17,8 @@ export default function Merchant() {
       <section className="wrap mhero">
         <div>
           <span className="tag fade">For healthcare businesses</span>
-          <h1 className="h1 rise"><span className="soft">Patients pay. HMOs pay.</span><span>You stop chasing.</span></h1>
-          <p className="lead fade">Patients pay with a six-digit code. HMO claims go out checked against the tariff, and are followed up until they’re paid. Money you don’t need yet earns in Treasury.</p>
-          <div className="fade"><Flip /></div>
+          <h1 className="h1 rise"><span className="soft">You treat every patient.</span><span>Get paid for every one.</span></h1>
+          <p className="lead fade">Patients pay from their phone. HMO claims go out right and are followed up until they’re paid. And the money you don’t need yet earns in Treasury.</p>
           <div className="btns fade">
             <a className="btn-blue" href={links.merchant.start}>Get started <Arrow /></a>
             <a className="btn-soft" href={links.merchant.signIn}>Sign in</a>
@@ -32,9 +31,9 @@ export default function Merchant() {
         <div className="sect-head"><span className="tag">How it works</span></div>
         <h2 className="h2 rise mfeat-h"><span className="soft">Getting paid should be</span><span>the easy part.</span></h2>
         <div className="mfeat">
-          <div><span className="big">6</span><h3>Patient payment codes</h3><p className="fade">Patients show their six-digit payment code. Enter it to collect payment and receive confirmation.</p></div>
-          <div><span className="big">1</span><h3>Payment requests</h3><p className="fade">Send a bill directly to a patient’s phone. They review the amount and approve it with their PIN.</p></div>
-          <div><span className="big">0</span><h3>No card terminal required</h3><p className="fade">Accept payments without a card machine. Every completed transaction comes with a receipt for both you and your patient.</p></div>
+          <div><span className="big">1</span><h3>One app for patients</h3><p className="fade">Patients pay from their Care Purse in the Zome app, right at your counter.</p></div>
+          <div><span className="big">2</span><h3>Two receipts, every time</h3><p className="fade">Send a bill to a patient’s phone. They approve it with their PIN, and you each get a receipt.</p></div>
+          <div><span className="big">0</span><h3>No card terminal required</h3><p className="fade">No card machine to rent, charge or repair. Just your phone or computer.</p></div>
         </div>
       </section>
 

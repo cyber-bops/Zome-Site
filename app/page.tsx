@@ -32,7 +32,7 @@ export default function Personal() {
               <Pane on word="Save" title="Give your health money a place of its own." lead="Save for healthcare at your own pace with Care Purse, and have money ready when you need care."
                 facts={[['Add money', 'From your bank account'], ['Family contributions', 'Loved ones can add to it'], ['Earn interest', 'At the rate shown in the app']]} />
               <Pane word="Pay" title="Pay for care without the usual back and forth." lead="Pay at clinics, pharmacies and labs on Zome from your Care Purse. No waiting for a transfer to be confirmed."
-                facts={[['At the counter', 'Show your payment code'], ['Larger bills', 'Approve with your PIN'], ['Cashback', 'On eligible payments']]} />
+                facts={[['At the counter', 'Pay from the app'], ['Larger bills', 'Approve with your PIN'], ['Cashback', 'On eligible payments']]} />
               <Pane word="Give" title="Some bills are easier to handle together." lead="Create a Care Fund and bring friends and family together to help pay for someone’s healthcare."
                 facts={[['Anyone can contribute', 'No Zome account needed'], ['Money goes to care', 'Verified providers only'], ['Full visibility', 'See how it’s used']]} />
               <div className="progress" aria-hidden="true"><i id="fill" /></div>
