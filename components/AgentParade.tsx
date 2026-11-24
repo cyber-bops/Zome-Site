@@ -3,49 +3,42 @@
 import { useEffect, useRef, useState } from 'react'
 import { AgentFace, type AgentID } from './AgentFace'
 
-// The three billing agents on parade: a strip that steps along every so often,
-// each agent growing in at the right, standing full size in the middle, and
-// shrinking away at the left, each at its own tilt. The one arriving in the middle
-// looks pleased with itself. Only while on screen; still for less motion.
-const ORDER: AgentID[] = ['checker', 'appeals', 'followup']
-const TILT = [-10, 7, -4, 12, -7, 3, 9, -12, 5]
-const SIZE = 64, GAP = 12, STEP = SIZE + GAP
-// Scale by slot: 0 just entered … 5 about to leave.
-const SCALE = [0, .5, 1, 1, .5, 0]
+// The three billing agents in a row, taking turns: the one at work hops, looks
+// pleased, and a note under it says what it just did; then the next. Only while on
+// screen; still (all three resting, no notes) for less motion.
+const CREW: { id: AgentID; name: string; did: string }[] = [
+  { id: 'checker', name: 'Claim Checker', did: 'Checked 38 claims' },
+  { id: 'appeals', name: 'Appeal Writer', did: 'Wrote 2 appeals' },
+  { id: 'followup', name: 'Follow-up', did: 'Chased 3 HMOs' },
+]
 
 export function AgentParade() {
   const ref = useRef<HTMLDivElement>(null)
-  const [step, setStep] = useState(0)
+  const [turn, setTurn] = useState(-1)
   const [live, setLive] = useState(false)
   useEffect(() => {
     const el = ref.current
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold: .3 })
+    const io = new IntersectionObserver(([e]) => setLive(e.isIntersecting), { threshold: .4 })
     io.observe(el)
     return () => io.disconnect()
   }, [])
   useEffect(() => {
     if (!live) return
-    const t = setInterval(() => setStep(s => s + 1), 1400)
+    setTurn(t => (t < 0 ? 0 : t))
+    const t = setInterval(() => setTurn(n => (n + 1) % CREW.length), 2200)
     return () => clearInterval(t)
   }, [live])
 
-  const items = Array.from({ length: 8 }, (_, k) => step - 1 + k)
   return (
-    <div ref={ref} className="parade" aria-hidden="true">
-      <div className="parade-track" style={{ transform: `translateX(${-step * STEP}px)` }}>
-        {items.map(i => {
-          const slot = i - step
-          const scale = slot >= 0 && slot < SCALE.length ? SCALE[slot] : 0
-          return (
-            <div key={i} className="parade-item" style={{ left: i * STEP, transform: `scale(${scale})` }}>
-              <div style={{ transform: `rotate(${TILT[((i % TILT.length) + TILT.length) % TILT.length]}deg)` }}>
-                <AgentFace agent={ORDER[((i % 3) + 3) % 3]} size={SIZE} mood={live && slot === 2 ? 'happy' : 'live'} />
-              </div>
-            </div>
-          )
-        })}
-      </div>
+    <div ref={ref} className="crew" aria-hidden="true">
+      {CREW.map((a, i) => (
+        <div key={a.id} className="crew-one" data-on={live && turn === i || undefined}>
+          <span className="crew-face"><AgentFace agent={a.id} size={60} mood={live && turn === i ? 'happy' : 'live'} /></span>
+          <b>{a.name}</b>
+          <span className="crew-did">{a.did}</span>
+        </div>
+      ))}
     </div>
   )
 }
