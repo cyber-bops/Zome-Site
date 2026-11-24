@@ -30,7 +30,7 @@ export default function Merchant() {
 
       <section className="wrap sect">
         <div className="sect-head"><span className="tag">How it works</span></div>
-        <h2 className="h2 rise mfeat-h"><span className="soft">Bill. Approve.</span><span>Paid.</span></h2>
+        <h2 className="h2 rise mfeat-h"><span className="soft">Bill. Approve.</span><span>Get paid.</span></h2>
         <HowSteps />
       </section>
 
