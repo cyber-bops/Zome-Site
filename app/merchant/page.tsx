@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Arrow } from '@/components/Mark'
 import { Till } from '@/components/Till'
+import { AgentParade } from '@/components/AgentParade'
 import { links } from '@/lib/links'
 import { ClaimsStage, HowSteps, TreasuryStage } from '@/components/Stages'
 
@@ -35,6 +36,7 @@ export default function Merchant() {
 
       <section className="wrap sect" id="claims">
         <div className="sect-head"><span className="tag">HMO claims</span></div>
+        <AgentParade />
         <div className="stage-head">
           <h2 className="h2 rise"><span className="soft">HMO claims, sent right</span><span>and paid sooner.</span></h2>
           <a className="btn-blue fade" href={links.merchant.start}>Start billing HMOs <Arrow /></a>
