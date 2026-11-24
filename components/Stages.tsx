@@ -274,45 +274,64 @@ export function CareFundStage() {
   )
 }
 
-/** How a merchant gets paid, in three flat pictures: the bill, the approval, the Wallet. */
+/** How a merchant gets paid, in three flat pictures that play in turn while on
+ * screen: the bill is typed and sent, the patient approves with their PIN, the
+ * money lands in the Wallet. Still, in its finished state, for less motion. */
 export function HowSteps() {
+  const ref = useRef<HTMLOListElement>(null)
+  const live = useLive(ref)
+  const step = useStep(live, 20, 380)
+  const t = live ? step : 19                       // 19: everything done
+  const amount = '12,500.00'
+  const typed = t >= 5 ? amount : amount.slice(0, Math.max(0, Math.round((t / 4) * amount.length)))
+  const sent = t >= 5
+  const dots = t < 7 ? 0 : Math.min(6, t - 6)
+  const approved = t >= 13
+  const landed = t >= 14
+  const on = t < 6 ? 0 : t < 14 ? 1 : 2
+  const rows = [
+    ...(landed ? [['A. Okafor', 'Consultation · just now', '+₦12,500', true] as const] : []),
+    ['T. Bello', 'Antenatal visit · 9:12', '+₦12,000', false] as const,
+    ['F. Adeyemi', 'Physiotherapy · 8:40', '+₦45,000', false] as const,
+  ].slice(0, 2)
   return (
-    <ol className="hw">
-      <li className="hw-step fade">
+    <ol ref={ref} className="hw" data-live={live || undefined}>
+      <li className="hw-step fade" data-on={on === 0 || undefined}>
         <div className="hw-pic">
           <div className="hw-ui">
             <span className="hw-k">New bill</span>
-            <span className="hw-field"><small>Amount</small><b>₦12,500.00</b></span>
+            <span className="hw-field"><small>Amount</small><b>₦{typed}{!sent && live && <i className="hw-caret" />}</b></span>
             <span className="hw-field"><small>For</small><b>Consultation</b></span>
             <span className="hw-field"><small>Patient</small><b>A. Okafor</b></span>
-            <span className="hw-btn">Send bill</span>
+            <span className={`hw-btn${sent ? ' done' : ''}`}>{sent ? 'Sent ✓' : 'Send bill'}</span>
           </div>
         </div>
         <span className="hw-n">01</span>
         <h3>Send a bill</h3>
         <p>Enter the amount and what it’s for. It goes straight to the patient’s phone.</p>
       </li>
-      <li className="hw-step fade">
+      <li className="hw-step fade" data-on={on === 1 || undefined}>
         <div className="hw-pic">
           <div className="hw-ui">
             <span className="hw-k">Lagoon Hospital asks</span>
             <b className="hw-amt">₦12,500.00</b>
             <span className="hw-sub">Consultation · from your Care Purse</span>
-            <span className="hw-pin"><i className="on" /><i className="on" /><i className="on" /><i className="on" /><i /><i /></span>
-            <span className="hw-btn">Approve</span>
+            <span className="hw-pin">{[0, 1, 2, 3, 4, 5].map(i => <i key={i} className={i < (live ? dots : 6) ? 'on' : ''} />)}</span>
+            <span className={`hw-btn blue${approved ? ' done' : ''}`}>{approved ? 'Approved ✓' : 'Approve'}</span>
           </div>
         </div>
         <span className="hw-n">02</span>
         <h3>They approve it</h3>
         <p>The patient approves in the Zome app with their PIN. No card machine, no transfer to wait on.</p>
       </li>
-      <li className="hw-step fade">
+      <li className="hw-step fade" data-on={on === 2 || undefined}>
         <div className="hw-pic">
           <div className="hw-ui">
             <span className="hw-k">Wallet</span>
-            <b className="hw-amt">₦1,284,500.00</b>
-            <span className="hw-row"><span><b>A. Okafor</b><small>Consultation · just now</small></span><em>+₦12,500</em></span>
-            <span className="hw-row"><span><b>T. Bello</b><small>Antenatal visit · 9:12</small></span><em>+₦12,000</em></span>
+            <b className="hw-amt" key={landed ? 'after' : 'before'}>{landed ? '₦1,284,500.00' : '₦1,272,000.00'}</b>
+            {rows.map(([who, what, amt, fresh]) => (
+              <span className={`hw-row${fresh && live ? ' fresh' : ''}`} key={who}><span><b>{who}</b><small>{what}</small></span><em>{amt}</em></span>
+            ))}
           </div>
         </div>
         <span className="hw-n">03</span>
