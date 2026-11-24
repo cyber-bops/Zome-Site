@@ -86,7 +86,7 @@ export function createRings3D(canvas: HTMLCanvasElement, narrow: boolean): Rings
       if (!q) { mesh.visible = false; return }
       const R = S * .46 * q.scale
       mesh.visible = q.alpha > .01
-      mesh.position.set(cx - W / 2, H / 2 - (cy + q.dy * S), 0)
+      mesh.position.set(cx + (q.dx ?? 0) * S - W / 2, H / 2 - (cy + q.dy * S), 0)
       // How open a ring looks is the cosine of how far it is tipped back.
       mesh.rotation.x = Math.acos(Math.min(1, Math.max(.02, q.squash)))
       mesh.rotation.z = -q.tilt

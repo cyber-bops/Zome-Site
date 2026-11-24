@@ -36,7 +36,7 @@ export function Rings() {
     W = innerWidth; H = innerHeight; narrow = W < 860; paneTop = panesEl ? panesEl.offsetTop : H * .5
     const flat = () => { ctx = cv.getContext('2d'); none = !ctx; size(); wake() }
 
-    const s = { cx: 0, cy: 0, spread: 0, scale: 1, a: [1, 1, 1], f: [0, 0, 0], ready: false }
+    const s = { cx: 0, cy: 0, spread: 0, scale: 1, a: [1, 1, 1], f: [0, 0, 0], lf: 0, ready: false }
     let lit = -1, raf = 0, last = 0, idle = 0, wasVisible = false
 
     const frame = (now: number) => {
@@ -49,7 +49,8 @@ export function Rings() {
       // On a phone: as large as the space allows. In the hero, a third of the screen's width;
       // in the stage, the whole gap between the header and the words, the rings centred in it.
       const top = 76, bottom = paneTop - 18
-      const stageS = Math.min(W * .34, Math.max(60, (bottom - top) / 2.1))
+      // On a phone the rings run sideways, one big in the middle: as big as the gap allows.
+      const stageS = Math.min(W * .5, Math.max(80, (bottom - top) / 1.05))
       const S = narrow ? Math.min(W * .36, 152) : Math.min(H * .25, W * .14, 210)
       const e = smooth(clamp((H - r.top) / H))
       let target: { cx: number; cy: number; spread: number; scale: number }
@@ -59,7 +60,7 @@ export function Rings() {
       const dip = .55 + .45 * k
       const ride = Math.max(r.top, 0) + Math.min(r.bottom - H, 0)
       if (narrow) {
-        target = { cx: W / 2, cy: ride + (top + bottom) / 2, spread: k * .18, scale: stageS / S }
+        target = { cx: W / 2, cy: ride + (top + bottom) / 2, spread: 0, scale: stageS / S }
       } else {
         target = { cx: W * .73, cy: ride + H * .5, spread: k * .55, scale: 1 }
       }
@@ -73,7 +74,8 @@ export function Rings() {
       s.cx += (target.cx - s.cx) * g
       s.cy = target.cy // they ride the page exactly
       s.spread += (target.spread - s.spread) * g; s.scale += (target.scale - s.scale) * g
-      let moving = Math.abs(target.cy - s.cy) > .3 || Math.abs(target.cx - s.cx) > .3
+      s.lf += ((lit < 0 ? 0 : lit) - s.lf) * g * .9
+      let moving = Math.abs(target.cy - s.cy) > .3 || Math.abs(target.cx - s.cx) > .3 || Math.abs((lit < 0 ? 0 : lit) - s.lf) > .002
       for (let i = 0; i < 3; i++) {
         const focused = e > .2 && i === lit
         const wantA = base
@@ -86,15 +88,29 @@ export function Rings() {
       ctx?.clearRect(0, 0, W, H)
       const visible = Math.max(...s.a) > .01 && dip > .01
       if (visible) {
-        const rings: Ring[] = MARK.map((m, i) => ({
-          dy: m.dy * (1 + s.spread),
-          // A slow breath: each ring tips a little, out of step with the others.
-          tilt: m.tilt * (1 - s.spread * .3) + Math.sin(t * .5 + i * 1.7) * .035,
-          squash: .42 + Math.sin(t * .4 + i * 2.3) * .035 + s.f[i] * .05,
-          // The ring in focus comes forward; the others step back. All stay solid.
-          scale: dip * (1 + s.f[i] * .18 - (e > .2 ? (1 - s.f[i]) * .13 : 0)),
-          alpha: s.a[i],
-        }))
+        const rings: Ring[] = narrow
+          // A phone: the three side by side, the one in focus big and facing you in the
+          // middle, the others smaller, turned away, half off the screen; the row glides
+          // as the story moves from Save to Pay to Give. They rise in shrunk.
+          ? MARK.map((_, i) => {
+              const d = i - s.lf, near = Math.max(0, 1 - Math.abs(d))
+              return {
+                dx: d * 1.22, dy: 0,
+                tilt: Math.sign(d) * Math.min(1, Math.abs(d)) * .5 + Math.sin(t * .5 + i * 1.7) * .03,
+                squash: .36 + near * .2 + Math.sin(t * .4 + i * 2.3) * .025,
+                scale: dip * (.62 + near * .38),
+                alpha: s.a[i],
+              }
+            })
+          : MARK.map((m, i) => ({
+              dy: m.dy * (1 + s.spread),
+              // A slow breath: each ring tips a little, out of step with the others.
+              tilt: m.tilt * (1 - s.spread * .3) + Math.sin(t * .5 + i * 1.7) * .035,
+              squash: .42 + Math.sin(t * .4 + i * 2.3) * .035 + s.f[i] * .05,
+              // The ring in focus comes forward; the others step back. All stay solid.
+              scale: dip * (1 + s.f[i] * .18 - (e > .2 ? (1 - s.f[i]) * .13 : 0)),
+              alpha: s.a[i],
+            }))
         if (gl) gl.render(s.cx, s.cy, S * s.scale, rings, t)
         else if (ctx) drawRings(ctx, s.cx, s.cy, S * s.scale, rings, { steps: narrow ? 22 : 40, shadow: !narrow })
       } else if (gl && wasVisible) gl.render(s.cx, s.cy, S * s.scale, [], t)

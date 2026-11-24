@@ -33,7 +33,7 @@ export function bands(steps: number): Band[] {
   return out
 }
 
-export type Ring = { dy: number; tilt: number; squash: number; scale: number; alpha: number }
+export type Ring = { dy: number; tilt: number; squash: number; scale: number; alpha: number; dx?: number }
 
 /** The mark at rest: three rings stacked, the outer two tilted, as in the brand file. */
 export const MARK: { dy: number; tilt: number }[] = [{ dy: -.6, tilt: -.36 }, { dy: 0, tilt: 0 }, { dy: .6, tilt: .36 }]
@@ -69,7 +69,7 @@ function ring(ctx: CanvasRenderingContext2D, cx: number, cy: number, R: number, 
 /** Draws the three rings around (cx, cy), S being the mark's size. */
 export function drawRings(ctx: CanvasRenderingContext2D, cx: number, cy: number, S: number, rings: Ring[], opts: { steps: number; shadow: boolean }) {
   const steps = bands(opts.steps)
-  for (const q of rings) ring(ctx, cx, cy + q.dy * S, S * .46 * q.scale, q.tilt, q.squash, S * .14 * q.scale, q.alpha, steps, opts.shadow)
+  for (const q of rings) ring(ctx, cx + (q.dx ?? 0) * S, cy + q.dy * S, S * .46 * q.scale, q.tilt, q.squash, S * .14 * q.scale, q.alpha, steps, opts.shadow)
 }
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
