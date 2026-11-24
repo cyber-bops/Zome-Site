@@ -273,3 +273,52 @@ export function CareFundStage() {
     </div>
   )
 }
+
+/** How a merchant gets paid, in three flat pictures: the bill, the approval, the Wallet. */
+export function HowSteps() {
+  return (
+    <ol className="hw">
+      <li className="hw-step fade">
+        <div className="hw-pic">
+          <div className="hw-ui">
+            <span className="hw-k">New bill</span>
+            <span className="hw-field"><small>Amount</small><b>₦12,500.00</b></span>
+            <span className="hw-field"><small>For</small><b>Consultation</b></span>
+            <span className="hw-field"><small>Patient</small><b>A. Okafor</b></span>
+            <span className="hw-btn">Send bill</span>
+          </div>
+        </div>
+        <span className="hw-n">01</span>
+        <h3>Send a bill</h3>
+        <p>Enter the amount and what it’s for. It goes straight to the patient’s phone.</p>
+      </li>
+      <li className="hw-step fade">
+        <div className="hw-pic">
+          <div className="hw-ui">
+            <span className="hw-k">Lagoon Hospital asks</span>
+            <b className="hw-amt">₦12,500.00</b>
+            <span className="hw-sub">Consultation · from your Care Purse</span>
+            <span className="hw-pin"><i className="on" /><i className="on" /><i className="on" /><i className="on" /><i /><i /></span>
+            <span className="hw-btn">Approve</span>
+          </div>
+        </div>
+        <span className="hw-n">02</span>
+        <h3>They approve it</h3>
+        <p>The patient approves in the Zome app with their PIN. No card machine, no transfer to wait on.</p>
+      </li>
+      <li className="hw-step fade">
+        <div className="hw-pic">
+          <div className="hw-ui">
+            <span className="hw-k">Wallet</span>
+            <b className="hw-amt">₦1,284,500.00</b>
+            <span className="hw-row"><span><b>A. Okafor</b><small>Consultation · just now</small></span><em>+₦12,500</em></span>
+            <span className="hw-row"><span><b>T. Bello</b><small>Antenatal visit · 9:12</small></span><em>+₦12,000</em></span>
+          </div>
+        </div>
+        <span className="hw-n">03</span>
+        <h3>It’s in your Wallet</h3>
+        <p>Confirmed the moment they approve, with a receipt for you both. Withdraw to your bank any time.</p>
+      </li>
+    </ol>
+  )
+}

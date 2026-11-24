@@ -128,10 +128,11 @@ h1, h2, h3 { font-weight: 500; margin: 0; text-wrap: balance; }
 .lead { font-size: 16px; color: var(--ink-2); max-width: 40ch; line-height: 1.55; margin: 0; text-wrap: pretty; }
 .soft { color: var(--ink-soft); }
 .ulink { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; padding: 10px 0 5px; border-bottom: 1px solid currentColor; }
-.pill-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; background: #fff; font-weight: 500; font-size: 15px; box-shadow: 0 1px 2px rgba(21,23,26,.06), 0 10px 30px rgba(21,23,26,.10); transition: transform .3s var(--ease), box-shadow .3s; }
-.pill-btn:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(21,23,26,.06), 0 16px 40px rgba(21,23,26,.14), 0 0 22px -2px rgba(11,111,241,.35); }
+.pill-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 500; font-size: 15px; transition: background .25s, transform .3s var(--ease); }
+.pill-btn:hover { background: var(--blue); transform: translateY(-1px); }
 .pill-btn:active { transform: scale(.98); }
-.pill-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.pill-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); transition: background .25s; }
+.pill-btn:hover .dot { background: #fff; }
 .go { display: flex; gap: 22px; margin-top: 30px; align-items: center; flex-wrap: wrap; }
 .btns { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
 .btns.center { justify-content: center; }
@@ -726,37 +727,43 @@ main { position: relative; z-index: 1; }
 @media (max-width: 959px) { .hm-left { margin-left: -16%; margin-right: 3%; } }
 .hm-copy .h2 { font-size: clamp(34px, 4.2vw, 58px); }
 
-/* ── Care Purse: the hand reaches up into the screen ── */
-.ps { position: relative; height: 230vh; height: 230svh; margin-top: clamp(84px, 14vw, 160px); }
-.ps-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.ps-hand { position: absolute; left: max(-14vw, -150px); bottom: 0; width: min(54vw, 90svh, 880px); transform-origin: 0 100%; }
-.ps.moving .ps-hand { transform: translateY(calc(var(--h, 1) * 105%)) rotate(calc(var(--h, 1) * 9deg)); will-change: transform; }
-.ps-copy { position: absolute; top: 50%; right: max(32px, calc((100vw - 1280px) / 2 + 32px)); width: min(500px, 42vw); transform: translateY(-50%); display: grid; gap: 22px; }
-.ps-copy .h2 { font-size: clamp(34px, 4.2vw, 58px); }
-.ps-copy .lead { margin: 0; }
-@media (max-width: 959px) {
-  .ps { height: 210svh; }
-  .ps-copy { top: calc(var(--head) + 28px); left: 20px; right: 20px; width: auto; transform: none; gap: 14px; }
-  .ps-copy .hm-notes { display: none; }
-  .ps-hand { width: 122vw; left: -40vw; }
-}
-/* For less motion: no holding, no lifting; the hand sits at the foot of the section. */
-.ps:not(.moving) { height: auto; }
-.ps:not(.moving) .ps-pin { position: relative; height: auto; min-height: 100svh; }
-@media (max-width: 959px) and (max-height: 740px) { .ps-copy .lead { display: none; } .ps-hand { width: 100vw; left: -30vw; } }
 
-/* The button's stroke: a thin blue ring that glows, and on hover a light runs round it. */
-@property --sweep { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-.pill-btn::before, .pill-btn::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.pill-btn::before { background: conic-gradient(from var(--sweep), rgba(11,111,241,.7), rgba(11,111,241,.3) 40%, rgba(11,111,241,.7) 70%, rgba(11,111,241,.3)); transition: opacity .3s; }
-.pill-btn { box-shadow: 0 1px 2px rgba(21,23,26,.06), 0 10px 30px rgba(21,23,26,.10), 0 0 18px -4px rgba(11,111,241,.45); }
-.pill-btn::after { inset: -8px; padding: 8px; filter: blur(8px); opacity: 0; transition: opacity .35s;
-  background: conic-gradient(from var(--sweep), transparent 0deg, #0B6FF1 40deg, #8CC0FF 90deg, transparent 150deg, transparent 360deg); }
-.pill-btn:hover::before { background: conic-gradient(from var(--sweep), rgba(11,111,241,.35) 0deg, #0B6FF1 40deg, #B9D8FF 90deg, rgba(11,111,241,.35) 150deg, rgba(11,111,241,.35) 360deg); }
-.pill-btn:hover::after, .pill-btn:focus-visible::after { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .pill-btn:hover::before, .pill-btn:hover::after, .pill-btn:focus-visible::before, .pill-btn:focus-visible::after { animation: sweep 2.2s linear infinite; }
-}
-@keyframes sweep { to { --sweep: 360deg; } }
 .mhero .h1 { font-size: clamp(38px, 8.6vw, 66px); }
+
+/* ── Care Purse: a studio photograph in a panel the colour of its backdrop ── */
+.ps { padding-top: clamp(84px, 14vw, 160px); }
+.ps-card { position: relative; overflow: hidden; border-radius: clamp(24px, 3vw, 36px); background: #EDEDED; display: grid; min-height: 680px; }
+.ps-hand { position: absolute; left: -6%; bottom: -1px; width: 56%; }
+.ps-copy { position: relative; grid-column: 1; justify-self: end; align-self: center; width: min(460px, 40%); margin-right: clamp(32px, 5vw, 72px); display: grid; gap: 20px; padding-block: 56px; }
+.ps-copy .h2 { font-size: clamp(34px, 3.8vw, 54px); }
+.ps-copy .lead { margin: 0; }
+.ps-copy .ph-toast { background: #fff; box-shadow: 0 1px 2px rgba(17,19,24,.06); }
+@media (max-width: 959px) {
+  .ps-card { min-height: 0; padding-bottom: 106%; }
+  .ps-copy { justify-self: stretch; width: auto; margin: 0; padding: 32px 22px 0; gap: 14px; }
+  .ps-copy .hm-notes { display: none; }
+  .ps-hand { width: 110%; left: -22%; }
+}
+
+/* ── How it works: three steps, each with a flat picture of the product ── */
+.hw { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; counter-reset: hw; }
+@media (min-width: 860px) { .hw { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.hw-step { display: grid; gap: 10px; align-content: start; }
+.hw-pic { aspect-ratio: 5 / 4; border-radius: 22px; background: var(--tile); display: grid; place-items: center; padding: 22px; margin-bottom: 10px; }
+.hw-ui { width: min(260px, 100%); background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 16px; display: grid; gap: 8px; font-size: 13px; }
+.hw-k { font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.hw-field { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #F6F7F9; }
+.hw-field small { color: var(--ink-3); font-size: 12px; } .hw-field b { font-weight: 500; }
+.hw-btn { margin-top: 4px; display: grid; place-items: center; height: 36px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 500; }
+.hw-step:nth-child(2) .hw-btn { background: var(--blue); }
+.hw-amt { font-family: var(--f-mono); font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.hw-sub { color: var(--ink-3); font-size: 12px; }
+.hw-pin { display: flex; gap: 9px; justify-content: center; margin: 6px 0 2px; }
+.hw-pin i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink-3); } .hw-pin i.on { background: var(--ink); border-color: var(--ink); }
+.hw-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid #F0F1F3; }
+.hw-row > span { display: grid; } .hw-row b { font-weight: 500; } .hw-row small { color: var(--ink-3); font-size: 11.5px; }
+.hw-row em { font-style: normal; font-family: var(--f-mono); color: var(--green); font-size: 12.5px; }
+.hw-n { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
+.hw-step h3 { font-size: 21px; letter-spacing: -.02em; margin: 0; }
+.hw-step p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 34ch; }
+.mfeat-h + .hw { margin-top: clamp(32px, 4vw, 52px); }

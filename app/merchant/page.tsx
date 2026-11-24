@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Arrow } from '@/components/Mark'
 import { Till } from '@/components/Till'
 import { links } from '@/lib/links'
-import { ClaimsStage, TreasuryStage } from '@/components/Stages'
+import { ClaimsStage, HowSteps, TreasuryStage } from '@/components/Stages'
 
 export const metadata: Metadata = {
   title: 'For merchants',
@@ -18,7 +18,7 @@ export default function Merchant() {
         <div>
           <span className="tag fade">For hospitals, clinics, pharmacies and labs in Nigeria</span>
           <h1 className="h1 rise"><span className="soft">Collect every naira.<br />Chase none of it.</span><span>Grow what you keep.</span></h1>
-          <p className="lead fade">Patients pay from their phone and it’s confirmed at once: no fake alerts. HMO claims go out right and are followed up until they’re paid. And the money you don’t need this month earns interest in Treasury, then comes back to your Wallet when the plan ends.</p>
+          <p className="lead fade">Payments confirmed instantly. HMO claims followed up until paid. Idle cash earning in Treasury.</p>
           <div className="btns fade">
             <a className="btn-blue" href={links.merchant.start}>Get started <Arrow /></a>
             <a className="btn-soft" href={links.merchant.signIn}>Sign in</a>
@@ -29,12 +29,8 @@ export default function Merchant() {
 
       <section className="wrap sect">
         <div className="sect-head"><span className="tag">How it works</span></div>
-        <h2 className="h2 rise mfeat-h"><span className="soft">Getting paid should be</span><span>the easy part.</span></h2>
-        <div className="mfeat">
-          <div><span className="big">1</span><h3>One app for patients</h3><p className="fade">Patients pay from their Care Purse in the Zome app, right at your counter.</p></div>
-          <div><span className="big">2</span><h3>Two receipts, every time</h3><p className="fade">Send a bill to a patient’s phone. They approve it with their PIN, and you each get a receipt.</p></div>
-          <div><span className="big">0</span><h3>No card terminal required</h3><p className="fade">No card machine to rent, charge or repair. Just your phone or computer.</p></div>
-        </div>
+        <h2 className="h2 rise mfeat-h"><span className="soft">Bill. Approve.</span><span>Paid.</span></h2>
+        <HowSteps />
       </section>
 
       <section className="wrap sect" id="claims">
