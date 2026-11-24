@@ -9,9 +9,9 @@ import { AgentFace, type AgentID } from './AgentFace'
 // left, at its own slight tilt. Only while on screen; still for less motion.
 const ORDER: AgentID[] = ['checker', 'appeals', 'followup']
 const TILT = [-14, 9, -6, 16, -10, 4, 12, -16, 7, -3]
-const SIZE = 34, GAP = 7, STEP = SIZE + GAP
-// Scale by place in the strip: 0 leaving (left) … 6 arriving (right).
-const SCALE = [0, .55, 1, 1, 1, .55, 0]
+const SIZE = 44, GAP = 4, STEP = SIZE + GAP
+// Scale by place in the strip: 0 leaving (left), 2 the middle, 4 arriving (right).
+const SCALE = [0, .6, 1, .6, 0]
 
 export function AgentParade() {
   const ref = useRef<HTMLDivElement>(null)
@@ -41,7 +41,7 @@ export function AgentParade() {
           return (
             <div key={i} className="parade-item" style={{ left: i * STEP, transform: `scale(${scale})` }}>
               <div className="parade-tilt" style={{ transform: `rotate(${TILT[wrap(i, TILT.length)]}deg)` }}>
-                <AgentFace agent={ORDER[wrap(i, 3)]} size={SIZE} mood={live && slot === 3 ? 'happy' : 'live'} />
+                <AgentFace agent={ORDER[wrap(i, 3)]} size={SIZE} mood={live && slot === 2 ? 'happy' : 'live'} />
               </div>
             </div>
           )

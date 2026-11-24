@@ -856,10 +856,10 @@ main { position: relative; z-index: 1; }
   .hs-copy .go { margin-top: 22px; }
 }
 
-/* ── The agents in a strip, Gumloop's way (above HMO claims) ── */
-.parade { position: relative; width: calc(34px * 5 + 7px * 4); height: 44px; overflow: hidden; margin-bottom: 18px; }
-.parade-track { position: absolute; left: -41px; top: 5px; height: 34px; transition: transform .5s cubic-bezier(.77, 0, .175, 1); }
-.parade-item { position: absolute; top: 0; width: 34px; height: 34px; display: grid; place-items: center; transform-origin: 100% 50%; transition: transform .5s cubic-bezier(.77, 0, .175, 1); }
-.parade-tilt { transition: transform .5s cubic-bezier(.77, 0, .175, 1); }
-.parade-item .blob { width: 34px; height: 34px; }
+/* ── The agents in a strip, Gumloop's way (above HMO claims): three in view ── */
+.parade { position: relative; width: calc(44px * 3 + 4px * 2); height: 54px; overflow: hidden; margin-bottom: 16px; }
+.parade-track { position: absolute; left: -48px; top: 5px; height: 44px; transition: transform .55s cubic-bezier(.77, 0, .175, 1); }
+.parade-item { position: absolute; top: 0; width: 44px; height: 44px; display: grid; place-items: center; transform-origin: 50% 60%; transition: transform .55s cubic-bezier(.77, 0, .175, 1); }
+.parade-tilt { transition: transform .55s cubic-bezier(.77, 0, .175, 1); }
+.parade-item .blob { width: 44px; height: 44px; }
 @media (prefers-reduced-motion: reduce) { .parade-track, .parade-item, .parade-tilt { transition: none; } }
