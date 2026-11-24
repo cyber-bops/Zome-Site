@@ -875,3 +875,4 @@ main { position: relative; z-index: 1; }
   .hs-copy .hm-notes .ph-tt span { font-size: 10.5px; }
 }
 @media (max-width: 959px) { .hs-hand { width: 104%; left: -6%; right: auto; } }
+@media (max-width: 959px) { .hs-copy .hm-notes { display: none; } }
