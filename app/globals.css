@@ -767,3 +767,4 @@ main { position: relative; z-index: 1; }
 .hw-step h3 { font-size: 21px; letter-spacing: -.02em; margin: 0; }
 .hw-step p { margin: 0; color: var(--ink-2); font-size: 15px; max-width: 34ch; }
 .mfeat-h + .hw { margin-top: clamp(32px, 4vw, 52px); }
+.ps-copy > div:last-child { margin-top: clamp(14px, 2vw, 26px); }
