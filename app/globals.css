@@ -759,4 +759,4 @@ main { position: relative; z-index: 1; }
   .pill-btn:hover::before, .pill-btn:hover::after, .pill-btn:focus-visible::before, .pill-btn:focus-visible::after { animation: sweep 2.2s linear infinite; }
 }
 @keyframes sweep { to { --sweep: 360deg; } }
-.mhero .h1 { font-size: clamp(38px, 8.6vw, 74px); }
+.mhero .h1 { font-size: clamp(38px, 8.6vw, 66px); }

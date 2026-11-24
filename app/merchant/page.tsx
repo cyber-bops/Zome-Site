@@ -6,7 +6,7 @@ import { ClaimsStage, TreasuryStage } from '@/components/Stages'
 
 export const metadata: Metadata = {
   title: 'For merchants',
-  description: 'Get paid for every patient you see: payments from patients’ phones, HMO claims checked and followed up, Care Fund payments, and Treasury for money you don’t need yet.',
+  description: 'Collect every naira, chase none of it, grow what you keep: payments confirmed at once, HMO claims checked and followed up, and Treasury to earn on money you don’t need yet.',
 }
 
 // Merchant: a till tape that keeps printing (Gumloop and
@@ -17,8 +17,8 @@ export default function Merchant() {
       <section className="wrap mhero">
         <div>
           <span className="tag fade">For hospitals, clinics, pharmacies and labs in Nigeria</span>
-          <h1 className="h1 rise"><span className="soft">No fake alerts.<br />No chasing HMOs.</span><span>Just your money, in your account.</span></h1>
-          <p className="lead fade">Patients pay from their phone and you see it confirmed at once, not “I’ve sent it”. HMO claims go out right and are followed up until they’re paid. And money you don’t need yet earns in Treasury.</p>
+          <h1 className="h1 rise"><span className="soft">Collect every naira.<br />Chase none of it.</span><span>Grow what you keep.</span></h1>
+          <p className="lead fade">Patients pay from their phone and it’s confirmed at once: no fake alerts. HMO claims go out right and are followed up until they’re paid. And the money you don’t need this month earns interest in Treasury, then comes back to your Wallet when the plan ends.</p>
           <div className="btns fade">
             <a className="btn-blue" href={links.merchant.start}>Get started <Arrow /></a>
             <a className="btn-soft" href={links.merchant.signIn}>Sign in</a>
