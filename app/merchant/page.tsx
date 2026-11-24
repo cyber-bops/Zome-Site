@@ -6,7 +6,7 @@ import { ClaimsStage, TreasuryStage } from '@/components/Stages'
 
 export const metadata: Metadata = {
   title: 'For merchants',
-  description: 'A simpler way for hospitals, clinics, pharmacies and labs to get paid: accept payments from patients, bill HMOs, receive Care Fund payments, and put money aside to earn with Treasury.',
+  description: 'Get paid by patients and HMOs without the chase: payment codes at the counter, HMO claims checked and followed up, Care Fund payments, and Treasury for money you don’t need yet.',
 }
 
 // Merchant: a till tape that keeps printing and a flip-board pay code (Gumloop and
@@ -17,8 +17,8 @@ export default function Merchant() {
       <section className="wrap mhero">
         <div>
           <span className="tag fade">For healthcare businesses</span>
-          <h1 className="h1 rise"><span>A simpler way to get paid</span><span className="soft">for healthcare.</span></h1>
-          <p className="lead fade">Accept payments from patients, bill HMOs and get paid on time, and put money you don’t need yet to work.</p>
+          <h1 className="h1 rise"><span className="soft">Patients pay. HMOs pay.</span><span>You stop chasing.</span></h1>
+          <p className="lead fade">Patients pay with a six-digit code. HMO claims go out checked against the tariff, and are followed up until they’re paid. Money you don’t need yet earns in Treasury.</p>
           <div className="fade"><Flip /></div>
           <div className="btns fade">
             <a className="btn-blue" href={links.merchant.start}>Get started <Arrow /></a>
