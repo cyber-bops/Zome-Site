@@ -600,7 +600,7 @@ main { position: relative; z-index: 1; }
 .ph-tt { display: grid; min-width: 0; } .ph-tt b { font-weight: 600; } .ph-tt span { color: var(--ink-3); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (min-width: 1000px) {
   .ph-float { display: block; position: absolute; inset: 0; pointer-events: none; }
-  .ph-toast { position: absolute; }
+  .ph-float .ph-toast { position: absolute; }
   .ph-toast.t1 { left: 3%; top: 20%; } .ph-toast.t2 { right: 3%; top: 34%; } .ph-toast.t3 { left: 4%; bottom: 20%; }
   .ph-float.side .ph-toast.t1 { left: auto; right: 10%; top: 18%; } .ph-float.side .ph-toast.t2 { left: auto; right: 7%; top: 46%; } .ph-float.side .ph-toast.t3 { left: 9%; right: auto; bottom: auto; top: 34%; }
   .armed .ph-stage.fade .ph-toast { opacity: 0; transform: translateY(12px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
@@ -702,3 +702,30 @@ main { position: relative; z-index: 1; }
   .ph { transform: none; transition: none; }
   .ph-edge { display: none; }
 }
+
+/* ── The hand: a photograph of a phone held at an angle, the app playing on its screen ── */
+.hm-row { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 960px) { .hm-row { grid-template-columns: 1.25fr .75fr; gap: 24px; } }
+.hm-copy { display: grid; gap: 22px; align-content: center; }
+.hm-copy .lead { margin: 0; }
+.hm-notes { display: grid; gap: 10px; justify-items: start; }
+.hm-notes .ph-toast { width: min(300px, 100%); background: #fff; }
+.hm-left { margin-left: -6%; }
+.hm { position: relative; width: 100%; aspect-ratio: 2670 / 2400; }
+.hm-stage { position: absolute; left: 0; top: 0; width: 2670px; height: 2400px; transform-origin: 0 0; transform: scale(var(--k, .35)); }
+/* The arm leaves the photograph at its left and bottom edges: let it fade into the page. */
+.hm-photo { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 12%), linear-gradient(to right, transparent 0, #000 9%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to top, transparent 0, #000 12%), linear-gradient(to right, transparent 0, #000 9%); mask-composite: intersect; }
+.hm-screen { position: absolute; inset: 0; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.hm-plane { position: absolute; left: 0; top: 0; width: 1206px; height: 2622px; transform-origin: 0 0; background: #fff; overflow: hidden; }
+/* Glass: a faint sheen across the display. */
+.hm-plane::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.12) 42%, rgba(255,255,255,0) 54%); }
+.hm-status { position: absolute; left: 0; top: 0; width: 100%; height: 162px; color: #000; }
+.hm-time { position: absolute; left: 120px; width: 240px; top: 62px; text-align: center; font: 600 51px/1 var(--f-text); letter-spacing: -.01em; }
+.hm-island { position: absolute; left: 414px; top: 33px; width: 378px; height: 111px; border-radius: 56px; background: #000; }
+.hm-icons { position: absolute; right: 84px; top: 68px; width: 234px; height: 42px; fill: currentColor; }
+.hm-video { position: absolute; left: 0; top: 162px; width: 1206px; height: 2400px; object-fit: cover; background: #fff; display: block; }
+.hm-home { position: absolute; left: 393px; bottom: 22px; width: 420px; height: 15px; border-radius: 8px; background: #000; }
+@media (max-width: 959px) { .hm-left { margin-left: -16%; margin-right: 3%; } }
+.hm-copy .h2 { font-size: clamp(34px, 4.2vw, 58px); }

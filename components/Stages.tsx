@@ -233,64 +233,6 @@ function Toast({ k, title, sub, amt, className = '' }: { k: string; title: strin
   )
 }
 
-export function CarePurseStage() {
-  const ref = useRef<HTMLDivElement>(null)
-  const live = useLive(ref)
-  useTilt(ref)
-  // The PIN goes in a digit at a time, the payment goes through, and after a moment it starts over.
-  const step = useStep(live, 13, 420)
-  const digits = live ? Math.min(step, 6) : 4
-  const paid = live && step >= 7
-  const beat = useStep(live, 3, 2900)
-  type R = { day: string; title: string; chip?: 'paid' | 'gift'; sub: string; amt: string; inn?: boolean }
-  const base: R[] = [
-    { day: '14', title: 'From Mum', chip: 'gift', sub: 'Through your family link', amt: '+₦10,000.00', inn: true },
-    { day: '13', title: 'Healing Hands', chip: 'paid', sub: 'From your Care Purse', amt: '−₦5,000.00' },
-    { day: '12', title: 'Added', sub: 'Bank transfer', amt: '+₦20,000.00', inn: true },
-    { day: '11', title: 'Cashback', sub: 'For paying with Zome', amt: '+₦25.00', inn: true },
-  ]
-  const arrivals: R[] = [
-    { day: '15', title: 'From Dad', chip: 'gift', sub: '“Get the check-up done”', amt: '+₦5,000.00', inn: true },
-    { day: '15', title: 'Clinix Diagnostics', chip: 'paid', sub: 'From your Care Purse', amt: '−₦8,500.00' },
-  ]
-  const receipts = [...arrivals.slice(0, beat).reverse(), ...base].slice(0, 4)
-  const balance = [18425000, 18925000, 18075000][beat]
-  return (
-    <div ref={ref} className="ph-stage fade" aria-hidden="true">
-      <div className="ph-col">
-        <Phone tab="Purse">
-          <span className="ph-label">Care Purse</span>
-          <span className="ph-bal" key={balance}>{naira(balance, true)}</span>
-          <span className="ph-sub">Ready for care · +₦30,000 this month</span>
-          <div className="ph-btns"><span className="ph-btn blue">Add money</span><span className="ph-btn">Pay</span></div>
-          <span className="ph-label mt">Receipts</span>
-          {receipts.map((r, i) => <Receipt key={r.title + r.amt} {...r} fresh={live && beat > 0 && i === 0} />)}
-        </Phone>
-      </div>
-      <div className="ph-col">
-        <Phone tab="Purse">
-          <span className="ph-label">Pay at the counter</span>
-          <div className="ph-code"><span>8</span><span>2</span><span>4</span><i /><span>5</span><span>0</span><span>6</span></div>
-          <span className="ph-sub">Show this code at the counter.</span>
-          <div className="ph-sheet">
-            <span className="ph-grab" />
-            <span className="ph-label">Lagoon Hospital asks</span>
-            <span className="ph-bal sm">₦12,500.00</span>
-            <span className="ph-sub">Consultation</span>
-            <div className="ph-pin">{[0, 1, 2, 3, 4, 5].map(i => <i key={i} className={i < digits ? 'on' : ''} />)}</div>
-            <span className={`ph-btn wide ${paid ? 'done' : 'blue'}`}>{paid ? 'Paid ✓' : 'Approve'}</span>
-          </div>
-        </Phone>
-      </div>
-      <div className="ph-float">
-        <Toast k="₦" title="From Mum" sub="“For your check-up”" amt="+₦10,000" className="t1" />
-        <Toast k="✓" title="Paid Lagoon Hospital" sub="Receipt sent to you both" className={`t2${paid ? ' pop' : ''}`} key={paid ? 'paid' : 'wait'} />
-        <Toast k="%" title="Cashback" sub="For paying with Zome" amt="+₦25.00" className="t3" />
-      </div>
-    </div>
-  )
-}
-
 export function CareFundStage() {
   const ref = useRef<HTMLDivElement>(null)
   const live = useLive(ref)

@@ -3,7 +3,7 @@ import { Intro } from '@/components/Intro'
 import { Arrow } from '@/components/Mark'
 import { Printer } from '@/components/Printer'
 import { Rings } from '@/components/Rings'
-import { CarePurseStage } from '@/components/Stages'
+import { HandPhone } from '@/components/HandPhone'
 import { links } from '@/lib/links'
 
 // Personal: the mark's three rings carry the story (Save, Pay, Give), then a Care Fund
@@ -42,11 +42,19 @@ export default function Personal() {
 
         <section className="wrap sect purse-sect" id="purse">
           <div className="sect-head"><span className="tag">Care Purse</span></div>
-          <div className="stage-head">
-            <h2 className="h2 rise"><span className="soft">Your health money,</span><span>ready at the counter.</span></h2>
-            <a className="pill-btn fade" href={links.personal.start}><span className="dot" />Get started</a>
+          <div className="hm-row">
+            <div className="hm-left fade"><HandPhone /></div>
+            <div className="hm-copy">
+              <h2 className="h2 rise"><span className="soft">Your health money,</span><span>ready at the counter.</span></h2>
+              <p className="lead fade">Save at your own pace, let family add to it, and pay any clinic, pharmacy or lab on Zome with a code.</p>
+              <div className="hm-notes fade" aria-hidden="true">
+                <div className="ph-toast"><span className="ph-tk">₦</span><span className="ph-tt"><b>From Mum</b><span>“For your check-up”</span></span><span className="ph-amt in">+₦10,000</span></div>
+                <div className="ph-toast"><span className="ph-tk">✓</span><span className="ph-tt"><b>Paid Lagoon Hospital</b><span>Receipt sent to you both</span></span></div>
+                <div className="ph-toast"><span className="ph-tk">%</span><span className="ph-tt"><b>Cashback</b><span>For paying with Zome</span></span><span className="ph-amt in">+₦25.00</span></div>
+              </div>
+              <div className="fade"><a className="pill-btn" href={links.personal.start}><span className="dot" />Get started</a></div>
+            </div>
           </div>
-          <CarePurseStage />
         </section>
 
         <section className="wrap sect" id="where">
