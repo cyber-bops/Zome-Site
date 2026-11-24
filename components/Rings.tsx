@@ -22,16 +22,18 @@ export function Rings() {
     let gone = false, none = false
     const panes = [...document.querySelectorAll<HTMLElement>('.pane')]
     const fill = document.getElementById('fill')
-    let W = 0, H = 0, narrow = false
+    let W = 0, H = 0, narrow = false, paneTop = 0
+    const panesEl = document.querySelector<HTMLElement>('.panes')
     const size = () => {
       W = innerWidth; H = innerHeight; narrow = W < 860
+      paneTop = panesEl ? panesEl.offsetTop : H * .5 // where the words start in the pinned stage
       if (gl) { gl.resize(W, H); return }
       if (!ctx) return
       const d = Math.min(devicePixelRatio || 1, narrow ? 1.75 : 2)
       cv.width = Math.round(W * d); cv.height = Math.round(H * d)
       ctx.setTransform(d, 0, 0, d, 0, 0)
     }
-    W = innerWidth; H = innerHeight; narrow = W < 860
+    W = innerWidth; H = innerHeight; narrow = W < 860; paneTop = panesEl ? panesEl.offsetTop : H * .5
     const flat = () => { ctx = cv.getContext('2d'); none = !ctx; size(); wake() }
 
     const s = { cx: 0, cy: 0, spread: 0, scale: 1, a: [1, 1, 1], f: [0, 0, 0], ready: false }
@@ -44,7 +46,11 @@ export function Rings() {
       const g = reduce ? 1 : glide(dt, 6)
       const r = stage.getBoundingClientRect()
       const p = clamp(-r.top / Math.max(1, r.height - H))
-      const S = narrow ? Math.min(W * .28, 124) : Math.min(H * .25, W * .14, 210)
+      // On a phone: as large as the space allows. In the hero, a third of the screen's width;
+      // in the stage, the whole gap between the header and the words, the rings centred in it.
+      const top = 76, bottom = paneTop - 18
+      const stageS = Math.min(W * .34, Math.max(60, (bottom - top) / 2.1))
+      const S = narrow ? Math.min(W * .36, 152) : Math.min(H * .25, W * .14, 210)
       const e = smooth(clamp((H - r.top) / H))
       let target: { cx: number; cy: number; spread: number; scale: number }
       // On a phone the rings never cross the words: they ride with the page above the
@@ -53,10 +59,10 @@ export function Rings() {
       let dip = 1
       if (narrow) {
         const k = smooth(clamp((H * .7 - r.top) / (H * .7)))
-        const heroY = 64 + S * 1.45 - scrollY
-        const stageY = Math.max(r.top, 0) + Math.min(r.bottom - H, 0) + H * .26
+        const heroY = 64 + S * 1.4 - scrollY
+        const stageY = Math.max(r.top, 0) + Math.min(r.bottom - H, 0) + (top + bottom) / 2
         dip = smooth(clamp((Math.abs(k - .5) - .04) / .22)) // the rings shrink away and grow back, never fade
-        target = { cx: W / 2, cy: k < .5 ? heroY : stageY, spread: k * .28, scale: .86 + .14 * (1 - k) }
+        target = { cx: W / 2, cy: k < .5 ? heroY : stageY, spread: k * .18, scale: k < .5 ? 1 : stageS / S }
       } else {
         const heroY = H * .5 - scrollY * .15, stageY = H * .5 + Math.min(r.bottom - H, 0)
         target = { cx: W * .73, cy: heroY + (stageY - heroY) * e, spread: e * .55, scale: 1 }
@@ -90,7 +96,8 @@ export function Rings() {
           // A slow breath: each ring tips a little, out of step with the others.
           tilt: m.tilt * (1 - s.spread * .3) + Math.sin(t * .5 + i * 1.7) * .035,
           squash: .42 + Math.sin(t * .4 + i * 2.3) * .035 + s.f[i] * .05,
-          scale: dip * (1 + s.f[i] * .12 - (e > .2 ? (1 - s.f[i]) * .1 : 0)),
+          // The ring in focus comes forward; the others step back. All stay solid.
+          scale: dip * (1 + s.f[i] * .18 - (e > .2 ? (1 - s.f[i]) * .13 : 0)),
           alpha: s.a[i],
         }))
         if (gl) gl.render(s.cx, s.cy, S * s.scale, rings, t)

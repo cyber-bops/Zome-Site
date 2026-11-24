@@ -21,7 +21,7 @@ const FOV = 18
 
 export function createRings3D(canvas: HTMLCanvasElement, narrow: boolean): Rings3D {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, narrow ? 1.75 : 2))
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, narrow ? 2.5 : 2))
   renderer.setClearColor(0x000000, 0)
   renderer.outputColorSpace = SRGBColorSpace
   renderer.toneMapping = ACESFilmicToneMapping

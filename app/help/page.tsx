@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Fragment } from 'react'
 import { Faq, type QA } from '@/components/Faq'
 import { links } from '@/lib/links'
 
@@ -21,7 +22,7 @@ const FUND: QA[] = [
 const MERCHANT: QA[] = [
   ['How do patients pay us?', 'Patients can show you their six-digit payment code, or you can send them a bill to approve with their PIN. They can pay using their Care Purse or eligible Care Fund contributions.'],
   ['When do we receive our money?', 'Payments appear in your merchant balance. You can transfer available funds to your business bank account whenever you choose. Any applicable fee is shown before you confirm.'],
-  ['How do we join Zome as a merchant?', <>Sign up through the <a href={links.merchant.start}>merchant dashboard</a>. We’ll verify your business and confirm your business bank account before you start accepting payments.</>],
+  ['How do we join Zome as a merchant?', <Fragment key="join">Sign up through the <a href={links.merchant.start}>merchant dashboard</a>. We’ll verify your business and confirm your business bank account before you start accepting payments.</Fragment>],
   ['Can other members of our team use Zome?', 'Yes. You can invite team members and give them their own sign-ins. Only business owners can withdraw funds.'],
 ]
 
