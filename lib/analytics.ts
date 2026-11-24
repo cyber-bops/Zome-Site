@@ -3,4 +3,4 @@
 // The token is public (it only says which site the counts belong to); paste it from
 // Cloudflare → Analytics & Logs → Web Analytics → myzome.app → "Manage site".
 // Empty means no analytics: the script isn't added at all.
-export const CF_BEACON_TOKEN = ''
+export const CF_BEACON_TOKEN = '007738f7fc224179b483611b325e206d'
