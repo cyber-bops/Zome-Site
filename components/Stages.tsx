@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { AgentFace, type AgentID } from './AgentFace'
 
 // The product, shown as it is: a claims screen and a Treasury screen drawn in the
 // dashboard's own pieces, and the personal app on a phone. Flat and quiet; colour
@@ -75,17 +76,18 @@ const CLAIMS: [string, string, number][] = [
 ]
 // The story the claims screen plays: one claim paid, a queried one fixed and sent
 // again, a short payment made good after the appeal; then it starts over.
-const SCRIPT: { st: Status[]; paid: number; today: number; queried: number; ev?: [string, string] }[] = [
+type Ev = { who: AgentID | null; name: string; text: string }
+const SCRIPT: { st: Status[]; paid: number; today: number; queried: number; ev?: Ev }[] = [
   { st: ['paid', 'wait', 'query', 'part', 'paid'], paid: 190625000, today: 18450000, queried: 3 },
-  { st: ['paid', 'paid', 'query', 'part', 'paid'], paid: 191825000, today: 19650000, queried: 3, ev: ['Crestline HMO', 'Paid ₦12,000 for T. Bello.'] },
-  { st: ['paid', 'paid', 'wait', 'part', 'paid'], paid: 191825000, today: 19650000, queried: 2, ev: ['You', 'Fixed the code the HMO queried and sent C. Eze again.'] },
-  { st: ['paid', 'paid', 'wait', 'paid', 'paid'], paid: 193225000, today: 21050000, queried: 2, ev: ['Northgate HMO', 'Paid the ₦14,000 short on M. Yusuf after your appeal.'] },
+  { st: ['paid', 'paid', 'query', 'part', 'paid'], paid: 191825000, today: 19650000, queried: 3, ev: { who: 'followup', name: 'Follow-up', text: 'Crestline HMO paid ₦12,000 for T. Bello.' } },
+  { st: ['paid', 'paid', 'wait', 'part', 'paid'], paid: 191825000, today: 19650000, queried: 2, ev: { who: 'checker', name: 'Claim Checker', text: 'Fixed the code the HMO queried. C. Eze sent again.' } },
+  { st: ['paid', 'paid', 'wait', 'paid', 'paid'], paid: 193225000, today: 21050000, queried: 2, ev: { who: 'appeals', name: 'Appeal Writer', text: 'Northgate paid the ₦14,000 short on M. Yusuf.' } },
 ]
-const EVENTS: [string, string, string][] = [
-  ['Claim Checker', 'Fixed 4 claims against your tariff before they went out.', '9:41'],
-  ['Crestline HMO', 'Paid ₦184,500 on batch 0412.', '9:12'],
-  ['Appeal Writer', 'Letter ready: ₦14,000 short on M. Yusuf.', 'Yesterday'],
-  ['Follow-up', 'Reminded Northgate HMO: batch 45 days unpaid.', 'Mon'],
+const EVENTS: (Ev & { at: string })[] = [
+  { who: 'checker', name: 'Claim Checker', text: 'Fixed 4 claims against your tariff before they went out.', at: '9:41' },
+  { who: null, name: 'Crestline HMO', text: 'Paid ₦184,500 on batch 0412.', at: '9:12' },
+  { who: 'appeals', name: 'Appeal Writer', text: 'Letter ready: ₦14,000 short on M. Yusuf.', at: 'Yesterday' },
+  { who: 'followup', name: 'Follow-up', text: 'Reminded Northgate HMO: batch 45 days unpaid.', at: 'Mon' },
 ]
 
 export function ClaimsStage() {
@@ -93,10 +95,11 @@ export function ClaimsStage() {
   const step = useStep(useLive(ref), SCRIPT.length + 1, 2600) // one beat of rest before it starts over
   const at = SCRIPT[Math.min(step, SCRIPT.length - 1)]
   const fresh = SCRIPT.slice(1, Math.min(step, SCRIPT.length - 1) + 1).filter(s => s.ev).map(s => s.ev!).reverse()
-  const events: [string, string, string, boolean][] = [
-    ...fresh.map(([w, t], i) => [w, t, 'Now', i === 0] as [string, string, string, boolean]),
-    ...EVENTS.map(e => [...e, false] as [string, string, string, boolean]),
+  const events = [
+    ...fresh.map((e, i) => ({ ...e, at: 'Now', isNew: i === 0 })),
+    ...EVENTS.map(e => ({ ...e, isNew: false })),
   ].slice(0, 4)
+  const cheering = fresh[0]?.who ?? null
   return (
     <div ref={ref} className="p-stage fade" aria-hidden="true">
       <div className="p-ui">
@@ -120,10 +123,17 @@ export function ClaimsStage() {
         </div>
       </div>
       <div className="p-ui">
-        <div className="p-ui-top"><span className="p-ui-title">Activity</span></div>
+        <div className="p-ui-top"><span className="p-ui-title">Your agents</span></div>
+        <div className="p-agents">
+          {(['checker', 'appeals', 'followup'] as const).map(a => <AgentFace key={a} agent={a} size={46} mood={cheering === a ? 'happy' : 'live'} />)}
+          <span className="p-agents-on">Working</span>
+        </div>
         <div className="p-rows">
-          {events.map(([who, what, when, isNew]) => (
-            <div className={`p-ev${isNew ? ' new' : ''}`} key={who + what}><span><b>{who}</b>{what}</span><time>{when}</time></div>
+          {events.map(e => (
+            <div className={`p-ev agent${e.isNew ? ' new' : ''}`} key={e.name + e.text}>
+              {e.who ? <AgentFace agent={e.who} size={30} mood={e.isNew ? 'happy' : 'still'} /> : <span className="p-ev-ic">₦</span>}
+              <span><b>{e.name}</b>{e.text}</span><time>{e.at}</time>
+            </div>
           ))}
         </div>
       </div>

@@ -782,3 +782,38 @@ main { position: relative; z-index: 1; }
 @keyframes hw-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 .hw-row.fresh { animation: hw-in .6s var(--ease); }
 .hw[data-live] .hw-amt { animation: tick-in .45s var(--ease); }
+
+/* ── The billing agents' faces (from the merchant dashboard) ── */
+.blob { display: block; overflow: visible; flex: none; }
+.blob .blob-body { transform-origin: 50% 90%; }
+.blob .blob-all, .blob .blob-look, .blob .blob-happy { transform-box: fill-box; transform-origin: center; }
+.blob .blob-happy { opacity: 0; }
+.blob.happy .blob-look { opacity: 0; }
+.blob.happy .blob-happy { opacity: 1; }
+.blob.live .blob-body, .blob.think .blob-body { animation: blob-breathe 3.6s ease-in-out infinite; }
+.blob.live .blob-look { animation: blob-blink 5.2s infinite; }
+.blob.ag-followup.live .blob-look { animation-delay: 1.7s; }
+.blob.think .blob-look { animation: blob-glance 1.3s ease-in-out infinite; }
+.blob.live.ag-followup .blob-all { animation: blob-jump 3.8s cubic-bezier(.3,1.4,.5,1) infinite; }
+.blob.live.ag-appeals .blob-all { animation: blob-tilt 5s ease-in-out infinite; }
+.blob.happy .blob-all { animation: blob-cheer .9s cubic-bezier(.3,1.5,.5,1) 2; }
+@keyframes blob-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97); } }
+@keyframes blob-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+@keyframes blob-glance { 0%, 100% { translate: 0 0; } 30% { translate: -9% 0; } 65% { translate: 9% 0; } }
+@keyframes blob-jump { 0%, 72%, 100% { translate: 0 0; scale: 1 1; } 76% { scale: 1.08 .9; } 84% { translate: 0 -16%; scale: .95 1.06; } 92% { translate: 0 0; scale: 1.05 .95; } }
+@keyframes blob-tilt { 0%, 100% { rotate: 0deg; } 30%, 55% { rotate: -9deg; } }
+@keyframes blob-cheer { 0%, 100% { translate: 0 0; } 40% { translate: 0 -12%; } }
+@media (prefers-reduced-motion: reduce) { .blob, .blob * { animation: none !important; } }
+.blob.live.ag-checker .blob-look { animation: blob-scan 6s ease-in-out infinite, blob-blink 5.2s 2.6s infinite; }
+@keyframes blob-scan { 0%, 35%, 100% { translate: 0 0; } 45%, 55% { translate: -9% 0; } 65%, 75% { translate: 9% 0; } }
+
+/* The agents in the claims picture */
+.p-agents { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.p-agents { gap: 12px; margin: 2px 0 10px; } .p-agents .blob { width: 46px; height: 46px; }
+.p-agents-on { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--green); }
+.p-agents-on::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: p-pulse 1.8s ease-in-out infinite; }
+@keyframes p-pulse { 50% { opacity: .35; } }
+.p-ev.agent { grid-template-columns: 30px minmax(0, 1fr) auto; align-items: start; }
+.p-ev .blob { width: 30px; height: 30px; }
+.p-ev-ic { width: 30px; height: 30px; border-radius: 9px; background: #F1F2F4; display: grid; place-items: center; font-weight: 600; color: var(--ink-2); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .p-agents-on::before { animation: none; } }
