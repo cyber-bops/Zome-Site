@@ -747,14 +747,16 @@ main { position: relative; z-index: 1; }
 
 /* The button's stroke: a thin blue ring that glows, and on hover a light runs round it. */
 @property --sweep { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-.pill-btn::before, .pill-btn::after { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+.pill-btn::before, .pill-btn::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.pill-btn::before { background: conic-gradient(from var(--sweep), rgba(11,111,241,.35), rgba(11,111,241,.12) 40%, rgba(11,111,241,.35) 70%, rgba(11,111,241,.12)); transition: opacity .3s; }
-.pill-btn::after { inset: -6px; padding: 6px; filter: blur(7px); opacity: 0; transition: opacity .35s;
-  background: conic-gradient(from var(--sweep), transparent 0deg, rgba(11,111,241,.9) 50deg, rgba(120,180,255,.9) 80deg, transparent 140deg, transparent 360deg); }
-.pill-btn:hover::before { background: conic-gradient(from var(--sweep), transparent 0deg, #0B6FF1 50deg, #7DB4FF 80deg, transparent 140deg, rgba(11,111,241,.25) 360deg); }
+.pill-btn::before { background: conic-gradient(from var(--sweep), rgba(11,111,241,.7), rgba(11,111,241,.3) 40%, rgba(11,111,241,.7) 70%, rgba(11,111,241,.3)); transition: opacity .3s; }
+.pill-btn { box-shadow: 0 1px 2px rgba(21,23,26,.06), 0 10px 30px rgba(21,23,26,.10), 0 0 18px -4px rgba(11,111,241,.45); }
+.pill-btn::after { inset: -8px; padding: 8px; filter: blur(8px); opacity: 0; transition: opacity .35s;
+  background: conic-gradient(from var(--sweep), transparent 0deg, #0B6FF1 40deg, #8CC0FF 90deg, transparent 150deg, transparent 360deg); }
+.pill-btn:hover::before { background: conic-gradient(from var(--sweep), rgba(11,111,241,.35) 0deg, #0B6FF1 40deg, #B9D8FF 90deg, rgba(11,111,241,.35) 150deg, rgba(11,111,241,.35) 360deg); }
 .pill-btn:hover::after, .pill-btn:focus-visible::after { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .pill-btn:hover::before, .pill-btn:hover::after, .pill-btn:focus-visible::before, .pill-btn:focus-visible::after { animation: sweep 2.2s linear infinite; }
 }
 @keyframes sweep { to { --sweep: 360deg; } }
+.mhero .h1 { font-size: clamp(38px, 8.6vw, 74px); }

@@ -16,9 +16,9 @@ export default function Merchant() {
     <main className="merchant">
       <section className="wrap mhero">
         <div>
-          <span className="tag fade">For healthcare businesses</span>
-          <h1 className="h1 rise"><span className="soft">You treat every patient.</span><span>Get paid for every one.</span></h1>
-          <p className="lead fade">Patients pay from their phone. HMO claims go out right and are followed up until they’re paid. And the money you don’t need yet earns in Treasury.</p>
+          <span className="tag fade">For hospitals, clinics, pharmacies and labs in Nigeria</span>
+          <h1 className="h1 rise"><span className="soft">No fake alerts.<br />No chasing HMOs.</span><span>Just your money, in your account.</span></h1>
+          <p className="lead fade">Patients pay from their phone and you see it confirmed at once, not “I’ve sent it”. HMO claims go out right and are followed up until they’re paid. And money you don’t need yet earns in Treasury.</p>
           <div className="btns fade">
             <a className="btn-blue" href={links.merchant.start}>Get started <Arrow /></a>
             <a className="btn-soft" href={links.merchant.signIn}>Sign in</a>
