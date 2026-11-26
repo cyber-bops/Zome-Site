@@ -963,3 +963,18 @@ footer.site, .site-foot { background: var(--pink); }
 .p-why { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .p-ends { font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--bg); color: var(--ink-2); white-space: nowrap; }
 .inset .p-tint .p-bars { margin-top: 30px; }
+/* The lemon panel, finished: a count chip and range switch in its header,
+   icons on the totals, wider rounded bars on faint guide lines. */
+.inset .p-tint .p-ui:first-child { padding: 20px; }
+.p-count { font-style: normal; font-size: 11px; font-weight: 500; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.6); color: var(--ink-2); vertical-align: 2px; }
+.p-range { display: inline-flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(255,255,255,.55); }
+.p-range i { font-style: normal; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; color: var(--ink-3); }
+.p-range i.on { background: var(--ink); color: #fff; }
+.p-ic { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 7px; border-radius: 6px; background: var(--lemon); color: var(--ink); font-style: normal; font-size: 11px; font-weight: 700; vertical-align: -5px; }
+.p-grow { color: var(--ink-2) !important; }
+.inset .p-tint .p-t { gap: 6px; padding: 14px 16px; border-radius: 14px; }
+.inset .p-tint .p-bars { position: relative; height: 190px; gap: 10px;
+  background: repeating-linear-gradient(to bottom, rgba(78,53,51,.1) 0 1px, transparent 1px 46px); background-position: 0 0; }
+.inset .p-tint .p-bar { max-width: 26px; border-radius: 9px 9px 4px 4px; box-shadow: 0 6px 14px -10px rgba(78,53,51,.4); }
+.inset .p-tint .p-bar.now { box-shadow: 0 10px 20px -10px rgba(255,149,232,.9); }
+.inset .p-tint .p-m { font-size: 10.5px; }

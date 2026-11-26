@@ -161,12 +161,12 @@ export function TreasuryStage() {
     <div ref={ref} className="p-stage p-tint fade" aria-hidden="true">
       <div className="p-ui">
         <div className="p-ui-top">
-          <span className="p-ui-title">Treasury</span>
-          <span className="p-meta">2 plans</span>
+          <span className="p-ui-title">Treasury <em className="p-count">2 plans</em></span>
+          <span className="p-range"><i>3M</i><i>6M</i><i className="on">1Y</i></span>
         </div>
         <div className="p-tiles two">
-          <div className="p-t"><span>In plans</span><b>₦11,250,000</b></div>
-          <div className="p-t"><span>Earned so far</span><Earned from={61248037} live={live} /><small className="up">Counted daily, added monthly</small></div>
+          <div className="p-t"><span><i className="p-ic">₦</i>In plans</span><b>₦11,250,000</b><small className="p-grow">↑ ₦4.1m this year</small></div>
+          <div className="p-t"><span><i className="p-ic">%</i>Earned so far</span><Earned from={61248037} live={live} /><small className="up">Counted daily, added monthly</small></div>
         </div>
         <div className="p-bars">
           {bal.map((b, i) => (
