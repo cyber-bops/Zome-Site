@@ -893,7 +893,7 @@ main { position: relative; z-index: 1; }
   header.site.scrolled .actions .plain:hover { background-color: rgba(78,53,51,.06); color: var(--ink); }
 }
 /* The hero card and the Care Purse panel: the brand's white-to-pink. */
-.hs-card, .ps-card { background: linear-gradient(180deg, #FFFFFF 0%, #FFD9F5 70%, #FFB8EE 100%); }
+.hs-card, .ps-card { background: #FFFFFF; }
 /* Cards that were white on white now sit on cream: keep them white, with a cream edge. */
 .p-stage { background: var(--tile); }
 .hw-pic { background: var(--tile); }
@@ -916,3 +916,4 @@ footer.site, .site-foot { background: var(--pink); }
 .p-bar { background: #6E4A5F; } .p-bar.now { background: var(--pink); }
 .p-pb { background: #5C413E; } .p-pb i { background: var(--pink); }
 .p-stage.p-dark .p-t small.up { color: var(--pink); }
+.hs-copy .ph-toast, .ps-copy .ph-toast { box-shadow: 0 0 0 1px var(--rule), 0 10px 24px -16px rgba(78,53,51,.3); }
