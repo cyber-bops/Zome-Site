@@ -1004,3 +1004,6 @@ footer.site, .site-foot { background: var(--pink); }
   .foot { grid-template-columns: minmax(260px, 1fr) repeat(5, auto); column-gap: clamp(36px, 4.5vw, 72px); }
 }
 .foot-brand p { max-width: 34ch; }
+/* Footer: more room top and bottom. */
+.foot { padding-block: clamp(64px, 8vw, 112px) clamp(56px, 7vw, 96px); }
+.legal-line { padding-block: 28px max(40px, env(safe-area-inset-bottom, 0px)); }
