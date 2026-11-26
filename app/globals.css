@@ -978,3 +978,19 @@ footer.site, .site-foot { background: var(--pink); }
 .inset .p-tint .p-bar { max-width: 26px; border-radius: 9px 9px 4px 4px; box-shadow: 0 6px 14px -10px rgba(78,53,51,.4); }
 .inset .p-tint .p-bar.now { box-shadow: 0 10px 20px -10px rgba(255,149,232,.9); }
 .inset .p-tint .p-m { font-size: 10.5px; }
+/* ── Footer: the brand on the left (mark, a line, socials), links on the right ── */
+.foot { grid-template-columns: 1fr 1fr; }
+.foot-brand { grid-column: 1 / -1; display: grid; gap: 16px; align-content: start; max-width: 380px; }
+.foot-logo { display: inline-flex; align-items: center; gap: 10px; justify-self: start; color: var(--ink); }
+.foot-logo svg { width: 18px; height: 30px; }
+.foot-logo span { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.foot-brand p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); opacity: .78; }
+.foot-social { display: flex; gap: 8px; }
+.foot-social a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.55); color: var(--ink); transition: background .2s, transform .2s var(--ease); }
+.foot-social a:hover { background: #fff; transform: translateY(-1px); }
+.foot-social svg { width: 18px; height: 18px; }
+.foot .col h2 { font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-bottom: 14px; }
+@media (min-width: 860px) {
+  .foot { grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px; }
+  .foot-brand { grid-column: auto; }
+}
