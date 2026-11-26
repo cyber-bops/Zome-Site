@@ -997,3 +997,10 @@ footer.site, .site-foot { background: var(--pink); }
 /* Footer links: one line each, the same step between every row in every column. */
 .foot .col { gap: 0; }
 .foot .col a { padding: 0; height: 36px; line-height: 1; white-space: nowrap; }
+/* Footer v3: tighter link rows; the link columns sit together on the right. */
+.foot .col a { height: 30px; }
+.foot .col h2 { margin-bottom: 10px; }
+@media (min-width: 860px) {
+  .foot { grid-template-columns: minmax(260px, 1fr) repeat(5, auto); column-gap: clamp(36px, 4.5vw, 72px); }
+}
+.foot-brand p { max-width: 34ch; }

@@ -8,5 +8,5 @@ export const links = {
   merchant: { start: `${PARTNERS}/sign-up`, signIn: `${PARTNERS}/sign-in`, dashboard: PARTNERS },
   support: 'support@myzome.app',
   privacy: 'privacy@myzome.app',
-  social: { instagram: 'https://www.instagram.com/myzomeapp', x: 'https://x.com/myzomeapp' },
+  social: { instagram: 'https://www.instagram.com/myzomeapp', x: 'https://x.com/myzomeapp', linkedin: 'https://www.linkedin.com/company/myzomeapp' },
 }
