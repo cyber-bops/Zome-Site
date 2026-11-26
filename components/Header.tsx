@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { links } from '@/lib/links'
-import { Mark } from './Mark'
+import { Mark, Wordmark } from './Mark'
 
 // Kuda's switch, centred: the whole site is either Personal or Merchant. On a phone the
 // header is just the logo and the menu button; opening the menu brings Help and Sign in
@@ -40,7 +40,7 @@ export function Header() {
       <div className="wrap bar">
         <Link href={merchant ? '/merchant' : '/'} className="logo" aria-label={merchant ? 'Zome Merchant home' : 'Zome home'}>
           <Mark />
-          <span className="word">Zome</span>
+          <Wordmark className="word" />
           {merchant && <span className="sub">Merchant</span>}
         </Link>
         <nav className="glass switch in-bar" aria-label="Who Zome is for">

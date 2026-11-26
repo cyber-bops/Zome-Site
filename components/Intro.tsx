@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { MARK, clamp, drawRings, inOut, reducedMotion } from '@/lib/rings'
+import { Wordmark } from './Mark'
 
 // The opening, once a visit: each ring turns from edge-on into place, one after another,
 // then the mark shrinks into the logo's place in the header while the white fades away.
@@ -64,7 +65,7 @@ export function Intro() {
   return (
     <div id="intro" ref={box} role="presentation" title="Tap to skip">
       <canvas ref={cv} width={320} height={440} aria-hidden="true" />
-      <div className="word" aria-hidden="true">Zome</div>
+      <div className="word" aria-hidden="true"><Wordmark /></div>
     </div>
   )
 }

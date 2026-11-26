@@ -1007,3 +1007,8 @@ footer.site, .site-foot { background: var(--pink); }
 /* Footer: more room top and bottom. */
 .foot { padding-block: clamp(64px, 8vw, 112px) clamp(56px, 7vw, 96px); }
 .legal-line { padding-block: 28px max(40px, env(safe-area-inset-bottom, 0px)); }
+/* The wordmark is drawn (ZOME_II), not typed. */
+.logo svg.word { width: auto; height: 15px; margin-top: 2px; }
+.foot-logo svg.wm { width: auto; height: 17px; margin-top: 2px; }
+#intro .word svg { display: block; height: 22px; width: auto; margin: 0 auto; }
+@media (min-width: 860px) { .logo .sub { align-self: center; margin: 9px 0 0 4px; } }

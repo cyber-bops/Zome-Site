@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { links } from '@/lib/links'
-import { Mark } from './Mark'
+import { Mark, Wordmark } from './Mark'
 
 type Item = { label: string; href: string; out?: boolean; tab?: boolean }
 
@@ -47,7 +47,7 @@ export function Footer() {
     <footer className="site-foot">
       <div className="wrap foot">
         <div className="foot-brand">
-          <Link href="/" className="foot-logo" aria-label="Zome home"><Mark /><span>Zome</span></Link>
+          <Link href="/" className="foot-logo" aria-label="Zome home"><Mark /><Wordmark className="wm" /></Link>
           <p>Healthcare money, made simple: save for care, pay any clinic, pharmacy or lab, and get paid by patients and HMOs.</p>
         </div>
         {COLUMNS.map(c => (
