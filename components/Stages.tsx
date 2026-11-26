@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { Wordmark } from './Mark'
 import { AgentFace, type AgentID } from './AgentFace'
 
 // The product, shown as it is: a claims screen and a Treasury screen drawn in the
@@ -213,7 +214,7 @@ function Phone({ tab, children }: { tab: 'Purse' | 'Receipts' | 'Family' | 'You'
       <div className="ph-bezel"><div className="ph-screen">
         <span className="ph-glare" />
         <div className="ph-status"><span>9:41</span><i /><span className="ph-sig"><b /><b /><b /><b /><em /></span></div>
-        <div className="ph-bar"><span className="ph-logo">Zome</span><span className="ph-av">AO</span></div>
+        <div className="ph-bar"><Wordmark className="ph-logo" /><span className="ph-av">AO</span></div>
         <div className="ph-body">{children}</div>
         <nav className="ph-tabs">{(['Purse', 'Receipts', 'Family', 'You'] as const).map(t => <span key={t} className={t === tab ? 'on' : ''}>{t}</span>)}</nav>
         <span className="ph-home" />

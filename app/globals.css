@@ -1012,3 +1012,4 @@ footer.site, .site-foot { background: var(--pink); }
 .foot-logo svg.wm { width: auto; height: 17px; margin-top: 2px; }
 #intro .word svg { display: block; height: 22px; width: auto; margin: 0 auto; }
 @media (min-width: 860px) { .logo .sub { align-self: center; margin: 9px 0 0 4px; } }
+.ph-logo { display: block; width: auto; height: 11px; color: var(--ink); }
