@@ -917,3 +917,34 @@ footer.site, .site-foot { background: var(--pink); }
 .p-pb { background: #5C413E; } .p-pb i { background: var(--pink); }
 .p-stage.p-dark .p-t small.up { color: var(--pink); }
 .hs-copy .ph-toast, .ps-copy .ph-toast { box-shadow: 0 0 0 1px var(--rule), 0 10px 24px -16px rgba(78,53,51,.3); }
+
+/* ── The cocoa sections, with colour (Teamtailor's way): cocoa stays the frame;
+   what sits in it is lemon, pink, cream and white tiles with cocoa type. ── */
+:root { --lemon: #EAE795; }
+.dark .rows { display: grid; gap: 12px; }
+@media (min-width: 700px) { .dark .rows { grid-template-columns: 1fr 1fr; } }
+.armed .dark .rows .row, .dark .rows .row { border: 0; border-radius: 22px; padding: 22px 22px 24px; min-height: 150px; align-content: space-between; color: var(--ink); }
+.dark .rows .row:nth-child(4n+1) { background: var(--lemon); }
+.dark .rows .row:nth-child(4n+2) { background: var(--pink); }
+.dark .rows .row:nth-child(4n+3) { background: var(--bg); }
+.dark .rows .row:nth-child(4n+4) { background: #FFFFFF; }
+.dark .rows .row h3 { color: var(--ink); }
+.dark .rows .row p, .dark .rows .row p a { color: var(--ink-2); }
+.secure > div { border: 0; border-radius: 22px; color: var(--ink); }
+.secure > div:nth-child(3n+1) { background: var(--lemon); }
+.secure > div:nth-child(3n+2) { background: var(--pink); }
+.secure > div:nth-child(3n+3) { background: #FFFFFF; }
+.secure h3 { color: var(--ink); } .secure p, .secure li { color: var(--ink-2); }
+/* Treasury: its picture is lemon and white on the cocoa block. */
+.inset .p-stage.p-tint { background: transparent; padding: 0; }
+.inset .p-tint .p-ui:first-child { background: var(--lemon); border: 0; }
+.inset .p-tint .p-ui:first-child .p-t { background: rgba(255,255,255,.55); }
+.inset .p-tint .p-ui { border: 0; }
+.inset .p-tint .p-bar { background: rgba(78,53,51,.28); } .inset .p-tint .p-bar.now { background: var(--ink); }
+.inset .p-tint .p-m { color: var(--ink-3); }
+.inset .p-tint .p-t small.up { color: var(--green); }
+.inset .p-tint .p-pb { background: var(--tile); } .inset .p-tint .p-pb i { background: var(--pink); }
+.inset .p-tint .p-plan-top span { color: var(--ink); } .inset .p-tint .p-why { color: var(--ink-3); }
+.inset .p-tint .p-ui, .inset .p-tint .p-ui b, .inset .p-tint .p-ui-title, .inset .p-tint .p-plan b, .inset .p-tint .p-ev b { color: var(--ink); }
+.inset .p-tint .p-meta, .inset .p-tint .p-t > span, .inset .p-tint .p-ev { color: var(--ink-3); }
+.inset .p-tint .p-rows > * + * { border-color: rgba(78,53,51,.1); }

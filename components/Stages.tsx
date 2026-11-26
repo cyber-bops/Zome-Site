@@ -158,7 +158,7 @@ export function TreasuryStage() {
   const ref = useRef<HTMLDivElement>(null)
   const live = useLive(ref)
   return (
-    <div ref={ref} className="p-stage p-dark fade" aria-hidden="true">
+    <div ref={ref} className="p-stage p-tint fade" aria-hidden="true">
       <div className="p-ui">
         <div className="p-ui-top">
           <span className="p-ui-title">Treasury</span>
