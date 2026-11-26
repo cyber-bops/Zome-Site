@@ -883,7 +883,7 @@ main { position: relative; z-index: 1; }
 
 /* ── Zome's colours: the floating pill is light, as the page is ── */
 @media (min-width: 900px) {
-  header.site.scrolled .bar { background-color: rgba(255,255,255,.86); box-shadow: 0 14px 34px -18px rgba(78,53,51,.35), inset 0 0 0 1px rgba(78,53,51,.08); }
+  header.site.scrolled .bar { background-color: rgba(255,255,255,.86); box-shadow: 0 6px 16px -12px rgba(78,53,51,.18), inset 0 0 0 1px rgba(78,53,51,.08); }
   header.site.scrolled .logo svg, header.site.scrolled .logo .word { color: var(--ink); }
   header.site.scrolled .switch { background-color: var(--tile); }
   header.site.scrolled .switch a { color: var(--ink-2); }
