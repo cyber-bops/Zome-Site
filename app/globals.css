@@ -948,3 +948,17 @@ footer.site, .site-foot { background: var(--pink); }
 .inset .p-tint .p-ui, .inset .p-tint .p-ui b, .inset .p-tint .p-ui-title, .inset .p-tint .p-plan b, .inset .p-tint .p-ev b { color: var(--ink); }
 .inset .p-tint .p-meta, .inset .p-tint .p-t > span, .inset .p-tint .p-ev { color: var(--ink-3); }
 .inset .p-tint .p-rows > * + * { border-color: rgba(78,53,51,.1); }
+/* Treasury, refined: white bars with this month in pink, white number tiles,
+   panels of one height, and the three points as tiles. */
+@media (min-width: 960px) { .inset .p-stage.p-tint { align-items: stretch; } }
+.inset .p-tint .p-ui:first-child .p-t { background: #FFFFFF; }
+.inset .p-tint .p-t small.up { color: var(--ink-2); }
+.inset .p-tint .p-bar { background: #FFFFFF; } .inset .p-tint .p-bar.now { background: var(--pink); }
+.inset .p-tint .p-ui:last-child { display: flex; flex-direction: column; }
+.inset .p-tint .p-ui:last-child .p-rows { flex: 1; }
+.inset .trio { gap: 12px; }
+.inset .trio > div { border-radius: 22px; padding: 22px 22px 24px; color: var(--ink); }
+.inset .trio > div:nth-child(1) { background: var(--pink); }
+.inset .trio > div:nth-child(2) { background: var(--bg); }
+.inset .trio > div:nth-child(3) { background: #FFFFFF; }
+.inset .trio h3 { color: var(--ink); } .inset .trio p { color: var(--ink-2); }
