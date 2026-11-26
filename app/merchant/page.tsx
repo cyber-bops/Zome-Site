@@ -58,10 +58,10 @@ export default function Merchant() {
               <a className="btn-light fade" href={links.merchant.start}>Open a plan <Arrow /></a>
             </div>
             <TreasuryStage />
-            <div className="trio">
-              <div className="fade"><h3>Locked, on purpose</h3><p>Choose 3, 6 or 12 months, or a day up to two years away. Name each plan and say what it’s for.</p></div>
-              <div className="fade"><h3>Earns every day</h3><p>Interest is counted daily and added each month, so it earns too. The rate is fixed when a plan opens.</p></div>
-              <div className="fade"><h3>Back on its own</h3><p>The day a plan ends, its money and interest return to your Wallet. Nothing to remember.</p></div>
+            <div className="trio tr-tiles">
+              <div className="fade"><h3>Locked, on purpose</h3><p>Choose 3, 6 or 12 months, or a day up to two years away. Name each plan and say what it’s for.</p><b className="tr-big">3–24<small>months</small></b></div>
+              <div className="fade"><h3>Earns every day</h3><p>Interest is counted daily and added each month, so it earns too. The rate is fixed when a plan opens.</p><b className="tr-big">Daily</b></div>
+              <div className="fade"><h3>Back on its own</h3><p>The day a plan ends, its money and interest return to your Wallet. Nothing to remember.</p><b className="tr-big">Auto</b></div>
             </div>
           </div>
         </div>

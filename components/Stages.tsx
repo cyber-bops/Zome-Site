@@ -171,7 +171,9 @@ export function TreasuryStage() {
         <div className="p-bars">
           {bal.map((b, i) => (
             <div className="p-bar-col" key={months[i]}>
-              <span className={`p-bar${i === bal.length - 1 ? ' now' : ''}`} style={{ height: `${b}%`, transitionDelay: `${i * 40}ms` }} />
+              <span className={`p-bar${i === bal.length - 1 ? ' now' : ''}`} style={{ height: `${b}%`, transitionDelay: `${i * 40}ms` }}>
+                {i === bal.length - 1 && <em className="p-bar-tag">₦11.25m</em>}
+              </span>
               <span className="p-m">{months[i]}</span>
             </div>
           ))}
@@ -181,13 +183,13 @@ export function TreasuryStage() {
         <div className="p-ui-top"><span className="p-ui-title">Plans</span></div>
         <div className="p-rows">
           <div className="p-plan">
-            <div className="p-plan-top"><b>Equipment fund</b><span>₦8,000,000</span></div>
-            <span className="p-why">New ultrasound machine · ends 23 Nov 2027</span>
+            <div className="p-plan-top"><b><i className="p-dot pink" />Equipment fund</b><span>₦8,000,000</span></div>
+            <span className="p-why">New ultrasound machine <em className="p-ends">Ends 23 Nov 2027</em></span>
             <span className="p-pb"><i style={{ width: '64%' }} /></span>
           </div>
           <div className="p-plan">
-            <div className="p-plan-top"><b>Rent reserve</b><span>₦3,250,000</span></div>
-            <span className="p-why">Next year’s rent · ends 1 Jun 2027</span>
+            <div className="p-plan-top"><b><i className="p-dot lemon" />Rent reserve</b><span>₦3,250,000</span></div>
+            <span className="p-why">Next year’s rent <em className="p-ends">Ends 1 Jun 2027</em></span>
             <span className="p-pb"><i style={{ width: '38%' }} /></span>
           </div>
           <div className="p-ev"><span><b>Staff bonuses</b>Ended. ₦3,151,000 back in your Wallet.</span><time>1 Nov</time></div>

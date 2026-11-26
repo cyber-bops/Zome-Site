@@ -948,3 +948,18 @@ footer.site, .site-foot { background: var(--pink); }
 .inset .trio > div:nth-child(2) { background: var(--bg); }
 .inset .trio > div:nth-child(3) { background: #FFFFFF; }
 .inset .trio h3 { color: var(--ink); } .inset .trio p { color: var(--ink-2); }
+/* Treasury, the finish: big figures on the tiles, a tag on this month's bar,
+   colour dots and end-date chips on the plans. */
+.tr-tiles > div { display: flex; flex-direction: column; min-height: 230px; }
+.tr-tiles h3 { margin: 0; font-size: 16px; font-weight: 500; }
+.tr-big { display: flex; align-items: baseline; gap: 8px; margin: auto 0 0; padding-top: 24px; font-size: clamp(44px, 5vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
+.tr-big small { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+.tr-tiles p { font-size: 14px; margin-top: 8px; }
+.p-bar { position: relative; }
+.p-bar-tag { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 600; white-space: nowrap; background: var(--ink); color: #fff; padding: 3px 7px; border-radius: 99px; }
+.p-bar-tag::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 4px solid transparent; border-top-color: var(--ink); }
+.p-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.p-dot.pink { background: var(--pink); } .p-dot.lemon { background: #D8D25C; }
+.p-why { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.p-ends { font-style: normal; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--bg); color: var(--ink-2); white-space: nowrap; }
+.inset .p-tint .p-bars { margin-top: 30px; }
