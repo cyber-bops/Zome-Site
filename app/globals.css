@@ -994,3 +994,6 @@ footer.site, .site-foot { background: var(--pink); }
   .foot { grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px; }
   .foot-brand { grid-column: auto; }
 }
+/* Footer links: one line each, the same step between every row in every column. */
+.foot .col { gap: 0; }
+.foot .col a { padding: 0; height: 36px; line-height: 1; white-space: nowrap; }
