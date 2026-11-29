@@ -1,6 +1,6 @@
 # Zome Terms of Service
 
-**Last updated: 13 November 2026**
+**Last updated: 29 November 2026**
 
 **Provider:** **Zome Lab Technology Ltd**, a company registered in Nigeria
 (RC 9907281), of Lagos, Nigeria.
@@ -120,9 +120,8 @@ you pay. Nothing leaves without your PIN.
 
 **Paying a bank account.** You can also pay any Nigerian bank account from Care
 Purse with your PIN, for example a clinic that is not on Zome yet. The fee is
-shown before you confirm. After you reset your PIN, payments to bank accounts
-wait 24 hours, in case someone else has got into your email; paying a provider
-on Zome still works.
+shown before you confirm. Resetting your PIN takes a selfie matched to your
+BVN or NIN, so that someone who has got into your email can't do it.
 
 **Fees.** The fee for adding money, and for any payment out, is shown before
 you confirm. Zome adds no fee of its own to adding money.
