@@ -1,6 +1,6 @@
 # Zome Privacy Policy
 
-**Last updated: 13 November 2026**
+**Last updated: 29 November 2026**
 
 **Who we are:** **Zome Lab Technology Ltd**, a company registered in Nigeria
 (RC 9907281), of Lagos, Nigeria ("Zome", "we"). We are the data
@@ -130,8 +130,8 @@ treat them as Health Data:
 ### 3.5 This website
 
 The website at myzome.app sets no cookies and runs no advertising or tracking
-scripts. To see how the website is used, we count visits with Cloudflare Web
-Analytics, which stores nothing on your device and does not identify you: it
+scripts. To see how the website is used, we count visits with a web analytics
+service that stores nothing on your device and does not identify you: it
 records the page you opened, the page that sent you, and your rough location and
 type of device, from your browser's request. Its fonts are served from our own
 address. Like any web server, ours sees your IP address, the page
@@ -213,7 +213,7 @@ than by name:
 | Linking a bank account *(only if you link one)* | Your name, your email, and the bank account you link | To set up the direct debit you agree to with your bank |
 | Sending money to bank accounts | The account's bank, number and name, and the amount | To pay a bank account you choose, pay a provider from a Care Fund, pay a business, or return a giver's share |
 | Sign in with Apple or Google *(only if you use it)* | They confirm your email to us; we send them nothing about you | To sign you in |
-| Push notifications (Apple and Google) | Your phone's notification token and the words of each notification | To deliver notifications to your phone |
+| Your phone's notification service | Your phone's notification token and the words of each notification | To deliver notifications to your phone |
 | Fault reporting | Technical details of errors, with no personal data | To know when Zome is broken |
 | Usage analytics | Which screens are used and how far people get, with no identifier attached | To know which parts of Zome are worth building on |
 

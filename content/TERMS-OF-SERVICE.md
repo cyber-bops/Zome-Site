@@ -321,7 +321,7 @@ Zome depends on services from others, and their terms apply to their part:
 | Licensed payment partners | Collect and hold Care Purse and Care Fund money, send payments to bank accounts, and link bank accounts |
 | Identity checks | Confirm who you are for Care Purse |
 | **Sign in with Apple** and **Google** | Let you sign in with those accounts, if you choose |
-| Push notifications (Apple and Google) | Deliver notifications to your phone |
+| Your phone's notification service | Deliver notifications to your phone |
 | Hosting and email delivery | Run the product |
 
 ---
