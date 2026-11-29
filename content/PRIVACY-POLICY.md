@@ -76,7 +76,7 @@ Nigeria Data Protection Act 2023.
 | A notification token from your phone *(only if you allow notifications)* | To send you notifications | Kept by Zome |
 | Your phone number, checked by a code we send to it | So we know it's yours and can reach you about your account and your money | Kept by Zome |
 | Your BVN, and your NIN *(only if you give it)*: we check them against the official record, then keep them encrypted. We show you the record to confirm it is you; once you do, the name on it becomes your name on Zome, and we keep your age band (such as 25 to 34) and that you are 18 or over. We do not keep the record's photo, its phone number or its date of birth | To confirm you are who you say, as the law requires of money services, and that you are 18 or over | Kept by Zome |
-| A selfie *(only if you take one)*: sent to our identity partner to check it shows one live face and matches the photo on your BVN or NIN record. We do not keep the photo, only that it matched and how closely | To confirm you are who you say, and raise your Care Purse limits | Not kept |
+| A selfie *(only if you take one, after you agree to it on screen)*: a few photos of your face while you follow on-screen prompts, checked for a live face and matched with our identity partner to the photo on your BVN or NIN record. We keep the one straight-on photo that matched, encrypted, with when and how closely it matched; the other photos are deleted as soon as the check ends. A selfie that doesn't match is not kept | To confirm you are who you say, as the law requires of money services, to raise your Care Purse limits, and to confirm it's you before a change such as resetting your PIN | Kept by Zome, encrypted, until five years after your account closes |
 | Your next of kin *(only if you add one)*: their name, how they're related to you, and their phone number | So we can reach someone about your account and your money if we can't reach you | Kept by Zome |
 | Care Purse: each amount you add, your balance, and what came in and went out | So Care Purse can hold your money for care and show you exactly what happened to it | Kept by Zome |
 | A bank account you link to Care Purse *(only if you link one)*: the bank, the account number and the name on it | So money can be taken from it when you ask, never more than the limit you set | Kept by Zome |
@@ -123,8 +123,8 @@ treat them as Health Data:
 - **Advertising identifiers.** There is no advertising in Zome and no ad network.
 - **Your location.** Zome never asks for it.
 - **Your contacts, microphone or photo library.** The camera is used only when
-  you choose to take the selfie for the identity check (§3.1: sent to our
-  identity partner, not kept).
+  you choose to take the selfie for the identity check (§3.1: only the
+  straight-on photo that matched is kept, encrypted).
 - **Third-party trackers.** There are none in the app.
 
 ### 3.5 This website
