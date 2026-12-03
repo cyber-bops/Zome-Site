@@ -70,13 +70,17 @@ Fund.
 
 **2.2 Where your money is held.** Money in your Care Purse is held, through
 our licensed Payment Partners, in accounts with banks that are member
-institutions of the Nigeria Deposit Insurance Corporation (NDIC). **However,
-your Care Purse is not a deposit account in your name and does not itself carry
-NDIC insurance in the way a personal bank deposit does.** All money in the
-Services is collected, held and paid out by or through Payment Partners; Zome
-maintains the record of the money attributable to you and presents it to you in
-the App. Zome is a technology company and does not itself take deposits, and
-is not an insurer, a health maintenance organisation, a trustee or an escrow
+institutions of the Nigeria Deposit Insurance Corporation (NDIC).
+
+**However, your Care Purse is not a deposit account in your own name and does
+not itself carry NDIC insurance in the way a personal bank deposit does.**
+
+All money in the Services is collected, held and paid out by or through
+Payment Partners. Zome maintains the record of the money attributable to you
+and presents it to you in the App.
+
+Zome is a technology company and does not itself take deposits. It is not a
+bank, an insurer, a health maintenance organisation, a trustee or an escrow
 agent.
 
 **2.3 Zome is not medical care.** Zome does not provide medical services,
