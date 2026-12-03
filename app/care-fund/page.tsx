@@ -61,7 +61,7 @@ export default function CareFund() {
             <div className="rows">
               <div className="row"><h3>Money goes towards healthcare.</h3><p>Care Fund contributions are paid only to verified healthcare providers, never to an organiser’s personal account.</p></div>
               <div className="row"><h3>Every contribution matters.</h3><p>Even when the target isn’t reached, the money raised still goes towards the patient’s care, less applicable fees.</p></div>
-              <div className="row"><h3>Contributors are protected.</h3><p>If a fund is stopped, remaining funds are returned to contributors according to the <Link href="/terms#5-care-fund">Care Fund terms</Link>.</p></div>
+              <div className="row"><h3>Contributors are protected.</h3><p>If a fund is stopped, remaining funds are returned to contributors according to the <Link href="/terms#9-care-fund">Care Fund terms</Link>.</p></div>
               <div className="row"><h3>We keep an eye on things.</h3><p>We review Care Funds and investigate anything that doesn’t look right.</p></div>
             </div>
           </div>

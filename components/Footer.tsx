@@ -28,7 +28,8 @@ const COLUMNS: { title: string; items: Item[] }[] = [
   { title: 'Legal', items: [
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Terms of Service', href: '/terms' },
-    { label: 'Care Fund terms', href: '/terms#5-care-fund' },
+    { label: 'Care Fund terms', href: '/terms#9-care-fund' },
+    { label: 'Merchant Services Agreement', href: '/merchant-agreement' },
     { label: 'Privacy requests', href: `mailto:${links.privacy}` },
   ] },
   { title: 'Follow', items: [

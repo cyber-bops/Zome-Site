@@ -18,11 +18,14 @@ export type LegalDoc = { title: string; updated: string; meta: string[]; blocks:
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export function loadLegal(file: 'TERMS-OF-SERVICE.md' | 'PRIVACY-POLICY.md'): LegalDoc {
+export type LegalFile = 'TERMS-OF-SERVICE.md' | 'PRIVACY-POLICY.md' | 'MERCHANT-SERVICES-AGREEMENT.md' | 'ORGANISATION-AGREEMENT.md'
+
+export function loadLegal(file: LegalFile): LegalDoc {
   // The company's registration number is left off the website (owner, 13 November
   // 2026); the documents themselves, as the apps show them, keep it.
   const md = readFileSync(path.join(process.cwd(), 'content', file), 'utf8')
     .replace(/,? under number RC \d+/g, '')
+    .replace(/ with registration number RC \d+/g, '')
     .replace(/\s*\(RC \d+\)/g, '')
   const lines = md.split('\n')
   let title = '', updated = ''
