@@ -1095,13 +1095,17 @@ header.site { border-bottom-color: var(--rule); }
 @media (min-width: 900px) { .cf-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; } }
 .cf-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: clamp(18px, 2.2vw, 26px); }
 
-/* Cinematic: photos come into focus as they arrive; the dashboard sits on a
-   streaked, out-of-focus version of a real place (Lio's blur, Devin's backdrops). */
-.armed .focus { filter: blur(18px) saturate(.85); opacity: .001; transform: scale(1.03); transition: filter 1.4s var(--ease), opacity 1s var(--ease), transform 1.6s var(--ease); }
-.armed .focus.in { filter: none; opacity: 1; transform: none; }
+/* The dashboard sits on a soft, out-of-focus version of a real place (Devin's backdrops). */
 .backdrop { position: relative; border-radius: clamp(20px, 2.6vw, 32px); background: #DDD6CE center / cover no-repeat; padding: clamp(18px, 5vw, 72px) clamp(14px, 5vw, 72px) 0; overflow: hidden; margin-top: var(--gap-head); }
 .backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,25,0) 55%, rgba(42,26,25,.18)); pointer-events: none; }
 .backdrop .shot { position: relative; z-index: 1; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; box-shadow: 0 30px 80px -30px rgba(20,10,10,.55); }
 .tr-shot.backdrop { padding-bottom: 0; overflow: visible; }
 .tr-shot.backdrop .tr-float { bottom: -6%; right: 3%; z-index: 2; }
 .inset .tr-shot.backdrop { margin-bottom: 8%; }
+
+/* Places, as Lio shows its work: the photo carries the words */
+.places figure { position: relative; overflow: hidden; border-radius: clamp(16px, 2vw, 24px); }
+.places img { border-radius: 0; aspect-ratio: 3 / 4; }
+.places figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,11,0) 40%, rgba(20,12,11,.72)); pointer-events: none; }
+.places figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 22px 22px 24px; color: rgba(255,255,255,.78); font-size: 15px; }
+.places figcaption b { color: #FFFFFF; font-size: 22px; font-weight: 500; }

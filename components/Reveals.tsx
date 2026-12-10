@@ -8,7 +8,7 @@ import { useEffect } from 'react'
 // the page is whole without it. Nothing may stay hidden: content that arrives late
 // (a slow phone, a page switched to mid-load) is watched for, and anything on screen
 // that still hasn't shown after a moment is shown.
-const WAITING = '.rise:not(.in), .fade:not(.in), .sect-head:not(.in), .rows:not(.in), .focus:not(.in)'
+const WAITING = '.rise:not(.in), .fade:not(.in), .sect-head:not(.in), .rows:not(.in)'
 
 export function Reveals() {
   const path = usePathname()
