@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
 import { Arrow } from '@/components/Mark'
-import { Till } from '@/components/Till'
+import { Shot } from '@/components/Shot'
 import { links } from '@/lib/links'
-import { HowSteps, TreasuryStage } from '@/components/Stages'
+import { HowSteps } from '@/components/Stages'
 
 export const metadata: Metadata = {
   title: 'For merchants',
   description: 'Get paid the moment patients approve, and earn yield on the cash you’re not using.',
 }
 
-// Merchant: a till tape that keeps printing (Gumloop and
-// Span's product-first page, in Cypher's style).
+// Merchant: real places, and the real dashboard that runs them.
 export default function Merchant() {
   return (
     <main className="merchant">
@@ -23,7 +22,15 @@ export default function Merchant() {
             <a className="btn-soft" href={links.merchant.signIn}>Sign in</a>
           </div>
         </div>
-        <div className="fade"><Till /></div>
+        <div className="mh-visual fade">
+          <img className="mh-photo" src="/photos/pharmacy.webp" alt="A pharmacist at her counter while a customer approves a payment on her phone" width={1280} height={960} />
+          <img className="mh-float" src="/ui/activity.webp" alt="Recent activity in the Zome dashboard: bills paid for an antenatal visit, physiotherapy and a malaria test" width={511} height={337} />
+        </div>
+      </section>
+
+      <section className="wrap sect">
+        <h2 className="h2 rise mfeat-h"><span className="soft">Your whole day,</span><span>on one screen.</span></h2>
+        <div className="fade"><Shot src="/ui/home.webp" alt="The Zome dashboard: balance, today’s takings, Treasury and recent payments" /></div>
       </section>
 
       <section className="wrap sect">
@@ -42,7 +49,10 @@ export default function Merchant() {
               </div>
               <a className="btn-light fade" href={links.merchant.start}>Start earning <Arrow /></a>
             </div>
-            <TreasuryStage />
+            <div className="tr-shot fade">
+              <Shot src="/ui/treasury.webp" url="partners.myzome.app/treasury" alt="Treasury in the Zome dashboard: the balance, its yield, the account number and auto-invest" />
+              <img className="tr-float" src="/ui/autoinvest.webp" alt="Setting auto-invest: a share of the wallet every night, keeping a set amount in the wallet" width={520} height={464} />
+            </div>
             <div className="trio tr-tiles">
               <div className="fade"><h3>Yield, every day</h3><p>Counted daily on everything in Treasury.</p><b className="tr-big">Daily</b></div>
               <div className="fade"><h3>Auto-invest</h3><p>Choose a percentage of your Wallet. It’s invested every night.</p><b className="tr-big">10<small>%</small></b></div>
@@ -53,21 +63,24 @@ export default function Merchant() {
       </section>
 
       <section className="wrap sect">
-        <div className="split">
-          <h2 className="h2 rise"><span>Wherever people</span><span className="soft">go for care.</span></h2>
-          <div className="rows">
-            <div className="row"><h3>Hospitals and clinics</h3><p>Consultations, procedures, admissions.</p></div>
-            <div className="row"><h3>Pharmacies</h3><p>Prescriptions and refills, paid at the counter.</p></div>
-            <div className="row"><h3>Laboratories and diagnostics</h3><p>Tests and scans, without waiting on transfers.</p></div>
-          </div>
+        <h2 className="h2 rise mfeat-h"><span>Wherever people</span><span className="soft">go for care.</span></h2>
+        <div className="places">
+          <figure className="fade"><img src="/photos/reception.webp" alt="A receptionist at a clinic front desk helping a patient" width={1280} height={960} loading="lazy" /><figcaption><b>Hospitals and clinics</b>Consultations, procedures, admissions.</figcaption></figure>
+          <figure className="fade"><img src="/photos/pharmacy.webp" alt="A pharmacist serving a customer at the counter" width={1280} height={960} loading="lazy" /><figcaption><b>Pharmacies</b>Prescriptions and refills, at the counter.</figcaption></figure>
+          <figure className="fade"><img src="/photos/lab.webp" alt="A lab scientist labelling a blood sample" width={1280} height={960} loading="lazy" /><figcaption><b>Labs and diagnostics</b>Tests and scans, without waiting on transfers.</figcaption></figure>
         </div>
       </section>
 
       <section className="dark" id="care-fund">
         <div className="sunrise" aria-hidden="true" />
         <div className="wrap sect">
-          <h2 className="h2 rise wide-h"><span className="dim">Some bills are paid</span><span>by a whole family.</span></h2>
-          <p className="lead fade">With a Care Fund, family and friends chip in by link. The money comes straight to you.</p>
+          <div className="cf-split">
+            <div>
+              <h2 className="h2 rise wide-h"><span className="dim">Some bills are paid</span><span>by a whole family.</span></h2>
+              <p className="lead fade">With a Care Fund, family and friends chip in by link. The money comes straight to you.</p>
+            </div>
+            <img className="cf-photo fade" src="/photos/family.webp" alt="A family together, sharing good news on a phone" width={1280} height={960} loading="lazy" />
+          </div>
           <div className="secure">
             <div><h3>Verified providers only</h3><p>Care Fund money only goes to verified businesses.</p></div>
             <div><h3>One dashboard</h3><p>Every payment, wherever it came from.</p></div>
