@@ -1166,3 +1166,49 @@ header.site { border-bottom-color: var(--rule); }
 .tr-shot.backdrop { overflow: hidden; padding-bottom: 0; }
 .tr-shot.backdrop .tr-float { bottom: 6%; right: 4%; }
 .inset .tr-shot.backdrop { margin-bottom: 0; }
+
+/* Place cards: hover tells you more */
+.places figure { cursor: default; transition: opacity .5s var(--ease), transform .8s var(--ease), box-shadow .6s var(--ease); }
+.places figure::after { transition: background .6s var(--ease); }
+.places figcaption em { display: block; font-style: normal; max-height: 0; opacity: 0; overflow: hidden; margin-top: 0; color: rgba(255,255,255,.86); transition: max-height .6s var(--ease), opacity .5s var(--ease), margin-top .6s var(--ease); }
+.places figure::before { content: "↗"; position: absolute; z-index: 2; right: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); color: #fff; font-size: 16px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transform: translateX(-6px); opacity: 0; transition: transform .6s var(--ease), opacity .5s var(--ease), background .3s; }
+@media (hover: hover) {
+  .places:hover figure:not(:hover) { opacity: .55; }
+  .places figure:hover { box-shadow: 0 30px 70px -30px rgba(20,10,10,.6); }
+  .places figure:hover img { transform: scale(1.07); transition-duration: 2.4s; }
+  .places figure:hover::after { background: linear-gradient(180deg, rgba(20,12,11,.05) 20%, rgba(20,12,11,.85)); }
+  .places figure:hover figcaption { transform: translateY(-6px); }
+  .places figure:hover figcaption em { max-height: 6em; opacity: 1; margin-top: 10px; }
+  .places figure:hover::before { transform: none; opacity: 1; }
+}
+/* phones have no hover: show the extra line */
+@media (hover: none) { .places figcaption em { max-height: none; opacity: 1; margin-top: 8px; } }
+.cf-wide { position: relative; margin: clamp(40px, 6vw, 80px) 0 0; overflow: hidden; border-radius: clamp(18px, 2.2vw, 28px); }
+.cf-wide img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; transition: transform 2.4s var(--ease); }
+.cf-wide:hover img { transform: scale(1.04); }
+.cf-wide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,11,0) 45%, rgba(20,12,11,.7)); }
+.cf-wide figcaption { position: absolute; z-index: 1; left: clamp(18px, 3vw, 40px); bottom: clamp(18px, 3vw, 36px); display: grid; gap: 6px; max-width: 36ch; color: rgba(255,255,255,.82); font-size: 15px; }
+.cf-wide figcaption b { color: #fff; font-size: clamp(22px, 2.6vw, 32px); font-weight: 500; letter-spacing: -.02em; }
+
+/* Place cards: the brand's dither at rest; the colour photo and the words on hover */
+.places figure img:not(.dith) { opacity: 0; transition: opacity .7s var(--ease), transform 2.4s var(--ease); }
+.places img.dith { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; transition: opacity .7s var(--ease), transform 2.4s var(--ease); }
+.places figure::after { opacity: 0; z-index: 2; transition: opacity .6s var(--ease); }
+.places figcaption { z-index: 3; opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease), transform .7s var(--ease); }
+.places figure::before { z-index: 3; }
+@media (hover: hover) {
+  .places figure:hover img:not(.dith) { opacity: 1; }
+  .places figure:hover img.dith { opacity: 0; transform: scale(1.07); }
+  .places figure:hover::after { opacity: 1; }
+  .places figure:hover figcaption { opacity: 1; transform: translateY(0); }
+  .places:hover figure:not(:hover) { opacity: 1; }
+}
+/* keyboard users get the same as hover */
+.places figure:focus-within img:not(.dith) { opacity: 1; }
+.places figure:focus-within img.dith { opacity: 0; }
+/* phones have no hover: show the photo and words */
+@media (hover: none) {
+  .places figure img:not(.dith) { opacity: 1; }
+  .places img.dith { opacity: 0; }
+  .places figure::after, .places figcaption { opacity: 1; transform: none; }
+}

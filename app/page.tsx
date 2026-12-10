@@ -5,6 +5,7 @@ import { Printer } from '@/components/Printer'
 import { Rings } from '@/components/Rings'
 import { HeroScene } from '@/components/HeroScene'
 import { links } from '@/lib/links'
+import { ScrollMotion } from '@/components/Alive'
 
 // Personal: the mark's three rings carry the story (Save, Pay, Give), then a Care Fund
 // receipt prints, then safety and control. Cypher's quiet white page, with one dark band.
@@ -14,6 +15,7 @@ export default function Personal() {
       <Intro />
       <Rings />
       <main className="personal">
+        <ScrollMotion />
         <HeroScene />
 
         <section className="stage" id="stage" aria-label="How it works">
@@ -30,6 +32,15 @@ export default function Personal() {
           </div>
         </section>
 
+
+        <section className="wrap sect">
+          <h2 className="h2 rise mfeat-h"><span>Care, money and</span><span className="soft">the people you love.</span></h2>
+          <div className="places" data-scroll>
+            <figure className="fade"><img className="dith" src="/photos/saver-dither.png" alt="" aria-hidden="true" width={900} height={675} loading="lazy" /><img src="/photos/saver.webp" alt="A young woman at home in the evening, putting money aside on her phone" width={1280} height={960} loading="lazy" /><figcaption><b>Save</b>A little each week, ready when care is.<em>Add from any bank, any time. Family can add to it too.</em></figcaption></figure>
+            <figure className="fade"><img className="dith" src="/photos/counter-dither.png" alt="" aria-hidden="true" width={900} height={675} loading="lazy" /><img src="/photos/counter.webp" alt="A man paying at a pharmacy counter with his phone" width={1280} height={960} loading="lazy" /><figcaption><b>Pay</b>At the counter, with your PIN.<em>Clinics, pharmacies and labs on Zome. A receipt for you both.</em></figcaption></figure>
+            <figure className="fade"><img className="dith" src="/photos/family-home-dither.png" alt="" aria-hidden="true" width={900} height={675} loading="lazy" /><img src="/photos/family-home.webp" alt="A family at home sharing good news on a phone" width={1280} height={960} loading="lazy" /><figcaption><b>Give</b>Big bills, shared by family.<em>Start a Care Fund. Everyone chips in by link, no app needed.</em></figcaption></figure>
+          </div>
+        </section>
 
         <section className="wrap sect" id="where">
           <div className="printer">

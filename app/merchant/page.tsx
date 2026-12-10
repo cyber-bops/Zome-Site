@@ -68,9 +68,9 @@ export default function Merchant() {
       <section className="wrap sect">
         <h2 className="h2 rise mfeat-h"><span>Wherever people</span><span className="soft">go for care.</span></h2>
         <div className="places" data-scroll>
-          <figure className="fade"><img src="/photos/reception-film.webp" alt="A receptionist at a clinic front desk helping a patient" width={1280} height={960} loading="lazy" /><figcaption><b>Hospitals and clinics</b>Consultations, procedures, admissions.</figcaption></figure>
-          <figure className="fade"><img src="/photos/pharmacy-film.webp" alt="A pharmacist serving a customer at the counter" width={1280} height={960} loading="lazy" /><figcaption><b>Pharmacies</b>Prescriptions and refills, at the counter.</figcaption></figure>
-          <figure className="fade"><img src="/photos/lab-film.webp" alt="A lab scientist labelling a blood sample" width={1280} height={960} loading="lazy" /><figcaption><b>Labs and diagnostics</b>Tests and scans, without waiting on transfers.</figcaption></figure>
+          <figure className="fade"><img className="dith" src="/photos/reception-film-dither.png" alt="" aria-hidden="true" width={900} height={675} loading="lazy" /><img src="/photos/reception-film.webp" alt="A receptionist at a clinic front desk helping a patient" width={1280} height={960} loading="lazy" /><figcaption><b>Hospitals and clinics</b>Consultations, procedures, admissions.<em>Patients pay at the front desk with a PIN. Bills, receipts and the day’s takings in one place.</em></figcaption></figure>
+          <figure className="fade"><img className="dith" src="/photos/pharmacy-film-dither.png" alt="" aria-hidden="true" width={900} height={675} loading="lazy" /><img src="/photos/pharmacy-film.webp" alt="A pharmacist serving a customer at the counter" width={1280} height={960} loading="lazy" /><figcaption><b>Pharmacies</b>Prescriptions and refills, at the counter.<em>No card machine. Regulars can save for their refills in a Care Purse.</em></figcaption></figure>
+          <figure className="fade"><img className="dith" src="/photos/lab-film-dither.png" alt="" aria-hidden="true" width={900} height={675} loading="lazy" /><img src="/photos/lab-film.webp" alt="A lab scientist labelling a blood sample" width={1280} height={960} loading="lazy" /><figcaption><b>Labs and diagnostics</b>Tests and scans, without waiting on transfers.<em>Paid before the sample is taken, confirmed the moment they approve.</em></figcaption></figure>
         </div>
       </section>
 
@@ -82,7 +82,7 @@ export default function Merchant() {
               <h2 className="h2 rise wide-h"><span className="dim">Some bills are paid</span><span>by a whole family.</span></h2>
               <p className="lead fade">With a Care Fund, family and friends chip in by link. The money comes straight to you.</p>
             </div>
-            <img data-scroll className="cf-photo fade" src="/photos/family.webp" alt="A family together, sharing good news on a phone" width={1280} height={960} loading="lazy" />
+            <img data-scroll className="cf-photo fade" src="/photos/family-home.webp" alt="A family at home, sharing good news on a phone" width={1280} height={960} loading="lazy" />
           </div>
           <div className="secure">
             <div><h3>Verified providers only</h3><p>Care Fund money only goes to verified businesses.</p></div>

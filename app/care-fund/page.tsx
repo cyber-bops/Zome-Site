@@ -30,6 +30,7 @@ export default function CareFund() {
           <div className="fade"><span className="step">Pay</span><h3>Pay for care.</h3><p>Straight to verified providers, even before you hit the target.</p></div>
         </div>
         <div className="cf-stage"><CareFundStage /></div>
+        <figure className="cf-wide fade"><img src="/photos/family-home.webp" alt="A family at home sharing good news on a phone" width={1280} height={960} loading="lazy" /><figcaption><b>Everyone helps.</b>One link, shared on WhatsApp. Every gift lands on the receipt.</figcaption></figure>
       </section>
 
       <section className="wrap sect">
