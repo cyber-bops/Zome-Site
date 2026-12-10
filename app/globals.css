@@ -1094,3 +1094,14 @@ header.site { border-bottom-color: var(--rule); }
 .cf-split { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 900px) { .cf-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; } }
 .cf-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: clamp(18px, 2.2vw, 26px); }
+
+/* Cinematic: photos come into focus as they arrive; the dashboard sits on a
+   streaked, out-of-focus version of a real place (Lio's blur, Devin's backdrops). */
+.armed .focus { filter: blur(18px) saturate(.85); opacity: .001; transform: scale(1.03); transition: filter 1.4s var(--ease), opacity 1s var(--ease), transform 1.6s var(--ease); }
+.armed .focus.in { filter: none; opacity: 1; transform: none; }
+.backdrop { position: relative; border-radius: clamp(20px, 2.6vw, 32px); background: #DDD6CE center / cover no-repeat; padding: clamp(18px, 5vw, 72px) clamp(14px, 5vw, 72px) 0; overflow: hidden; margin-top: var(--gap-head); }
+.backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,26,25,0) 55%, rgba(42,26,25,.18)); pointer-events: none; }
+.backdrop .shot { position: relative; z-index: 1; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; box-shadow: 0 30px 80px -30px rgba(20,10,10,.55); }
+.tr-shot.backdrop { padding-bottom: 0; overflow: visible; }
+.tr-shot.backdrop .tr-float { bottom: -6%; right: 3%; z-index: 2; }
+.inset .tr-shot.backdrop { margin-bottom: 8%; }
