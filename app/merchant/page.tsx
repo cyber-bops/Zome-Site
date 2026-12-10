@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import { Arrow } from '@/components/Mark'
 import { Till } from '@/components/Till'
-import { AgentParade } from '@/components/AgentParade'
 import { links } from '@/lib/links'
-import { ClaimsStage, HowSteps, TreasuryStage } from '@/components/Stages'
+import { HowSteps, TreasuryStage } from '@/components/Stages'
 
 export const metadata: Metadata = {
   title: 'For merchants',
-  description: 'Collect every naira, chase none of it, grow what you keep: payments confirmed at once, HMO claims checked and followed up, and Treasury to earn on money you don’t need yet.',
+  description: 'Collect every naira and grow what you keep: payments confirmed the moment patients approve, and Treasury to earn on money you don’t need yet.',
 }
 
 // Merchant: a till tape that keeps printing (Gumloop and
@@ -19,7 +18,7 @@ export default function Merchant() {
         <div>
           <span className="tag fade">For hospitals, clinics, pharmacies and labs in Nigeria</span>
           <h1 className="h1 rise"><span className="soft">Collect every naira.<br />Chase none of it.</span><span>Grow what you keep.</span></h1>
-          <p className="lead fade">Payments confirmed instantly. HMO claims followed up until paid. Idle cash earning in Treasury.</p>
+          <p className="lead fade">Payments confirmed instantly. Idle cash earning in Treasury.</p>
           <div className="btns fade">
             <a className="btn-blue" href={links.merchant.start}>Get started <Arrow /></a>
             <a className="btn-soft" href={links.merchant.signIn}>Sign in</a>
@@ -34,34 +33,19 @@ export default function Merchant() {
         <HowSteps />
       </section>
 
-      <section className="wrap sect" id="claims">
-        <div className="sect-head"><span className="tag">HMO claims</span></div>
-        <AgentParade />
-        <div className="stage-head">
-          <h2 className="h2 rise"><span className="soft">HMO claims, sent right</span><span>and paid sooner.</span></h2>
-          <a className="btn-blue fade" href={links.merchant.start}>Start billing HMOs <Arrow /></a>
-        </div>
-        <ClaimsStage />
-        <div className="trio">
-          <div className="fade"><h3>Built from your tariff</h3><p>Pick services from each HMO’s tariff and the claim prices itself. Batches go out in the layout each HMO asks for.</p></div>
-          <div className="fade"><h3>Checked before it’s sent</h3><p>Claim Checker reads every claim against the tariff and flags what an HMO would query, so you fix it first.</p></div>
-          <div className="fade"><h3>Chased until it’s paid</h3><p>See what’s sent, queried, part paid and paid. Appeal letters and reminders are drafted for you.</p></div>
-        </div>
-      </section>
-
       <section className="wrap" id="treasury">
         <div className="inset">
           <div className="inset-in">
             <span className="tag">Treasury</span>
             <div className="stage-head">
               <h2 className="h2 rise"><span className="dim">Money you don’t need yet</span><span>can grow meanwhile.</span></h2>
-              <a className="btn-light fade" href={links.merchant.start}>Open a plan <Arrow /></a>
+              <a className="btn-light fade" href={links.merchant.start}>Start saving <Arrow /></a>
             </div>
             <TreasuryStage />
             <div className="trio tr-tiles">
-              <div className="fade"><h3>Locked, on purpose</h3><p>Choose 3, 6 or 12 months, or a day up to two years away. Name each plan and say what it’s for.</p><b className="tr-big">3–24<small>months</small></b></div>
-              <div className="fade"><h3>Earns every day</h3><p>Interest is counted daily and added each month, so it earns too. The rate is fixed when a plan opens.</p><b className="tr-big">Daily</b></div>
-              <div className="fade"><h3>Back on its own</h3><p>The day a plan ends, its money and interest return to your Wallet. Nothing to remember.</p><b className="tr-big">Auto</b></div>
+              <div className="fade"><h3>Add money any time</h3><p>From your Wallet, or by bank transfer to your own Treasury account number.</p><b className="tr-big">2 ways</b></div>
+              <div className="fade"><h3>Saves on its own</h3><p>Pick a share of your Wallet and it moves in every night. Keep a floor so you never run short.</p><b className="tr-big">Nightly</b></div>
+              <div className="fade"><h3>Out when you need it</h3><p>Ask for it back whenever you like. Or lock some away for 3 to 24 months at a fixed rate.</p><b className="tr-big">1–2<small>days</small></b></div>
             </div>
           </div>
         </div>
@@ -96,7 +80,7 @@ export default function Merchant() {
       <section className="wrap closer">
         <span className="tag">partners.myzome.app</span>
         <h2 className="h2 rise"><span className="soft">Make it easier</span><span>to get paid.</span></h2>
-        <p className="lead center fade">Join Zome to get paid by patients and HMOs, and let what you’ve earned grow.</p>
+        <p className="lead center fade">Join Zome to get paid by patients, and let what you’ve earned grow.</p>
         <div className="btns center fade">
           <a className="btn-blue" href={links.merchant.start}>Get started <Arrow /></a>
           <a className="btn-soft" href={`mailto:${links.support}`}>Talk to us</a>

@@ -15,7 +15,6 @@ const COLUMNS: { title: string; items: Item[] }[] = [
   ] },
   { title: 'Merchant', items: [
     { label: 'For businesses', href: '/merchant' },
-    { label: 'HMO claims', href: '/merchant#claims' },
     { label: 'Treasury', href: '/merchant#treasury' },
     { label: 'Get started', href: links.merchant.start, out: true },
     { label: 'Sign in', href: links.merchant.signIn, out: true },
@@ -49,7 +48,7 @@ export function Footer() {
       <div className="wrap foot">
         <div className="foot-brand">
           <Link href="/" className="foot-logo" aria-label="Zome home"><Mark /><Wordmark className="wm" /></Link>
-          <p>Healthcare money, made simple: save for care, pay any clinic, pharmacy or lab, and get paid by patients and HMOs.</p>
+          <p>Healthcare money, made simple: save for care, pay any clinic, pharmacy or lab, and get paid by patients.</p>
         </div>
         {COLUMNS.map(c => (
           <nav key={c.title} className="col" aria-label={c.title}>

@@ -2,14 +2,12 @@
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Wordmark } from './Mark'
-import { AgentFace, type AgentID } from './AgentFace'
 
-// The product, shown as it is: a claims screen and a Treasury screen drawn in the
-// dashboard's own pieces, and the personal app on a phone. Flat and quiet; colour
-// only where it means something. Each picture quietly works while it's on screen (a
-// claim gets paid, interest ticks, a payment is approved), and stays still for anyone
-// who asks for less motion. Names, HMOs and amounts are made up for the picture;
-// nothing here is a price or a rate.
+// The product, shown as it is: a Treasury screen drawn in the dashboard's own
+// pieces, and the personal app on a phone. Flat and quiet; colour only where it
+// means something. Each picture quietly works while it's on screen (interest ticks,
+// a payment is approved), and stays still for anyone who asks for less motion.
+// Names and amounts are made up for the picture; nothing here is a price or a rate.
 
 const months = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']
 const naira = (kobo: number, dp = false) =>
@@ -66,82 +64,6 @@ function useTilt(ref: RefObject<HTMLElement | null>) {
   }, [ref])
 }
 
-type Status = 'paid' | 'wait' | 'query' | 'part'
-const LABEL: Record<Status, string> = { paid: 'Paid', wait: 'Sent', query: 'Queried', part: 'Part paid' }
-const CLAIMS: [string, string, number][] = [
-  ['A. Okafor', 'Consultation, malaria test', 1850000],
-  ['T. Bello', 'Antenatal visit', 1200000],
-  ['C. Eze', 'Chest X-ray', 2500000],
-  ['M. Yusuf', 'Admission, 2 nights', 9600000],
-  ['F. Adeyemi', 'Physiotherapy, 3 sessions', 4500000],
-]
-// The story the claims screen plays: one claim paid, a queried one fixed and sent
-// again, a short payment made good after the appeal; then it starts over.
-type Ev = { who: AgentID | null; name: string; text: string }
-const SCRIPT: { st: Status[]; paid: number; today: number; queried: number; ev?: Ev }[] = [
-  { st: ['paid', 'wait', 'query', 'part', 'paid'], paid: 190625000, today: 18450000, queried: 3 },
-  { st: ['paid', 'paid', 'query', 'part', 'paid'], paid: 191825000, today: 19650000, queried: 3, ev: { who: 'followup', name: 'Follow-up', text: 'Crestline HMO paid ₦12,000 for T. Bello.' } },
-  { st: ['paid', 'paid', 'wait', 'part', 'paid'], paid: 191825000, today: 19650000, queried: 2, ev: { who: 'checker', name: 'Claim Checker', text: 'Fixed the code the HMO queried. C. Eze sent again.' } },
-  { st: ['paid', 'paid', 'wait', 'paid', 'paid'], paid: 193225000, today: 21050000, queried: 2, ev: { who: 'appeals', name: 'Appeal Writer', text: 'Northgate paid the ₦14,000 short on M. Yusuf.' } },
-]
-const EVENTS: (Ev & { at: string })[] = [
-  { who: 'checker', name: 'Claim Checker', text: 'Fixed 4 claims against your tariff before they went out.', at: '9:41' },
-  { who: null, name: 'Crestline HMO', text: 'Paid ₦184,500 on batch 0412.', at: '9:12' },
-  { who: 'appeals', name: 'Appeal Writer', text: 'Letter ready: ₦14,000 short on M. Yusuf.', at: 'Yesterday' },
-  { who: 'followup', name: 'Follow-up', text: 'Reminded Northgate HMO: batch 45 days unpaid.', at: 'Mon' },
-]
-
-export function ClaimsStage() {
-  const ref = useRef<HTMLDivElement>(null)
-  const step = useStep(useLive(ref), SCRIPT.length + 1, 2600) // one beat of rest before it starts over
-  const at = SCRIPT[Math.min(step, SCRIPT.length - 1)]
-  const fresh = SCRIPT.slice(1, Math.min(step, SCRIPT.length - 1) + 1).filter(s => s.ev).map(s => s.ev!).reverse()
-  const events = [
-    ...fresh.map((e, i) => ({ ...e, at: 'Now', isNew: i === 0 })),
-    ...EVENTS.map(e => ({ ...e, isNew: false })),
-  ].slice(0, 4)
-  const cheering = fresh[0]?.who ?? null
-  return (
-    <div ref={ref} className="p-stage fade" aria-hidden="true">
-      <div className="p-ui">
-        <div className="p-ui-top">
-          <span className="p-ui-title">Claims</span>
-          <span className="p-meta">Crestline HMO · November</span>
-        </div>
-        <div className="p-tiles">
-          <div className="p-t"><span>Sent</span><b>₦2,418,600</b><small>38 claims</small></div>
-          <div className="p-t"><span>Paid</span><b key={at.paid} className="p-tick">{naira(at.paid)}</b><small className="up">+{naira(at.today)} today</small></div>
-          <div className="p-t"><span>Queried</span><b key={at.queried} className="p-tick">{at.queried}</b><small>Letters ready</small></div>
-        </div>
-        <div className="p-rows">
-          {CLAIMS.map(([who, what, amt], i) => (
-            <div className="p-row" key={who}>
-              <span className="p-who"><b>{who}</b><span>{what}</span></span>
-              <span className="p-amt">{naira(amt)}</span>
-              <span key={at.st[i]} className={`p-st p-${at.st[i]} p-tick`}>{LABEL[at.st[i]]}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="p-ui">
-        <div className="p-ui-top"><span className="p-ui-title">Your agents</span></div>
-        <div className="p-agents">
-          {(['checker', 'appeals', 'followup'] as const).map(a => <AgentFace key={a} agent={a} size={46} mood={cheering === a ? 'happy' : 'live'} />)}
-          <span className="p-agents-on">Working</span>
-        </div>
-        <div className="p-rows">
-          {events.map(e => (
-            <div className={`p-ev agent${e.isNew ? ' new' : ''}`} key={e.name + e.text}>
-              {e.who ? <AgentFace agent={e.who} size={30} mood={e.isNew ? 'happy' : 'still'} /> : <span className="p-ev-ic">₦</span>}
-              <span><b>{e.name}</b>{e.text}</span><time>{e.at}</time>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 /** "Earned so far", counting up a little at a time while it's on screen. */
 function Earned({ from, live }: { from: number; live: boolean }) {
   const [k, setK] = useState(from)
@@ -162,12 +84,12 @@ export function TreasuryStage() {
     <div ref={ref} className="p-stage p-tint fade" aria-hidden="true">
       <div className="p-ui">
         <div className="p-ui-top">
-          <span className="p-ui-title">Treasury <em className="p-count">2 plans</em></span>
+          <span className="p-ui-title">Treasury</span>
           <span className="p-range"><i>3M</i><i>6M</i><i className="on">1Y</i></span>
         </div>
         <div className="p-tiles two">
-          <div className="p-t"><span><i className="p-ic">₦</i>In plans</span><b>₦11,250,000</b><small className="p-grow">↑ ₦4.1m this year</small></div>
-          <div className="p-t"><span><i className="p-ic">%</i>Earned so far</span><Earned from={61248037} live={live} /><small className="up">Counted daily, added monthly</small></div>
+          <div className="p-t"><span><i className="p-ic">₦</i>In Treasury</span><b>₦11,250,000</b><small className="p-grow">↑ ₦4.1m this year</small></div>
+          <div className="p-t"><span><i className="p-ic">%</i>Earned so far</span><Earned from={61248037} live={live} /><small className="up">Counted every day</small></div>
         </div>
         <div className="p-bars">
           {bal.map((b, i) => (
@@ -181,8 +103,9 @@ export function TreasuryStage() {
         </div>
       </div>
       <div className="p-ui">
-        <div className="p-ui-top"><span className="p-ui-title">Plans</span></div>
+        <div className="p-ui-top"><span className="p-ui-title">Auto-save <em className="p-count">On</em></span></div>
         <div className="p-rows">
+          <div className="p-ev"><span><b>10% of your Wallet, every night</b>Saved ₦128,450 last night.</span><time>Daily</time></div>
           <div className="p-plan">
             <div className="p-plan-top"><b><i className="p-dot pink" />Equipment fund</b><span>₦8,000,000</span></div>
             <span className="p-why">New ultrasound machine <em className="p-ends">Ends 23 Nov 2027</em></span>
@@ -193,7 +116,6 @@ export function TreasuryStage() {
             <span className="p-why">Next year’s rent <em className="p-ends">Ends 1 Jun 2027</em></span>
             <span className="p-pb"><i style={{ width: '38%' }} /></span>
           </div>
-          <div className="p-ev"><span><b>Staff bonuses</b>Ended. ₦3,151,000 back in your Wallet.</span><time>1 Nov</time></div>
         </div>
       </div>
     </div>
