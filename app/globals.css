@@ -1013,3 +1013,51 @@ footer.site, .site-foot { background: var(--pink); }
 #intro .word svg { display: block; height: 22px; width: auto; margin: 0 auto; }
 @media (min-width: 860px) { .logo .sub { align-self: center; margin: 9px 0 0 4px; } }
 .ph-logo { display: block; width: auto; height: 11px; color: var(--ink); }
+
+/* ===================================================================
+   White (December 2026). A plain white page, soft warm-grey panels
+   instead of cream and cocoa bands; colour stays in the product
+   pictures, the pink buttons and the footer. Fewer labels: headlines
+   carry each section on their own.
+   =================================================================== */
+:root {
+  --bg: #FFFFFF;
+  --tile: #F5F3F0;
+  --rule: #ECE8E3;
+  --paper: #FAF9F7;
+  --panel: #F7F5F2;
+}
+body { background: var(--bg); }
+/* no mono eyebrow over every section */
+.sect-head { display: none; }
+.sect { padding-block: clamp(96px, 13vw, 168px) 0; }
+/* the hero card sits on a soft panel so it still reads as a card on white */
+.hs-card { background: var(--panel); }
+/* dark bands become a soft rounded panel */
+.dark { background: var(--panel); color: var(--ink); border-radius: clamp(24px, 3vw, 36px); margin-inline: clamp(8px, 1.6vw, 20px); }
+.dark .lead, .dark .row p { color: var(--ink-2); }
+.dark .tag { color: var(--ink-3); }
+.dark .row, .dark .sect-head::before { border-color: var(--rule); }
+.dim { color: var(--ink-soft); }
+.sunrise { display: none; }
+.lead .hl, .dark .lead .hl, .inset .lead .hl { color: inherit; }
+.secure > div { background: #FFFFFF; border: 1px solid var(--rule); color: var(--ink); }
+.secure p, .secure ul { color: var(--ink-2); }
+/* rows without a line under the headline read as a clean list */
+.row:not(:has(p)) h3 { margin: 0; }
+/* Treasury: a soft panel, not a cocoa slab */
+.inset { background: var(--panel); color: var(--ink); }
+.inset .trio p { color: var(--ink-2); }
+.inset .trio > div:nth-child(2), .inset .trio > div:nth-child(3) { background: #FFFFFF; }
+.inset .stage-head .lead { margin-top: 18px; }
+.inset .p-tint .p-ui:last-child { background: #FFFFFF; }
+.p-ev .p-in { font-style: normal; font-weight: 600; color: var(--green); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.p-acct { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: auto; padding: 12px 14px; border-radius: 12px; background: var(--tile); font-size: 13px; color: var(--ink-3); }
+.p-acct b { color: var(--ink); font-size: 14px; letter-spacing: .06em; }
+.hw-pic, .p-stage { background: var(--panel); }
+header.site { border-bottom-color: var(--rule); }
+.menu { background: var(--bg); }
+#intro { background: var(--bg); }
+.purse-sect { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); }
+.toc { background: var(--bg); }
+.site-foot a { overflow-wrap: anywhere; }

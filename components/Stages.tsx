@@ -89,7 +89,7 @@ export function TreasuryStage() {
         </div>
         <div className="p-tiles two">
           <div className="p-t"><span><i className="p-ic">₦</i>In Treasury</span><b>₦11,250,000</b><small className="p-grow">↑ ₦4.1m this year</small></div>
-          <div className="p-t"><span><i className="p-ic">%</i>Earned so far</span><Earned from={61248037} live={live} /><small className="up">Counted every day</small></div>
+          <div className="p-t"><span><i className="p-ic">%</i>Yield so far</span><Earned from={61248037} live={live} /><small className="up">Counted every day</small></div>
         </div>
         <div className="p-bars">
           {bal.map((b, i) => (
@@ -103,20 +103,13 @@ export function TreasuryStage() {
         </div>
       </div>
       <div className="p-ui">
-        <div className="p-ui-top"><span className="p-ui-title">Auto-save <em className="p-count">On</em></span></div>
+        <div className="p-ui-top"><span className="p-ui-title">Coming in</span></div>
         <div className="p-rows">
-          <div className="p-ev"><span><b>10% of your Wallet, every night</b>Saved ₦128,450 last night.</span><time>Daily</time></div>
-          <div className="p-plan">
-            <div className="p-plan-top"><b><i className="p-dot pink" />Equipment fund</b><span>₦8,000,000</span></div>
-            <span className="p-why">New ultrasound machine <em className="p-ends">Ends 23 Nov 2027</em></span>
-            <span className="p-pb"><i style={{ width: '64%' }} /></span>
-          </div>
-          <div className="p-plan">
-            <div className="p-plan-top"><b><i className="p-dot lemon" />Rent reserve</b><span>₦3,250,000</span></div>
-            <span className="p-why">Next year’s rent <em className="p-ends">Ends 1 Jun 2027</em></span>
-            <span className="p-pb"><i style={{ width: '38%' }} /></span>
-          </div>
+          <div className="p-ev"><span><b>Auto-invest</b>10% of your Wallet, last night</span><em className="p-in">+₦128,450</em></div>
+          <div className="p-ev"><span><b>Bank transfer</b>To your Treasury account</span><em className="p-in">+₦500,000</em></div>
+          <div className="p-ev"><span><b>Yield</b>Added to your balance</span><em className="p-in">+₦22,480</em></div>
         </div>
+        <div className="p-acct"><span>Your Treasury account</span><b className="p-mono">7650 001 234</b></div>
       </div>
     </div>
   )
@@ -243,7 +236,7 @@ export function HowSteps() {
         </div>
         <span className="hw-n">01</span>
         <h3>Send a bill</h3>
-        <p>Enter the amount and what it’s for. It goes straight to the patient’s phone.</p>
+        <p>Type the amount. It lands on their phone.</p>
       </li>
       <li className="hw-step fade" data-on={on === 1 || undefined}>
         <div className="hw-pic">
@@ -257,7 +250,7 @@ export function HowSteps() {
         </div>
         <span className="hw-n">02</span>
         <h3>They approve it</h3>
-        <p>The patient approves in the Zome app with their PIN. No card machine, no transfer to wait on.</p>
+        <p>One PIN. No card machine.</p>
       </li>
       <li className="hw-step fade" data-on={on === 2 || undefined}>
         <div className="hw-pic">
@@ -271,7 +264,7 @@ export function HowSteps() {
         </div>
         <span className="hw-n">03</span>
         <h3>It’s in your Wallet</h3>
-        <p>Confirmed the moment they approve, with a receipt for you both. Withdraw to your bank any time.</p>
+        <p>Instantly, with a receipt for you both.</p>
       </li>
     </ol>
   )

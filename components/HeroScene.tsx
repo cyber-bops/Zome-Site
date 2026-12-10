@@ -39,7 +39,7 @@ export function HeroScene() {
           <div className="hs-hand"><HandPhone /></div>
           <div className="hs-copy">
             <h1 className="h1" id="hero-h"><span>Be ready for</span><span className="soft">the cost of care.</span></h1>
-            <p className="lead">Save for healthcare, pay when you need it, and get help from the people around you.</p>
+            <p className="lead">Save for health. Pay any clinic. Let family chip in.</p>
             <div className="hm-notes" aria-hidden="true">
               <div className="ph-toast"><span className="ph-tk">₦</span><span className="ph-tt"><b>From Mum</b><span>“For your check-up”</span></span><span className="ph-amt in">+₦10,000</span></div>
               <div className="ph-toast"><span className="ph-tk">✓</span><span className="ph-tt"><b>Paid Lagoon Hospital</b><span>Receipt sent to you both</span></span></div>
