@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Arrow } from '@/components/Mark'
 import { Shot } from '@/components/Shot'
+import { PayToast, ScrollMotion } from '@/components/Alive'
 import { links } from '@/lib/links'
 import { HowSteps } from '@/components/Stages'
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function Merchant() {
   return (
     <main className="merchant">
+      <ScrollMotion />
       <section className="wrap mhero">
         <div>
           <h1 className="h1 rise"><span className="soft">Get paid on the spot.</span><span>Grow what you keep.</span></h1>
@@ -22,7 +24,8 @@ export default function Merchant() {
             <a className="btn-soft" href={links.merchant.signIn}>Sign in</a>
           </div>
         </div>
-        <div className="mh-visual fade">
+        <div className="mh-visual fade" data-scroll>
+          <PayToast />
           <img className="mh-photo fade" src="/photos/pharmacy-film.webp" alt="A pharmacist at her counter while a customer approves a payment on her phone" width={1280} height={960} />
           <img className="mh-float" src="/ui/activity.webp" alt="Recent activity in the Zome dashboard: bills paid for an antenatal visit, physiotherapy and a malaria test" width={511} height={337} />
         </div>
@@ -30,7 +33,7 @@ export default function Merchant() {
 
       <section className="wrap sect">
         <h2 className="h2 rise mfeat-h"><span className="soft">Your whole day,</span><span>on one screen.</span></h2>
-        <div className="backdrop fade" style={{ backgroundImage: 'url(/photos/pharmacy-soft.webp)' }}><Shot src="/ui/home.webp" alt="The Zome dashboard: balance, today’s takings, Treasury and recent payments" /></div>
+        <div className="backdrop fade" data-scroll style={{ backgroundImage: 'url(/photos/pharmacy-soft.webp)' }}><Shot src="/ui/home.webp" alt="The Zome dashboard: balance, today’s takings, Treasury and recent payments" /></div>
       </section>
 
       <section className="wrap sect">
@@ -49,8 +52,8 @@ export default function Merchant() {
               </div>
               <a className="btn-light fade" href={links.merchant.start}>Start earning <Arrow /></a>
             </div>
-            <div className="tr-shot backdrop fade" style={{ backgroundImage: 'url(/photos/lab-soft.webp)' }}>
-              <Shot src="/ui/treasury.webp" url="partners.myzome.app/treasury" alt="Treasury in the Zome dashboard: the balance, its yield, the account number and auto-invest" />
+            <div className="tr-shot backdrop fade" data-scroll style={{ backgroundImage: 'url(/photos/lab-soft.webp)' }}>
+              <Shot src="/ui/treasury.webp" alt="Treasury in the Zome dashboard: the balance, its yield, the account number and auto-invest" />
               <img className="tr-float" src="/ui/autoinvest.webp" alt="Setting auto-invest: a share of the wallet every night, keeping a set amount in the wallet" width={520} height={464} />
             </div>
             <div className="trio tr-tiles">
@@ -64,7 +67,7 @@ export default function Merchant() {
 
       <section className="wrap sect">
         <h2 className="h2 rise mfeat-h"><span>Wherever people</span><span className="soft">go for care.</span></h2>
-        <div className="places">
+        <div className="places" data-scroll>
           <figure className="fade"><img src="/photos/reception-film.webp" alt="A receptionist at a clinic front desk helping a patient" width={1280} height={960} loading="lazy" /><figcaption><b>Hospitals and clinics</b>Consultations, procedures, admissions.</figcaption></figure>
           <figure className="fade"><img src="/photos/pharmacy-film.webp" alt="A pharmacist serving a customer at the counter" width={1280} height={960} loading="lazy" /><figcaption><b>Pharmacies</b>Prescriptions and refills, at the counter.</figcaption></figure>
           <figure className="fade"><img src="/photos/lab-film.webp" alt="A lab scientist labelling a blood sample" width={1280} height={960} loading="lazy" /><figcaption><b>Labs and diagnostics</b>Tests and scans, without waiting on transfers.</figcaption></figure>
@@ -79,7 +82,7 @@ export default function Merchant() {
               <h2 className="h2 rise wide-h"><span className="dim">Some bills are paid</span><span>by a whole family.</span></h2>
               <p className="lead fade">With a Care Fund, family and friends chip in by link. The money comes straight to you.</p>
             </div>
-            <img className="cf-photo fade" src="/photos/family.webp" alt="A family together, sharing good news on a phone" width={1280} height={960} loading="lazy" />
+            <img data-scroll className="cf-photo fade" src="/photos/family.webp" alt="A family together, sharing good news on a phone" width={1280} height={960} loading="lazy" />
           </div>
           <div className="secure">
             <div><h3>Verified providers only</h3><p>Care Fund money only goes to verified businesses.</p></div>

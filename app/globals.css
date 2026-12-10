@@ -1109,3 +1109,60 @@ header.site { border-bottom-color: var(--rule); }
 .places figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,11,0) 40%, rgba(20,12,11,.72)); pointer-events: none; }
 .places figcaption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 22px 22px 24px; color: rgba(255,255,255,.78); font-size: 15px; }
 .places figcaption b { color: #FFFFFF; font-size: 22px; font-weight: 500; }
+
+/* Tighter rhythm between sections */
+.sect { padding-block: clamp(64px, 8vw, 112px) 0; }
+.mhero { padding-block: 24px 0; }
+.mh-visual { padding-bottom: 32px; }
+.backdrop { margin-top: clamp(28px, 3.5vw, 48px); }
+.places, .tr-shot { margin-top: clamp(28px, 3.5vw, 48px); }
+
+/* Hero: no forced height, so the next section follows closely */
+@media (min-width: 860px) { .mhero { min-height: 0; padding-block: 56px 0; } }
+
+/* ===================================================================
+   Alive: the business page moves like a working day
+   =================================================================== */
+/* the hero photo breathes slowly */
+@keyframes kb { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.09) translate3d(-1.5%, -1%, 0); } }
+.mh-visual { overflow: visible; }
+.mh-visual .mh-photo { overflow: hidden; }
+.alive .mh-photo { animation: kb 22s ease-in-out infinite alternate; transform-origin: 60% 40%; will-change: transform; clip-path: inset(0 round clamp(20px, 2.4vw, 28px)); }
+/* the activity card floats a touch */
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.alive .mh-float { animation: bob 6s ease-in-out infinite; }
+
+/* new payments keep arriving */
+.pay-toast { position: absolute; right: 4%; top: 6%; z-index: 3; width: min(78%, 330px); }
+.pay-toast-in { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 12px 40px -12px rgba(20,10,10,.45); border: 1px solid rgba(255,255,255,.6); animation: toast 3.4s cubic-bezier(.2,.9,.2,1) both; }
+.pay-toast-in.still { animation: none; }
+@keyframes toast { 0% { opacity: 0; transform: translateY(14px) scale(.97); filter: blur(4px); } 12% { opacity: 1; transform: none; filter: none; } 82% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(-10px) scale(.98); filter: blur(3px); } }
+.pay-tick { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #E6F4EC; color: var(--green); font-size: 14px; font-weight: 700; }
+.pay-txt { display: grid; min-width: 0; font-size: 13px; color: var(--ink-3); line-height: 1.35; }
+.pay-txt b { color: var(--ink); font-size: 14px; font-weight: 600; }
+.pay-txt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pay-now { margin-left: auto; flex: none; font-size: 11.5px; color: var(--ink-3); }
+
+/* dashboards rise out of the blur and settle flat as they come up the screen */
+.alive .backdrop .shot { transform: perspective(1800px) rotateX(calc((1 - var(--p, 1)) * 14deg)) translateY(calc((1 - var(--p, 1)) * 70px)) scale(calc(.94 + var(--p, 1) * .06)); transform-origin: 50% 0; will-change: transform; }
+.alive .backdrop { background-position: 50% calc(50% + var(--d, 0) * 60px); }
+/* the auto-invest sheet slides in from the side */
+.alive .tr-float { transform: translate3d(calc((1 - var(--p, 1)) * 120px), calc((1 - var(--p, 1)) * 40px), 0); opacity: calc(var(--p, 1) * 1.6 - .4); will-change: transform, opacity; }
+/* places drift at slightly different speeds; photos zoom on hover */
+.alive .places figure:nth-child(1) { transform: translateY(calc(var(--d, 0) * 24px)); }
+.alive .places figure:nth-child(2) { transform: translateY(calc(var(--d, 0) * -10px)); }
+.alive .places figure:nth-child(3) { transform: translateY(calc(var(--d, 0) * 36px)); }
+.places img { transition: transform 1.2s cubic-bezier(.2,.9,.2,1); }
+.places figure:hover img { transform: scale(1.05); }
+.places figcaption { transition: transform .6s cubic-bezier(.2,.9,.2,1); }
+.places figure:hover figcaption { transform: translateY(-4px); }
+/* the family photo eases in */
+.alive .cf-photo { transform: translateY(calc(var(--d, 0) * 30px)) scale(calc(.96 + var(--p, 1) * .04)); }
+@media (prefers-reduced-motion: reduce) { .mh-photo, .mh-float, .pay-toast-in { animation: none !important; } }
+
+/* Dashboard shots: no outline, nothing spilling past the backdrop */
+.shot { border: 0; background: none; }
+.backdrop .shot { border: 0; }
+.tr-shot.backdrop { overflow: hidden; padding-bottom: 0; }
+.tr-shot.backdrop .tr-float { bottom: 6%; right: 4%; }
+.inset .tr-shot.backdrop { margin-bottom: 0; }
