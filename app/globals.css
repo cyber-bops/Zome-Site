@@ -1212,3 +1212,6 @@ header.site { border-bottom-color: var(--rule); }
   .places img.dith { opacity: 0; }
   .places figure::after, .places figcaption { opacity: 1; transform: none; }
 }
+
+/* No shadows on images or screens */
+.shot, .backdrop .shot, .mh-float, .tr-float, .places figure, .places figure:hover, .cf-photo, .mh-photo, .cf-wide { box-shadow: none !important; }
