@@ -54,7 +54,6 @@ export default function Merchant() {
             </div>
             <div className="tr-shot backdrop fade" data-scroll style={{ backgroundImage: 'url(/photos/lab-soft.webp)' }}>
               <Shot src="/ui/treasury.webp" alt="Treasury in the Zome dashboard: the balance, its yield, the account number and auto-invest" />
-              <img className="tr-float" src="/ui/autoinvest.webp" alt="Setting auto-invest: a share of the wallet every night, keeping a set amount in the wallet" width={520} height={464} />
             </div>
             <div className="trio tr-tiles">
               <div className="fade"><h3>Yield, every day</h3><p>Counted daily on everything in Treasury.</p><b className="tr-big">Daily</b></div>

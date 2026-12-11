@@ -1266,3 +1266,28 @@ header.site { border-bottom-color: var(--rule); }
   .places figure::before { transition-delay: 0s; }
   .places figure:hover::before { transition-delay: .5s; }
 }
+
+/* The backdrops behind the dashboards drift: slow light moving through the blur */
+.backdrop { isolation: isolate; }
+.backdrop::before { content: ""; position: absolute; inset: -30%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 30% 35%, rgba(255,149,232,.38), transparent 70%),
+    radial-gradient(32% 28% at 72% 60%, rgba(251,176,64,.32), transparent 70%),
+    radial-gradient(40% 34% at 50% 85%, rgba(176,95,160,.30), transparent 70%);
+  mix-blend-mode: soft-light; filter: blur(30px); animation: drift 18s ease-in-out infinite alternate; }
+.backdrop::after { z-index: 0; }
+.backdrop .shot, .backdrop .tr-float { z-index: 1; }
+@keyframes drift {
+  0% { transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(5%, 3%, 0) rotate(8deg) scale(1.08); }
+  100% { transform: translate3d(-2%, 6%, 0) rotate(-6deg) scale(1.02); }
+}
+/* the photo underneath breathes too */
+@keyframes pan { from { background-size: 112%; background-position: 40% 45%; } to { background-size: 124%; background-position: 60% 55%; } }
+.backdrop { animation: pan 26s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .backdrop, .backdrop::before { animation: none; } }
+.backdrop::before { mix-blend-mode: screen; opacity: .85;
+  background:
+    radial-gradient(34% 28% at 25% 30%, rgba(255,149,232,.55), transparent 70%),
+    radial-gradient(30% 26% at 78% 55%, rgba(251,176,64,.45), transparent 70%),
+    radial-gradient(38% 30% at 50% 90%, rgba(176,95,160,.5), transparent 70%); animation-duration: 14s; }
