@@ -1215,3 +1215,31 @@ header.site { border-bottom-color: var(--rule); }
 
 /* No shadows on images or screens */
 .shot, .backdrop .shot, .mh-float, .tr-float, .places figure, .places figure:hover, .cf-photo, .mh-photo, .cf-wide { box-shadow: none !important; }
+
+/* ===================================================================
+   Tight and premium (December 2026, after Superpower): 12px corners on
+   every card, photo and panel, 8px on small pieces; pills stay pills.
+   Denser type, quieter rhythm.
+   =================================================================== */
+:root { --r: 12px; --r-sm: 8px; }
+.inset, .dark, .backdrop, .places figure, .cf-wide, .cf-photo, .mh-photo, .ps-card,
+.p-stage, .hw-pic, .contact-card, .inset .trio > div, .secure > div, .tr-tiles > div { border-radius: var(--r) !important; }
+.alive .mh-photo { clip-path: inset(0 round var(--r)); }
+.hs-card { border-radius: calc(var(--g, 1) * var(--r)) !important; }
+.site-foot { border-radius: var(--r) var(--r) 0 0 !important; }
+.shot, .backdrop .shot { border-radius: var(--r-sm) var(--r-sm) 0 0 !important; }
+.p-ui, .hw-ui, .mh-float, .tr-float, .pay-toast-in, .faq summary, .contact-strip > span { border-radius: var(--r-sm) !important; }
+.places img, .cf-wide img { border-radius: 0 !important; }
+
+/* type: denser, more confident */
+.h1 { letter-spacing: -.045em; line-height: .96; }
+.h2 { font-size: clamp(30px, 5.2vw, 56px); letter-spacing: -.04em; line-height: 1; }
+.lead { font-size: 17px; line-height: 1.5; }
+.places figcaption b, .cf-wide figcaption b { letter-spacing: -.025em; }
+.trio h3, .row h3, .secure h3 { letter-spacing: -.025em; }
+
+/* layout: a slightly narrower measure and tighter gutters between cards */
+.wrap { max-width: 1240px; }
+.places { gap: 12px; }
+.secure, .trio { gap: 12px; }
+.inset .trio > div { padding: 20px 20px 22px; }
