@@ -83,11 +83,11 @@ export default function Merchant() {
             </div>
             <img data-scroll className="cf-photo fade" src="/photos/family-home.webp" alt="A family at home, sharing good news on a phone" width={1280} height={960} loading="lazy" />
           </div>
-          <div className="secure">
-            <div><h3>Verified providers only</h3><p>Care Fund money only goes to verified businesses.</p></div>
-            <div><h3>One dashboard</h3><p>Every payment, wherever it came from.</p></div>
-            <div><h3>Your team, your rules</h3><p>Staff get their own logins. Only you move money out.</p></div>
-          </div>
+          <ol className="cf-points">
+            <li className="fade"><span>01</span><h3>Paid to you, directly</h3><p>Care Fund money goes straight to your Wallet. It never passes through a family member’s account.</p></li>
+            <li className="fade"><span>02</span><h3>No waiting for the target</h3><p>A deposit can be paid as soon as the first gifts arrive.</p></li>
+            <li className="fade"><span>03</span><h3>Nothing new to learn</h3><p>It lands with the rest of your payments, on the same dashboard.</p></li>
+          </ol>
         </div>
       </section>
 

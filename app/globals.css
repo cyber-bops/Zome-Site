@@ -1291,3 +1291,13 @@ header.site { border-bottom-color: var(--rule); }
     radial-gradient(34% 28% at 25% 30%, rgba(255,149,232,.55), transparent 70%),
     radial-gradient(30% 26% at 78% 55%, rgba(251,176,64,.45), transparent 70%),
     radial-gradient(38% 30% at 50% 90%, rgba(176,95,160,.5), transparent 70%); animation-duration: 14s; }
+
+/* Care Fund, for the business: three numbered points on a hairline, no boxes */
+.cf-points { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+@media (min-width: 760px) { .cf-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cf-points li { padding: 22px 0 6px; display: grid; gap: 8px; align-content: start; }
+@media (min-width: 760px) { .cf-points li { padding: 26px 28px 8px 0; } .cf-points li + li { padding-left: 28px; border-left: 1px solid var(--rule); } }
+@media (max-width: 759px) { .cf-points li + li { border-top: 1px solid var(--rule); } }
+.cf-points span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
+.cf-points h3 { margin: 6px 0 0; font-size: clamp(20px, 1.8vw, 24px); font-weight: 500; letter-spacing: -.03em; line-height: 1.15; color: var(--ink); }
+.cf-points p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); max-width: 32ch; }
