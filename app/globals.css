@@ -1246,3 +1246,31 @@ header.site { border-bottom-color: var(--rule); }
 /* Place cards rest in the ink-and-lines illustration (studio: ink · lines · 2px · 4:5) */
 .places img { aspect-ratio: 4 / 5 !important; }
 .places img.dith { background: #F2F0E9; }
+
+/* Place cards: the colour photo opens as a circle from where the pointer came in,
+   the ink illustration pushes in beneath it, the words come up one by one. */
+@media (hover: hover) {
+  .places figure img:not(.dith) { opacity: 1 !important; clip-path: circle(0% at var(--x, 50%) var(--y, 100%)); transform: scale(1.08); transition: clip-path .9s cubic-bezier(.65, 0, .2, 1), transform 1.6s cubic-bezier(.2, .9, .2, 1) !important; }
+  .places figure.open img:not(.dith) { clip-path: circle(150% at var(--x, 50%) var(--y, 100%)); transform: scale(1); }
+  .places img.dith { opacity: 1 !important; transition: transform 1.6s cubic-bezier(.2, .9, .2, 1), filter .9s ease !important; }
+  .places figure.open img.dith { transform: scale(1.06); filter: contrast(1.2); }
+  .places figure::after { transition: opacity .8s ease .15s !important; }
+  .places figcaption { opacity: 1 !important; transform: none !important; }
+  .places figcaption b, .places figcaption > span, .places figcaption em { display: block; opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .7s cubic-bezier(.2, .9, .2, 1); }
+  .places figcaption { color: transparent; }
+  .places figure.open figcaption { color: rgba(255,255,255,.8); transition: color .5s ease .35s; }
+  .places figure.open figcaption b { opacity: 1; transform: none; transition-delay: .25s; }
+  .places figure.open figcaption em { opacity: 1; transform: none; transition-delay: .45s; max-height: 6em; margin-top: 10px; }
+  .places figure.open::before { transition-delay: .4s; }
+}
+@media (hover: hover) {
+  .places figure img:not(.dith) { position: relative; z-index: 2; }
+  .places img.dith { z-index: 1; }
+  .places figure::after { z-index: 3; }
+  .places figcaption, .places figure::before { z-index: 4; }
+}
+@media (hover: hover) {
+  .places figure.snap img:not(.dith) { transition: none !important; }
+  .places figure:not(.open) figcaption em { opacity: 0 !important; max-height: 0 !important; margin-top: 0 !important; }
+  .places figure:not(.open)::after { opacity: 0 !important; }
+}

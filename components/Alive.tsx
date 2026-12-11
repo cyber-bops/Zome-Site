@@ -28,9 +28,25 @@ export function ScrollMotion() {
     }
     const kick = () => { if (!raf) raf = requestAnimationFrame(draw) }
     draw()
+    // place cards: the colour photo opens from wherever the pointer comes in
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.places figure'))
+    const place = (e: PointerEvent) => {
+      const el = e.currentTarget as HTMLElement, r = el.getBoundingClientRect()
+      el.style.setProperty('--x', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`)
+      el.style.setProperty('--y', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`)
+    }
+    const at = (e: PointerEvent) => {
+      const el = e.currentTarget as HTMLElement, photo = el.querySelector<HTMLElement>('img:not(.dith)')
+      if (e.type === 'pointerenter') {
+        // jump the closed circle to the pointer with no animation, then open it from there
+        el.classList.add('snap'); place(e); if (photo) void photo.offsetWidth; el.classList.remove('snap')
+        requestAnimationFrame(() => el.classList.add('open'))
+      } else { place(e); el.classList.remove('open') }
+    }
+    cards.forEach(c => { c.addEventListener('pointerenter', at); c.addEventListener('pointerleave', at) })
     addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick)
     document.documentElement.classList.add('alive')
-    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', kick); removeEventListener('resize', kick) }
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', kick); removeEventListener('resize', kick); cards.forEach(c => { c.removeEventListener('pointerenter', at); c.removeEventListener('pointerleave', at) }) }
   }, [])
   return null
 }
