@@ -1301,3 +1301,65 @@ header.site { border-bottom-color: var(--rule); }
 .cf-points span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
 .cf-points h3 { margin: 6px 0 0; font-size: clamp(20px, 1.8vw, 24px); font-weight: 500; letter-spacing: -.03em; line-height: 1.15; color: var(--ink); }
 .cf-points p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); max-width: 32ch; }
+
+/* ===================================================================
+   Personal page, Bitstack's shape in Zome's style
+   =================================================================== */
+.ways-h { margin-inline: auto; text-align: center; max-width: 18ch; }
+.ways-h > span { display: block; }
+
+/* the trust line under the hero */
+.trustline { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; padding-block: 28px 0; font-size: 14.5px; color: var(--ink-2); }
+.trustline span { display: inline-flex; align-items: center; gap: 8px; }
+.trustline span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex: none; }
+.trustline b { color: var(--ink); font-weight: 600; }
+
+/* three ways: cards that stack as you scroll */
+.ways { display: grid; gap: 28px; margin-top: clamp(32px, 4vw, 56px); padding-bottom: 8px; }
+.way { position: sticky; top: calc(var(--head) + 20px + var(--i, 0) * 16px); display: grid; gap: 22px; padding: clamp(22px, 3.4vw, 40px); border-radius: var(--r); overflow: hidden; min-height: min(560px, 78vh); align-items: center; }
+@media (min-width: 900px) { .way { grid-template-columns: 1fr 1.05fr; gap: 40px; } }
+.w-save { background: #EAF4F5; }
+.w-pay { background: #FFE6F8; }
+.w-give { background: var(--ink); color: #F2F0E9; }
+.way-tag { display: inline-block; padding: 5px 12px; border-radius: 99px; border: 1px solid currentColor; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
+.way h3 { margin: 18px 0 12px; font-size: clamp(30px, 3.6vw, 46px); line-height: 1; letter-spacing: -.04em; font-weight: 500; }
+.way h3 span { display: block; }
+.way h3 span + span { opacity: .55; }
+.way p { margin: 0; font-size: 17px; line-height: 1.5; max-width: 34ch; opacity: .82; }
+.way ul { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
+.way li { display: flex; align-items: center; gap: 10px; }
+.way li::before { content: "✓"; width: 20px; height: 20px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: rgba(78,53,51,.1); }
+.w-give li::before { background: rgba(242,240,233,.16); }
+.way-pic { position: relative; margin: 0; border-radius: var(--r-sm); overflow: hidden; align-self: stretch; min-height: 300px; }
+.way-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.alive .way-pic img { animation: kb 24s ease-in-out infinite alternate; }
+.way-note { position: absolute; left: 16px; right: 16px; bottom: 16px; max-width: 340px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-sm); background: rgba(255,255,255,.88); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); color: var(--ink); }
+.alive .way-note { animation: bob 6s ease-in-out infinite; }
+.way-note-ic { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #FFE6F8; font-weight: 700; font-size: 14px; }
+.way-note-t { display: grid; min-width: 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
+.way-note-t b { color: var(--ink); font-size: 14px; font-weight: 600; }
+.way-note em { margin-left: auto; font-style: normal; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.way-note em.out { color: var(--ink); }
+/* earlier cards dim a touch as the next one covers them */
+.alive .way { transition: filter .4s ease; }
+@media (max-width: 899px) { .way { position: relative; top: auto; min-height: 0; } .way-pic { min-height: 260px; } }
+
+/* why: three illustrations from the brand studio */
+.why { display: grid; gap: 12px; margin-top: clamp(32px, 4vw, 56px); }
+@media (min-width: 760px) { .why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.why figure { margin: 0; border-radius: var(--r); overflow: hidden; background: #F2F0E9; }
+.why img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.2; object-fit: cover; image-rendering: pixelated; transition: transform 1.6s cubic-bezier(.2,.9,.2,1); }
+.why figure:hover img { transform: scale(1.04); }
+.why figcaption { display: grid; gap: 6px; padding: 20px 22px 24px; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+.why figcaption b { color: var(--ink); font-size: 20px; font-weight: 500; letter-spacing: -.03em; }
+
+/* questions */
+.faq-narrow { max-width: 760px; margin: clamp(28px, 3.5vw, 44px) auto 0; }
+.faq-more { margin-top: 22px; }
+
+/* the last word */
+.last { display: grid; border-radius: var(--r); overflow: hidden; background: #FFE6F8; }
+@media (min-width: 860px) { .last { grid-template-columns: 1.1fr 1fr; min-height: 420px; } }
+.last-copy { padding: clamp(28px, 5vw, 64px); display: grid; align-content: center; gap: 16px; }
+.last-copy .h2 { margin: 0; }
+.last-pic { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
