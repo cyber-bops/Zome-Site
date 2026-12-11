@@ -1243,3 +1243,6 @@ header.site { border-bottom-color: var(--rule); }
 .places { gap: 12px; }
 .secure, .trio { gap: 12px; }
 .inset .trio > div { padding: 20px 20px 22px; }
+/* Place cards rest in the ink-and-lines illustration (studio: ink · lines · 2px · 4:5) */
+.places img { aspect-ratio: 4 / 5 !important; }
+.places img.dith { background: #F2F0E9; }
