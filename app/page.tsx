@@ -53,7 +53,7 @@ export default function Personal() {
         </section>
 
         <section className="wrap sect" id="stage">
-          <h2 className="h2 rise center ways-h"><span>Three ways to be</span><span className="soft">ready for care.</span></h2>
+          <h2 className="h2 rise center ways-h ways-h-wide"><span>Save for care. Pay for care.</span><span className="soft">Never face a bill alone.</span></h2>
           <div className="ways">
             {WAYS.map((w, i) => (
               <article key={w.tag} className={`way ${w.tone}`} style={{ ['--i' as string]: i }}>
