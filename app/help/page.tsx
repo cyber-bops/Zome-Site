@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
-import { Fragment } from 'react'
 import { Faq, type QA } from '@/components/Faq'
 import { links } from '@/lib/links'
 
-export const metadata: Metadata = { title: 'Help', description: 'Answers about Care Purse, payments, Care Funds and merchant accounts, and how to reach the Zome team.' }
+export const metadata: Metadata = { title: 'Help', description: 'Answers about Care Purse, cards and cover, Care Fund and Zome for Teams, and how to reach the Zome team.' }
 
 const PERSONAL: QA[] = [
   ['What is Care Purse?', 'Care Purse is where you keep money specifically for healthcare. Add money, earn interest where available, and use your balance to pay for care.'],
@@ -19,20 +18,26 @@ const FUND: QA[] = [
   ['What happens if we don’t reach the target?', 'The money raised still goes towards the patient’s healthcare, less applicable fees. You don’t have to reach the full target before payments can be made.'],
   ['What happens if a Care Fund is stopped?', 'Any remaining money is returned to contributors according to their contributions, less applicable transfer fees. If we need additional bank details to process a refund, our support team will contact you.'],
 ]
-const MERCHANT: QA[] = [
-  ['How do patients pay us?', 'Patients pay from the Zome app at your counter, or you can send them a bill to approve with their PIN. They can pay using their Care Purse or eligible Care Fund contributions.'],
-  ['When do we receive our money?', 'Payments appear in your merchant balance. You can transfer available funds to your business bank account whenever you choose. Any applicable fee is shown before you confirm.'],
-  ['How do we join Zome as a merchant?', <Fragment key="join">Sign up through the <a href={links.merchant.start}>merchant dashboard</a>. We’ll verify your business and confirm your business bank account before you start accepting payments.</Fragment>],
-  ['Can other members of our team use Zome?', 'Yes. You can invite team members and give them their own sign-ins. Only business owners can withdraw funds.'],
+const CARDS: QA[] = [
+  ['What are Silver, Gold and Onyx?', 'Your Care Card comes in three metals. Silver is your Care Purse, free to open. Gold adds hospital cover for ₦12,000 a quarter. Onyx is cover that comes from your work or another organisation.'],
+  ['What does Gold cover?', 'Hospital stays up to ₦400,000 a year, outpatient care up to ₦250,000 a year, pharmacy up to ₦50,000 a year, and doctor visits.'],
+  ['How do I pay for Gold?', 'From your Care Purse, with your PIN. It renews from your Care Purse each quarter, so keep enough there before your renewal date.'],
+  ['Is Zome an insurer?', 'No. Gold’s hospital cover is provided by a licensed HMO. Zome puts it on your card, beside your Care Purse.'],
+]
+const TEAMS: QA[] = [
+  ['What is Zome for Teams?', 'A dashboard for organisations that cover people’s care. You fund one pool, set a monthly health allowance, and can add hospital cover for everyone.'],
+  ['How does the pool get money?', 'By bank transfer to the pool’s own account number, any amount, any time.'],
+  ['When do people get their allowance?', 'On the first of each month, from the pool. If the pool is short, people are paid as soon as money arrives, longest-standing members first.'],
+  ['What happens when someone leaves?', 'Their cover stops renewing and runs to the end of the period paid. What they were given is theirs to keep, unless you turned on vesting.'],
 ]
 
 export default function Help() {
   return (
     <main className="help">
       <section className="wrap page-hero">
-        <span className="tag">Help</span>
-        <h1 className="h1 rise"><span>What would you like to know?</span></h1>
-        <p className="lead fade">Find answers about your Care Purse, payments, Care Funds and merchant accounts. Still need help? Send us a message.</p>
+        <p className="eyebrow fade">Help</p>
+        <h1 className="h1 rise"><span>How can we <em>help</em>?</span></h1>
+        <p className="lede fade">Answers about your Care Purse, your card and cover, Care Fund and Zome for Teams. Still stuck? Write to us and a person will reply.</p>
         <div className="contact-strip fade">
           <span><b>Support</b><a className="sel" href={`mailto:${links.support}`}>{links.support}</a></span>
           <span><b>Privacy</b><a className="sel" href={`mailto:${links.privacy}`}>{links.privacy}</a></span>
@@ -40,11 +45,12 @@ export default function Help() {
       </section>
       <section className="wrap sect" id="personal"><div className="sect-head"><span className="tag">Care Purse</span></div><Faq items={PERSONAL} /></section>
       <section className="wrap sect" id="care-fund"><div className="sect-head"><span className="tag">Care Fund</span></div><Faq items={FUND} /></section>
-      <section className="wrap sect" id="merchants"><div className="sect-head"><span className="tag">Merchants</span></div><Faq items={MERCHANT} /></section>
-      <section className="wrap closer">
-        <h2 className="h2 rise"><span>Still have a question?</span></h2>
-        <p className="lead center fade">We’re happy to help. Send us an email and someone from our team will get back to you.</p>
-        <div className="btns center fade"><a className="pill-btn" href={`mailto:${links.support}`}><span className="dot" />Contact support</a></div>
+      <section className="wrap sect" id="cards"><div className="sect-head"><span className="tag">Cards and cover</span></div><Faq items={CARDS} /></section>
+      <section className="wrap sect" id="teams"><div className="sect-head"><span className="tag">Zome for Teams</span></div><Faq items={TEAMS} /></section>
+      <section className="wrap sect closer">
+        <h2 className="h2 rise center"><span>Still have a question?</span></h2>
+        <p className="lede fade">Send us an email and someone from our team will get back to you.</p>
+        <div className="btns center fade"><a className="btn pink" href={`mailto:${links.support}`}>Email support</a></div>
       </section>
     </main>
   )

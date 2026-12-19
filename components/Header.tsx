@@ -4,24 +4,33 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { links } from '@/lib/links'
-import { Mark, Wordmark } from './Mark'
+import { ZomeLogo } from './Mark'
 
-// Kuda's switch, centred: the whole site is either Personal or Merchant. On a phone the
-// header is just the logo and the menu button; opening the menu brings Help and Sign in
-// into the bar, and the Personal / Merchant switch heads the menu. On a wide screen,
-// scrolling turns the bar into a dark glass pill (see globals.css, "Floating pill").
+// Plasma's bar: the logo, a few words in the middle, sign in and one pink button.
+// Over a film it is white on nothing; once the page moves it settles into glass,
+// milk over the page and night over anything dark beneath it. On Enterprise the
+// buttons lead to Zome for Teams.
+const DARK = '.hero, .show, .spot, .filmband, .last, .panel.night, .gold-band'
+
 export function Header() {
   const path = usePathname() || '/'
-  const merchant = path.startsWith('/merchant')
-  const to = merchant ? links.merchant : links.personal
+  const teams = path.startsWith('/enterprise')
+  const to = teams ? links.teams : links.personal
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [dark, setDark] = useState(false)
 
   useEffect(() => { setOpen(false) }, [path])
-  // Superpower's bar: once the page moves, the bar gathers into a floating glass pill.
   useEffect(() => {
     let raf = 0
-    const check = () => { raf = 0; setScrolled(scrollY > 12) }
+    const check = () => {
+      raf = 0
+      setScrolled(scrollY > 24)
+      const y = 34
+      const purse = document.querySelector('.purse')?.getBoundingClientRect()
+      setDark((!!purse && purse.top <= y && purse.top + purse.height * .3 > y) ||
+        [...document.querySelectorAll(DARK)].some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y }))
+    }
     const on = () => { if (!raf) raf = requestAnimationFrame(check) }
     check()
     addEventListener('scroll', on, { passive: true })
@@ -35,41 +44,29 @@ export function Header() {
     return () => removeEventListener('keydown', key)
   }, [open])
 
+  const film = dark && !open
+  const nav = [['/', 'Personal'], ['/enterprise', 'Enterprise'], ['/care-fund', 'Care Fund'], ['/help', 'Help']]
   return (
-    <header className={`site${scrolled ? ' scrolled' : ''}`}>
-      <div className="wrap bar">
-        <Link href={merchant ? '/merchant' : '/'} className="logo" aria-label={merchant ? 'Zome Merchant home' : 'Zome home'}>
-          <Mark />
-          <Wordmark className="word" />
-          {merchant && <span className="sub">Merchant</span>}
-        </Link>
-        <nav className="glass switch in-bar" aria-label="Who Zome is for">
-          <Link href="/" aria-current={!merchant ? 'page' : undefined}>Personal</Link>
-          <Link href="/merchant" aria-current={merchant ? 'page' : undefined}>Merchant</Link>
+    <header className={`site${film ? ' on-film' : ''}${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}`}>
+      <div className="bar">
+        <Link href="/" className="logo" aria-label="Zome home"><ZomeLogo className="zl" /></Link>
+        <nav className="mid" aria-label="Pages">
+          {nav.map(([h, l]) => <Link key={h} href={h} aria-current={path === h ? 'page' : undefined}>{l}</Link>)}
         </nav>
-        <div className="glass actions">
-          <Link className="plain" href="/help">Help</Link>
+        <div className="end">
           <a className="plain" href={to.signIn}>Sign in</a>
-          <a className="cta" href={to.start}>Get started</a>
+          <a className="btn pink sm" href={to.start}>{teams ? 'Get started' : 'Get Zome'}</a>
           <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close the menu' : 'Open the menu'} onClick={() => setOpen(o => !o)}>
             <span /><span />
           </button>
         </div>
       </div>
       <div id="menu" className="menu" hidden={!open}>
-        <div className="wrap menu-in">
-          <nav className="glass switch in-menu" aria-label="Who Zome is for">
-            <Link href="/" aria-current={!merchant ? 'page' : undefined}>Personal</Link>
-            <Link href="/merchant" aria-current={merchant ? 'page' : undefined}>Merchant</Link>
-          </nav>
-          <a className="cta wide" href={to.start}>Get started</a>
-          <nav className="menu-links" aria-label="Pages">
-            <Link href="/care-fund">Care Fund</Link>
-            <Link href="/help">Help</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-          </nav>
-        </div>
+        <nav aria-label="Pages">
+          {nav.map(([h, l]) => <Link key={h} href={h} aria-current={path === h ? 'page' : undefined}>{l}</Link>)}
+          <a href={to.signIn}>Sign in</a>
+        </nav>
+        <a className="btn pink wide" href={to.start}>{teams ? 'Get started' : 'Get Zome'}</a>
       </div>
     </header>
   )

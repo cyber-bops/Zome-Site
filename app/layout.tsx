@@ -8,23 +8,20 @@ import { CF_BEACON_TOKEN } from '@/lib/analytics'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://myzome.app'),
-  title: { default: 'Zome · Be ready for the cost of care', template: '%s · Zome' },
-  description: 'Save for healthcare, pay clinics, pharmacies and labs from your Care Purse, and get help from family and friends with a Care Fund.',
+  title: { default: 'Zome · Care, without the scramble', template: '%s · Zome' },
+  description: 'Save for health, carry hospital cover and pay any clinic, pharmacy or lab from one Care Purse. Zome for Teams covers everyone you look after.',
   openGraph: { siteName: 'Zome', type: 'website', locale: 'en_NG' },
   robots: { index: true, follow: true },
 }
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#F2F0E9' }
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#0C0A0B' }
 
-// Before paint: the opening plays once a visit, and never for anyone who asks for less motion.
-const BEFORE_PAINT = `try{if(sessionStorage.getItem('zome.intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){document.documentElement.classList.add('no-intro')}`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
-        <link rel="preload" href="/fonts/instrument-sans-400-600-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <a className="skip" href="#content">Skip to content</a>

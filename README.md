@@ -1,7 +1,7 @@
 # Zome site
 
-The website at **myzome.app**: Personal and Merchant, Care Fund, Help, and the Terms
-of Service and Privacy Policy. Next.js exports plain static pages; nginx serves them
+The website at **myzome.app**: Personal and Enterprise (Zome for Teams), Care Fund,
+Help, and the legal pages. Next.js exports plain static pages; nginx serves them
 on Fly.
 
 ```bash
@@ -36,11 +36,16 @@ cloud), using the records `flyctl certs setup myzome.app -a myzome-site` prints.
 
 ## What runs where
 
-- **Rings** (`components/Rings.tsx`): the mark's three chrome rings on a canvas. Every
-  value eases toward where the scroll says it should be; drawing stops when they are
-  off screen or the tab is hidden; phones draw fewer bands and no shadow.
-- **Printer** (`components/Printer.tsx`): a CSS 3D thermal printer; `--p` (0 to 1) is
-  how much has printed, eased toward the scroll.
-- **Reveals** (`components/Reveals.tsx`): Cypher-style rises and fades, armed only
-  when script runs and motion is welcome.
-- Everything respects `prefers-reduced-motion`.
+- **Films** (`components/Film.tsx`, `public/media/`): four muted loops (the Milky Way,
+  a moonrise, a Lagos street, a clinician), each crossfaded end to start so the
+  loop doesn't show, and played only while on screen.
+- **Card showcase** (`components/Showcase.tsx`): the Care Card in its three metals,
+  drawn as the app draws it (`components/Card.tsx`), on a pinned stage. Scroll is
+  the timeline: every frame comes from the scroll position, forwards or backwards.
+  Each card is its own 3D object, so cards never cut through one another.
+  `Spotlight` is the one-card version Enterprise uses for Onyx.
+- **Live bits** (`components/Live.tsx`): numbers that count up, the purse's latest
+  moments, and the Care Fund bars.
+- **Reveals** (`components/Reveals.tsx`): headlines rise and copy fades in, armed
+  only when script runs and motion is welcome.
+- Everything respects `prefers-reduced-motion`: the showcase shows its last frame.

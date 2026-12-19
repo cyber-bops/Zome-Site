@@ -8,8 +8,8 @@ export default function NotFound() {
     <main className="wrap page-hero nf">
       <span className="tag">404</span>
       <h1 className="h1">We can’t find that page.</h1>
-      <p className="lead">It may have moved. Go back home, or find answers in Help.</p>
-      <div className="go"><Link className="pill-btn" href="/"><span className="dot" />Home</Link><Link className="ulink" href="/help">Help</Link></div>
+      <p className="lede">It may have moved. Go back home, or find answers in Help.</p>
+      <div className="go"><Link className="btn pink" href="/">Home</Link><Link className="ulink" href="/help">Help</Link></div>
     </main>
   )
 }

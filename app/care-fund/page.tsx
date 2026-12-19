@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Arrow } from '@/components/Mark'
-import { Printer } from '@/components/Printer'
-import { CareFundStage } from '@/components/Stages'
+import { CountUp, Rise } from '@/components/Live'
 import { links } from '@/lib/links'
 
 export const metadata: Metadata = {
@@ -10,64 +8,73 @@ export const metadata: Metadata = {
   description: 'Family and friends chip in by link. The money goes straight to verified hospitals, labs and pharmacies.',
 }
 
-// Care Fund, explained for organisers and contributors, with the rules from Terms §5.
+// Care Fund, for organisers and the people who give, with the rules from the Terms.
+const LINES = [
+  ['38 gifts', 'From family and friends', '+₦496,000', 'in'],
+  ['Lagoon Hospital', 'Admission deposit', '−₦100,000', ''],
+  ['Healing Hands Pharmacy', 'Prescription', '−₦5,000', ''],
+  ['Clinix Diagnostics', 'Knee MRI', '−₦65,000', ''],
+  ['Lagoon Hospital', 'Surgery, part payment', '−₦250,000', ''],
+]
+
+const STEPS = [
+  { n: '01', h: 'Say what it’s for', p: 'Who it’s for, what they need, and how much it costs.' },
+  { n: '02', h: 'Share one link', p: 'On WhatsApp, anywhere. People give from their bank app, no download.' },
+  { n: '03', h: 'Pay for care', p: 'Straight to verified providers, even before you reach the target.' },
+]
+
+const RULES = [
+  ['Only to providers', 'Never to anyone’s personal account.'],
+  ['Every gift counts', 'Short of the target? It still goes to care, less fees.'],
+  ['Stopped? Refunded', 'What’s left goes back to the people who gave.'],
+  ['Watched for fraud', 'Anything odd gets looked into by a person.'],
+]
+
 export default function CareFund() {
   return (
-    <main className="carefund">
+    <main className="cf">
       <section className="wrap page-hero">
-        <h1 className="h1 rise"><span className="soft">When the bill is</span><span>bigger than the purse.</span></h1>
-        <p className="lead fade">Family and friends chip in by link. Every naira goes to care.</p>
-        <div className="go fade">
-          <a className="pill-btn" href={links.personal.careFund}><span className="dot" />Start a Care Fund</a>
-          <a className="ulink" href="#how">How it works <Arrow /></a>
-        </div>
+        <p className="eyebrow fade">Care Fund</p>
+        <h1 className="h1 rise"><span>When the bill is</span><span>bigger than <em>the purse</em></span></h1>
+        <p className="lede fade">Family and friends chip in by link. Every naira goes to care, and everyone sees where it went.</p>
+        <div className="btns center fade"><a className="btn pink" href={links.personal.careFund}>Start a Care Fund</a></div>
       </section>
 
-      <section className="wrap sect" id="how">
-        <div className="steps">
-          <div className="fade"><span className="step">Start</span><h3>Say what it’s for.</h3><p>Who it’s for, what they need, and how much.</p></div>
-          <div className="fade"><span className="step">Share</span><h3>Share the link.</h3><p>Anyone can give from their bank app. No download.</p></div>
-          <div className="fade"><span className="step">Pay</span><h3>Pay for care.</h3><p>Straight to verified providers, even before you hit the target.</p></div>
+      <section className="wrap tight">
+        <div className="panel night cf-panel">
+          <div className="fund-figure">
+            <p className="fund-total"><CountUp to={496000} /><span className="lbl">raised for Ngozi’s knee surgery</span></p>
+            <Rise values={[2, 3, 5, 5, 6, 8, 10, 13, 15, 19]} />
+          </div>
+          <div className="receipt fade" aria-label="A Care Fund receipt">
+            <p className="r-head"><b>Mum’s knee surgery</b><span>Care Fund · Opened 2 Nov 2026</span></p>
+            <ul>{LINES.map(([a, b, c, d], i) => <li key={i}><span><b>{a}</b><small>{b}</small></span><em className={d}>{c}</em></li>)}</ul>
+            <p className="r-total"><span>Held for care</span><b>₦76,000</b></p>
+            <p className="r-foot">Paid only to verified providers</p>
+          </div>
         </div>
-        <div className="cf-stage"><CareFundStage /></div>
-        <figure className="cf-wide fade"><img src="/photos/family-home.webp" alt="A family at home sharing good news on a phone" width={1280} height={960} loading="lazy" /><figcaption><b>Everyone helps.</b>One link, shared on WhatsApp. Every gift lands on the receipt.</figcaption></figure>
       </section>
 
       <section className="wrap sect">
-        <div className="printer">
-          <div>
-            <h2 className="h2 rise"><span>Everyone sees</span><span className="soft">where it went.</span></h2>
-            <p className="lead fade">Every gift and payment is on the receipt.</p>
-          </div>
-          <Printer title="Mum’s knee surgery" sub={['CARE FUND · FOR NGOZI', 'OPENED 02 NOV 2026']}
-            lines={[
-              { label: '38 gifts', amount: '+₦496,000', gift: true },
-              { label: 'Lagoon Hospital', note: 'Admission deposit', amount: '−₦100,000' },
-              { label: 'Healing Hands Pharmacy', note: 'Prescription', amount: '−₦5,000' },
-              { label: 'Clinix Diagnostics', note: 'Knee MRI', amount: '−₦65,000' },
-              { label: 'Lagoon Hospital', note: 'Surgery, part payment', amount: '−₦250,000' },
-            ]}
-            totalLabel="HELD FOR CARE" total="₦76,000" foot="Paid only to verified providers" />
+        <div className="steps">
+          <h2 className="h2 rise"><span>Three steps,</span><span>one link</span></h2>
+          <ol>{STEPS.map(s => <li key={s.n} className="fade"><span className="n">{s.n}</span><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}</ol>
         </div>
       </section>
 
-      <section className="dark">
-        <div className="wrap sect">
-          <div className="split">
-            <h2 className="h2 rise"><span className="dim">Give with</span><span>peace of mind.</span></h2>
-            <div className="rows">
-              <div className="row"><h3>Only to providers.</h3><p>Never to anyone’s personal account.</p></div>
-              <div className="row"><h3>Every gift counts.</h3><p>Short of the target? It still goes to care, less fees.</p></div>
-              <div className="row"><h3>Stopped? You’re refunded.</h3><p>What’s left goes back, as the <Link href="/terms#9-care-fund">Care Fund terms</Link> say.</p></div>
-              <div className="row"><h3>We watch for fraud.</h3><p>Anything odd gets looked into.</p></div>
-            </div>
+      <section className="gold-band rules-band">
+        <div className="wrap">
+          <h2 className="h2 rise center"><span>Give with</span><span>peace of mind</span></h2>
+          <div className="features on-dark">
+            {RULES.map(([h, p]) => <article key={h} className="feature fade"><h3>{h}</h3><p>{p}</p></article>)}
           </div>
+          <p className="center rules-note fade">The full rules are in the <Link href="/terms#9-care-fund">Care Fund terms</Link>.</p>
         </div>
       </section>
 
-      <section className="wrap closer">
-        <h2 className="h2 rise"><span className="soft">One link.</span><span>Everyone helps.</span></h2>
-        <div className="btns center fade"><a className="pill-btn" href={links.personal.careFund}><span className="dot" />Start a Care Fund</a></div>
+      <section className="wrap sect closer">
+        <h2 className="h2 rise center"><span>One link.</span><span>Everyone helps.</span></h2>
+        <div className="btns center fade"><a className="btn pink" href={links.personal.careFund}>Start a Care Fund</a></div>
       </section>
     </main>
   )

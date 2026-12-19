@@ -5,7 +5,7 @@ export const dynamic = 'force-static'
 // The pages search engines should list, most important first.
 const PAGES: [path: string, priority: number, change: 'weekly' | 'monthly'][] = [
   ['/', 1, 'weekly'],
-  ['/merchant', .9, 'weekly'],
+  ['/enterprise', .9, 'weekly'],
   ['/care-fund', .8, 'monthly'],
   ['/help', .6, 'monthly'],
   ['/terms', .3, 'monthly'],
