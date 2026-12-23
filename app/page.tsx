@@ -20,7 +20,7 @@ const MOMENTS: Moment[] = [
 const TIERS: Metal3[] = [
   { metal: 'silver', name: 'Silver', line: 'Your Care Purse, ready for any bill', price: 'Free to open', go: 'Get Zome', href: links.personal.start,
     has: ['Keep money for health, apart', 'Pay clinics, pharmacies and labs with your PIN', 'Family top you up by link'] },
-  { metal: 'gold', name: 'Gold', line: 'Hospital cover, on your card', price: 'Paid quarterly from your Care Purse', go: 'Get Gold', href: links.personal.start,
+  { metal: 'gold', name: 'Gold', line: 'Hospital cover, on your card', price: 'Under ₦100 a day, paid quarterly from your Care Purse', go: 'Get Gold', href: links.personal.start,
     has: ['Hospital stays, up to ₦400,000 a year', 'Outpatient care, up to ₦250,000 a year', 'Pharmacy, up to ₦50,000 a year, and doctor visits'] },
   { metal: 'onyx', name: 'Onyx', line: 'Cover that comes with your job', price: 'Paid by your organisation', go: 'For employers', href: '/enterprise',
     has: ['Hospital cover your employer pays for', 'A monthly health allowance in your Care Purse', 'Yours to keep, as your plan says'] },
@@ -43,7 +43,7 @@ export default function Personal() {
         <div className="hero-shade" />
         <div className="hero-in">
           <h1 className="h1 rise"><span>Care, without</span><span>the <em>scramble</em></span></h1>
-          <p className="lede fade">Save for health, carry hospital cover and pay any clinic, pharmacy or lab from one Care Purse.</p>
+          <p className="lede fade">One card. Health savings and hospital cover.</p>
           <div className="btns fade">
             <a className="btn pink" href={links.personal.start}>Get Zome</a>
             <Link className="btn glass" href="/enterprise">For your team</Link>
@@ -56,7 +56,7 @@ export default function Personal() {
         </ul>
       </section>
 
-      <Showcase metals={TIERS} end={{ title: 'Three metals. One Care Purse.', line: 'Start free with Silver. Add hospital cover with Gold, or get Onyx through work.', go: 'Get Zome', href: links.personal.start }} />
+      <Showcase metals={TIERS} end={{ title: 'Your savings. Your cover.', line: 'One card. Start free with Silver, add hospital cover with Gold, or get Onyx through work.', go: 'Get Zome', href: links.personal.start }} />
 
       <section className="purse" id="purse">
         <div className="purse-in">
@@ -126,7 +126,7 @@ export default function Personal() {
         <Film name="moonrise" />
         <div className="last-shade" />
         <div className="last-in">
-          <h2 className="h2 rise"><span>Open a Care Purse</span><span>in minutes</span></h2>
+          <h2 className="h2 rise"><span>Get your card</span><span>in minutes</span></h2>
           <p className="fade">Start with any amount. Add cover when you’re ready.</p>
           <div className="btns center fade"><a className="btn pink" href={links.personal.start}>Get Zome</a></div>
         </div>
