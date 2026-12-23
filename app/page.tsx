@@ -12,7 +12,7 @@ import { links } from '@/lib/links'
 const MOMENTS: Moment[] = [
   { mark: '✓', who: 'City Clinic, Yaba', what: 'Paid with your PIN · Just now', amount: '−₦18,500', out: true },
   { mark: '₦', who: 'From Mum', what: '“For your check-up.”', amount: '+₦20,000' },
-  { mark: '✓', who: 'Gold renewed', what: 'Hospital cover, to March', amount: '−₦12,000', out: true },
+  { mark: '✓', who: 'Pharmacy, Lekki', what: 'Paid with your PIN · Yesterday', amount: '−₦4,200', out: true },
   { mark: '₦', who: 'Monthly top-up', what: 'Direct debit', amount: '+₦15,000' },
 ]
 
@@ -20,7 +20,7 @@ const MOMENTS: Moment[] = [
 const TIERS: Metal3[] = [
   { metal: 'silver', name: 'Silver', line: 'Your Care Purse, ready for any bill', price: 'Free to open', go: 'Get Zome', href: links.personal.start,
     has: ['Keep money for health, apart', 'Pay clinics, pharmacies and labs with your PIN', 'Family top you up by link'] },
-  { metal: 'gold', name: 'Gold', line: 'Hospital cover, on your card', price: '₦12,000 a quarter, from your Care Purse', go: 'Get Gold', href: links.personal.start,
+  { metal: 'gold', name: 'Gold', line: 'Hospital cover, on your card', price: 'Paid quarterly from your Care Purse', go: 'Get Gold', href: links.personal.start,
     has: ['Hospital stays, up to ₦400,000 a year', 'Outpatient care, up to ₦250,000 a year', 'Pharmacy, up to ₦50,000 a year, and doctor visits'] },
   { metal: 'onyx', name: 'Onyx', line: 'Cover that comes with your job', price: 'Paid by your organisation', go: 'For employers', href: '/enterprise',
     has: ['Hospital cover your employer pays for', 'A monthly health allowance in your Care Purse', 'Yours to keep, as your plan says'] },
@@ -30,7 +30,7 @@ const FAQS: QA[] = [
   ['Is Zome a bank or an insurer?', 'Neither. Your Care Purse is held by licensed payment partners, and Gold’s hospital cover comes from a licensed HMO. Zome puts them together on one card.'],
   ['How do I add money?', 'By bank transfer from any bank app, or by direct debit from your own account. Zome shows the fee, if there is one, before you send.'],
   ['How do I pay a clinic?', 'At the counter, pay from your Care Purse with your PIN, or approve a bill the clinic sends to your phone. You both get a receipt.'],
-  ['What does Gold cover?', 'Hospital stays up to ₦400,000 a year, outpatient care up to ₦250,000, pharmacy up to ₦50,000, and doctor visits. It costs ₦12,000 a quarter and renews from your Care Purse.'],
+  ['What does Gold cover?', 'Hospital stays up to ₦400,000 a year, outpatient care up to ₦250,000, pharmacy up to ₦50,000, and doctor visits. It’s paid quarterly and renews from your Care Purse.'],
   ['Can family add money?', 'Yes. Share your family link and anyone can send money to your Care Purse, even without a Zome account.'],
   ['Why does Zome ask for my BVN?', 'To confirm it’s really you, as the law asks of anyone holding money. You can start saving before you verify.'],
 ]

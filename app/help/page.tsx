@@ -19,7 +19,7 @@ const FUND: QA[] = [
   ['What happens if a Care Fund is stopped?', 'Any remaining money is returned to contributors according to their contributions, less applicable transfer fees. If we need additional bank details to process a refund, our support team will contact you.'],
 ]
 const CARDS: QA[] = [
-  ['What are Silver, Gold and Onyx?', 'Your Care Card comes in three metals. Silver is your Care Purse, free to open. Gold adds hospital cover for ₦12,000 a quarter. Onyx is cover that comes from your work or another organisation.'],
+  ['What are Silver, Gold and Onyx?', 'Your Care Card comes in three metals. Silver is your Care Purse, free to open. Gold adds hospital cover, paid quarterly from your Care Purse. Onyx is cover that comes from your work or another organisation.'],
   ['What does Gold cover?', 'Hospital stays up to ₦400,000 a year, outpatient care up to ₦250,000 a year, pharmacy up to ₦50,000 a year, and doctor visits.'],
   ['How do I pay for Gold?', 'From your Care Purse, with your PIN. It renews from your Care Purse each quarter, so keep enough there before your renewal date.'],
   ['Is Zome an insurer?', 'No. Gold’s hospital cover is provided by a licensed HMO. Zome puts it on your card, beside your Care Purse.'],
