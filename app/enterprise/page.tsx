@@ -8,23 +8,24 @@ import { links } from '@/lib/links'
 
 export const metadata: Metadata = {
   title: 'Zome for Teams',
-  description: 'Health cover and a monthly health allowance for everyone on your team, paid from one pool, run from one dashboard.',
+  description: 'Hospital cover and health savings for everyone on your team, on one card, at one price a quarter, run from one dashboard.',
 }
 
 // Enterprise: Zome for Teams (ADR-0050, ADR-0074). The facts here are the product's:
-// one pool funded by transfer, a monthly allowance per person on the first of the
-// month, optional hospital cover, vesting of 0, 6 or 12 months, and an audit log.
+// one pool funded by transfer, Onyx for each person (hospital cover and health
+// savings, one price a quarter, paid each quarter or monthly), vesting of 0, 6
+// or 12 months, and an audit log (owner, 23 December 2026).
 
 const STEPS = [
   { n: '01', h: 'Sign up and get verified', p: 'Tell us about your organisation. We check it the way a bank would, once.' },
   { n: '02', h: 'Fund your pool', p: 'Send money by transfer to your pool’s own account number, whenever you like.' },
-  { n: '03', h: 'Invite your people', p: 'Each person gets an Onyx card, a Care Purse and, if you choose, hospital cover.' },
+  { n: '03', h: 'Invite your people', p: 'Each person gets an Onyx card: hospital cover and health savings.' },
 ]
 
 const FEATURES = [
-  { h: 'A health allowance', p: 'Set one amount a month. Everyone gets it on the first, from your pool.' },
-  { h: 'Hospital cover', p: 'Add cover for your team. It renews from the pool, and we tell you who still needs to finish.' },
-  { h: 'Vesting, if you want it', p: 'Let allowances vest over 6 or 12 months, or give them outright.' },
+  { h: 'One price a quarter', p: 'Each person costs the same each quarter. Pay it as each quarter starts, or a third every month.' },
+  { h: 'Cover and savings', p: 'Hospital cover renews from your pool, and part of each quarter lands in their Care Purse for care.' },
+  { h: 'Vesting, if you want it', p: 'Let savings vest over 6 or 12 months, or give them outright.' },
   { h: 'Every change, written down', p: 'The audit log shows who did what, and when. Handy at year end.' },
 ]
 
@@ -32,9 +33,9 @@ const WHO = ['Employers', 'Investors and accelerators', 'Schools and universitie
 
 const FAQS: QA[] = [
   ['Who is Zome for Teams for?', 'Anyone who wants to cover people’s care: an employer for its staff, an investor for the founders it backs, a school, a non-profit, a union or a cooperative. It all works the same way.'],
-  ['How do we pay?', 'Your pool has its own account number. Send any amount by bank transfer, any time, and it shows on your dashboard once it lands.'],
-  ['What do our people get?', 'An Onyx card, a Care Purse that receives their allowance on the first of each month, and hospital cover if you add it. They pay clinics, pharmacies and labs with their PIN.'],
-  ['What happens when someone leaves?', 'Their cover stops renewing and runs to the end of the period already paid. What they were given is theirs to keep, unless you turned on vesting.'],
+  ['How do we pay?', 'Your pool has its own account number. Send money by bank transfer, any time. Each person’s quarter is taken when it starts, or a third every month if you prefer.'],
+  ['What do our people get?', 'An Onyx card with hospital cover, and health savings added to their Care Purse every quarter. They pay clinics, pharmacies and labs with their PIN.'],
+  ['What happens when someone leaves?', 'Their cover stops renewing and runs to the end of the period already paid. Their savings are theirs to keep, unless you turned on vesting.'],
   ['Can more than one of us manage it?', 'Yes. Invite admins, and each signs in with a code sent to their email. The audit log keeps a record of every change.'],
 ]
 
@@ -47,7 +48,7 @@ export default function Enterprise() {
         <div className="hero-in">
           <span className="chip glassy fade">Zome for Teams</span>
           <h1 className="h1 rise"><span>Health cover your team</span><span>will <em>actually</em> use</span></h1>
-          <p className="lede fade">One pool, a monthly health allowance and hospital cover for everyone you look after, run from one calm dashboard.</p>
+          <p className="lede fade">Hospital cover and health savings for everyone you look after, on one card, run from one calm dashboard.</p>
           <div className="btns fade">
             <a className="btn pink" href={links.teams.start}>Get started</a>
             <a className="btn glass" href="#how">See how it works</a>
@@ -78,7 +79,7 @@ export default function Enterprise() {
         <h2 className="h2 rise"><span>Cover that comes</span><span>with the job</span></h2>
         <ul className="spot-list">
           <li>Hospital cover, on the card in their Zome app</li>
-          <li>A monthly allowance, straight into their Care Purse</li>
+          <li>Health savings, straight into their Care Purse</li>
           <li>Pay clinics, pharmacies and labs with their PIN</li>
         </ul>
         <div className="btns"><a className="btn pink" href={links.teams.start}>Give your team Onyx</a></div>

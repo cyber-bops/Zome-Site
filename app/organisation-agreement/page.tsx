@@ -6,5 +6,5 @@ export const metadata: Metadata = { title: 'Organisation Agreement', description
 
 export default function OrganisationAgreement() {
   return <LegalPage doc={loadLegal('ORGANISATION-AGREEMENT.md')} other={{ href: '/privacy', label: 'Read the Privacy Policy' }}
-    intro="The agreement between Zome and the organisations that fund care for their members through Zome for Teams: the pool, allowances, fees and members' privacy." />
+    intro="The agreement between Zome and the organisations that fund care for their members through Zome for Teams: the pool, Onyx, fees and members' privacy." />
 }

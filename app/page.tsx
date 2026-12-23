@@ -23,7 +23,7 @@ const TIERS: Metal3[] = [
   { metal: 'gold', name: 'Gold', line: 'Hospital cover, on your card', price: 'Under ₦100 a day, paid quarterly from your Care Purse', go: 'Get Gold', href: links.personal.start,
     has: ['Hospital stays, up to ₦400,000 a year', 'Outpatient care, up to ₦250,000 a year', 'Pharmacy, up to ₦50,000 a year, and doctor visits'] },
   { metal: 'onyx', name: 'Onyx', line: 'Cover that comes with your job', price: 'Paid by your organisation', go: 'For employers', href: '/enterprise',
-    has: ['Hospital cover your employer pays for', 'A monthly health allowance in your Care Purse', 'Yours to keep, as your plan says'] },
+    has: ['Hospital cover your employer pays for', 'Health savings in your Care Purse, every quarter', 'Yours to keep, as your plan says'] },
 ]
 
 const FAQS: QA[] = [
@@ -111,7 +111,7 @@ export default function Personal() {
           <div className="tp-in">
             <span className="chip">Zome for Teams</span>
             <h2 className="h2 rise"><span>Look after the people</span><span>who keep you going</span></h2>
-            <p className="fade">One pool, a monthly health allowance and hospital cover for everyone on your team, in one quiet dashboard.</p>
+            <p className="fade">Hospital cover and health savings for everyone on your team, in one quiet dashboard.</p>
             <div className="btns center fade"><Link className="btn milk" href="/enterprise">Explore Zome for Teams</Link></div>
           </div>
         </div>

@@ -25,10 +25,10 @@ const CARDS: QA[] = [
   ['Is Zome an insurer?', 'No. Gold’s hospital cover is provided by a licensed HMO. Zome puts it on your card, beside your Care Purse.'],
 ]
 const TEAMS: QA[] = [
-  ['What is Zome for Teams?', 'A dashboard for organisations that cover people’s care. You fund one pool, set a monthly health allowance, and can add hospital cover for everyone.'],
+  ['What is Zome for Teams?', 'A dashboard for organisations that cover people’s care. You fund one pool, and everyone gets Onyx: hospital cover and health savings, at one price a quarter.'],
   ['How does the pool get money?', 'By bank transfer to the pool’s own account number, any amount, any time.'],
-  ['When do people get their allowance?', 'On the first of each month, from the pool. If the pool is short, people are paid as soon as money arrives, longest-standing members first.'],
-  ['What happens when someone leaves?', 'Their cover stops renewing and runs to the end of the period paid. What they were given is theirs to keep, unless you turned on vesting.'],
+  ['When do people get their savings?', 'When their quarter starts: when they join, then every three months. If the pool is short, people are covered as soon as money arrives, longest-standing members first.'],
+  ['What happens when someone leaves?', 'Their cover stops renewing and runs to the end of the period paid. Their savings are theirs to keep, unless you turned on vesting.'],
 ]
 
 export default function Help() {
