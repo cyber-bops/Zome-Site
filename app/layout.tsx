@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: { default: 'Zome · Care, without the scramble', template: '%s · Zome' },
   description: 'One card for health savings and hospital cover. Pay any clinic, pharmacy or lab. Zome for Teams covers everyone you look after.',
   openGraph: { siteName: 'Zome', type: 'website', locale: 'en_NG' },
+  twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
 }
 

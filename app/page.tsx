@@ -49,11 +49,6 @@ export default function Personal() {
             <Link className="btn glass" href="/enterprise">For your team</Link>
           </div>
         </div>
-        <ul className="hero-trust fade" aria-label="Why people trust Zome">
-          <li><b>Your PIN</b> approves every payment</li>
-          <li><b>Verified</b> clinics, pharmacies and labs</li>
-          <li><b>Licensed</b> partners hold your money</li>
-        </ul>
       </section>
 
       <Showcase metals={TIERS} end={{ title: 'Your savings. Your cover.', line: 'One card. Start free with Silver, add hospital cover with Gold, or get Onyx through work.', go: 'Get Zome', href: links.personal.start }} />

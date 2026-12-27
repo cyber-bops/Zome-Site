@@ -127,9 +127,6 @@ html.menu-open { overflow: hidden; }
 .hero .chip { margin-bottom: 22px; }
 .hero .lede { color: rgba(255, 255, 255, .82); margin: 20px auto 0; max-width: 44ch; }
 .hero .btns { justify-content: center; }
-.hero-trust { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 30px; padding-inline: var(--gut); font-size: 13px; color: rgba(255, 255, 255, .6); }
-.hero-trust b { color: rgba(255, 255, 255, .92); font-weight: 500; }
-@media (max-width: 640px) { .hero-trust li:nth-child(n+2) { display: none; } }
 
 /* ── Care Purse: night turning to milk, the balance in the middle ── */
 .purse { background: linear-gradient(180deg, var(--night) 0, var(--night) 22%, #2A1A24 40%, #C98FB9 62%, #F3E3EE 76%, var(--bg) 88%); padding: clamp(40px, 6vw, 80px) var(--gut) clamp(90px, 11vw, 150px); }
