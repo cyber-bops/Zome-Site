@@ -467,3 +467,52 @@ html.menu-open { overflow: hidden; }
 .pc-brand .zl .zl-spark { fill: currentColor; }
 .purse-card.biz .pc-brand .zl { color: #F2F0E9; filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, .5)); }
 .pc-tier { margin-left: auto; font-size: max(8px, 2.2cqw); font-weight: 500; letter-spacing: .24em; text-transform: uppercase; opacity: .65; }
+
+/* ── Silver and Gold on their plinths ── */
+.stands { display: flex; align-items: flex-end; justify-content: center; }
+.stand { display: grid; justify-items: center; width: 50%; }
+.stand .purse-card { z-index: 1; width: 84%; margin-bottom: -5%; transform-origin: bottom; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), inset 0 1px 0 rgba(255, 255, 255, .5), 0 18px 30px -12px rgba(0, 0, 0, .8); }
+.st-silver .purse-card { transform: rotate(-2deg); }
+.st-gold .purse-card { transform: rotate(2deg); }
+.plinth { position: relative; width: 100%; aspect-ratio: 3.4; border-radius: 50% / 22%; background: linear-gradient(90deg, #171314, #4A4044 45%, #171314); -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+.plinth::before { content: ""; position: absolute; inset: 0 0 auto; height: 36%; border-radius: 50%; background: radial-gradient(closest-side, #8A7C82, #3B3236); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+.st-silver .plinth { transform: translateY(-14%); width: 94%; }
+.st-gold .plinth { width: 100%; }
+
+/* The comparison */
+.compare { background: var(--night); color: #fff; padding-block: clamp(72px, 10vw, 128px); scroll-margin-top: var(--head); isolation: isolate; }
+.compare-in { max-width: 860px; text-align: center; }
+.compare-in > p { margin-top: 14px; color: rgba(255, 255, 255, .7); }
+.compare .stands { margin: 56px auto 40px; max-width: 700px; }
+.vs { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: clamp(13px, 1.4vw, 15px); }
+.vs thead td, .vs tbody th { width: 40%; }
+.vs th, .vs td { padding: 16px 8px; border-bottom: 1px solid rgba(255, 255, 255, .1); vertical-align: middle; }
+.vs thead th { font-size: 20px; font-weight: 400; letter-spacing: -.02em; }
+.vs tbody th { text-align: left; font-weight: 400; color: rgba(255, 255, 255, .62); }
+.vs .yes { color: var(--pink); }
+.vs .no { color: rgba(255, 255, 255, .3); }
+.vs tfoot td { border: 0; padding-top: 24px; }
+@media (max-width: 520px) { .vs tfoot .btn { padding: 0 12px; } }
+
+/* Under Personal: the cards on the left, their names on the right */
+.has-fit { display: inline-flex; align-items: center; }
+.has-fit > a { padding-right: 4px !important; }
+.fit-btn { width: 22px; height: 30px; display: grid; place-items: center; margin-right: 6px; }
+.fit-btn i { width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--e); }
+.fit-btn[aria-expanded='true'] i { transform: translateY(1px) rotate(225deg); }
+header.site.fit { background: rgba(250, 249, 246, .95); }
+.fit-panel { position: absolute; left: 50%; top: calc(100% - 8px); transform: translateX(-50%); width: min(820px, calc(100vw - 32px)); display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; overflow: hidden; color: var(--ink); background: var(--bg); box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .55), 0 0 0 1px var(--line); }
+.fit-panel[hidden] { display: none; }
+.fit-show { display: grid; align-content: start; justify-items: start; gap: 12px; padding: 30px; background: #2A2427; color: #fff; }
+.fit-show .stands { width: 100%; margin: 14px 0 4px; }
+.fit-label { font-size: 13.5px; opacity: .65; }
+.fit-title { font-size: 34px; font-weight: 340; letter-spacing: -.03em; line-height: 1.1; }
+.fit-title em { font-family: var(--serif); font-weight: 400; }
+.fit-line { font-size: 14px; color: rgba(255, 255, 255, .72); margin-bottom: 8px; }
+.fit-list { display: flex; flex-direction: column; gap: 6px; padding: 30px 36px; }
+.fit-list a:not(.fit-go) { display: grid; gap: 4px; padding: 14px 0; }
+.fit-list b { font-weight: 500; font-size: 17px; }
+.fit-list span { font-size: 14px; color: var(--ink-2); }
+.fit-list a:not(.fit-go):hover b { text-decoration: underline; text-underline-offset: 4px; }
+.fit-go { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14.5px; font-weight: 500; }
+@media (max-width: 919px) { .fit-panel { display: none; } }

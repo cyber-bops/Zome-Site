@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Arrow } from '@/components/Mark'
 import { Showcase, type Metal3 } from '@/components/Showcase'
+import { Compare } from '@/components/Compare'
 import { Faq, type QA } from '@/components/Faq'
 import { Film } from '@/components/Film'
 import { CountUp, Moments, Rise, type Moment } from '@/components/Live'
@@ -52,6 +53,8 @@ export default function Personal() {
       </section>
 
       <Showcase metals={TIERS} end={{ title: 'Your savings. Your cover.', line: 'One card. Start free with Silver, add hospital cover with Gold, or get Onyx through work.', go: 'Get Zome', href: links.personal.start }} />
+
+      <Compare />
 
       <section className="purse" id="purse">
         <div className="purse-in">
