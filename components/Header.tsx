@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { links } from '@/lib/links'
 import { ZomeLogo } from './Mark'
-import { Stands } from './Stands'
+import { Pair } from './Stands'
 
 // Plasma's bar: the logo, a few words in the middle, sign in and one pink button.
 // Over a film it is white on nothing; once the page moves it settles into glass,
@@ -78,7 +78,7 @@ export function Header() {
       <div id="fit" className="fit-panel" hidden={!fit}>
         <div className="fit-show">
           <p className="fit-label">The Zome Card</p>
-          <Stands />
+          <Pair />
           <p className="fit-title">Find your <em>fit.</em></p>
           <p className="fit-line">Silver or Gold. One card, one Care Purse.</p>
           <Link className="btn milk sm" href="/#compare" onClick={() => setFit(false)}>Compare cards</Link>
@@ -87,7 +87,6 @@ export function Header() {
           <p className="fit-label">Personal</p>
           <Link href="/#compare" onClick={() => setFit(false)}><b>Silver</b><span>Your Care Purse, free to open</span></Link>
           <Link href="/#compare" onClick={() => setFit(false)}><b>Gold</b><span>Hospital cover, on your card</span></Link>
-          <Link href="/enterprise" onClick={() => setFit(false)}><b>Onyx</b><span>Cover that comes with your job</span></Link>
           <a className="fit-go" href={links.personal.start}>Get Zome →</a>
         </div>
       </div>

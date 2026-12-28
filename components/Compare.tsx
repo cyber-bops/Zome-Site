@@ -1,10 +1,9 @@
-import { Stands } from './Stands'
+import { One } from './Stands'
 import { links } from '@/lib/links'
 
 // Silver beside Gold, line by line. Gold keeps everything Silver does and adds cover.
 // Cover limits are the app's own (backend hmo.GoldBenefits).
 const ROWS: [string, string | boolean, string | boolean][] = [
-  ['Price', 'Free to open', 'Under ₦100 a day, paid quarterly'],
   ['Care Purse for health money', true, true],
   ['Pay clinics, pharmacies and labs with your PIN', true, true],
   ['Family top you up by link', true, true],
@@ -26,12 +25,14 @@ export function Compare() {
       <div className="wrap compare-in">
         <h2 className="h2 rise"><span>Find your <em>fit</em></span></h2>
         <p className="fade">Silver or Gold. One card, one Care Purse.</p>
-        <Stands />
+        <div className="heads">
+          <div className="head fade"><One metal="silver" /><h3>Silver</h3><p className="head-price">Free</p><p>to open</p><a className="btn glass" href={links.personal.start}>Get Zome</a></div>
+          <div className="head gold fade"><One metal="gold" /><h3>Gold</h3><p className="head-price">Under ₦100</p><p>a day, paid quarterly</p><a className="btn pink" href={links.personal.start}>Get Gold</a></div>
+        </div>
         <table className="vs">
           <caption className="sr-only">Zome Silver and Gold compared</caption>
           <thead><tr><td /><th scope="col">Silver</th><th scope="col">Gold</th></tr></thead>
           <tbody>{ROWS.map(([k, s, g]) => <tr key={k}><th scope="row">{k}</th><Cell v={s} /><Cell v={g} /></tr>)}</tbody>
-          <tfoot><tr><td /><td><a className="btn glass sm" href={links.personal.start}>Get Zome</a></td><td><a className="btn pink sm" href={links.personal.start}>Get Gold</a></td></tr></tfoot>
         </table>
       </div>
     </section>

@@ -23,8 +23,6 @@ const TIERS: Metal3[] = [
     has: ['Keep money for health, apart', 'Pay clinics, pharmacies and labs with your PIN', 'Family top you up by link'] },
   { metal: 'gold', name: 'Gold', line: 'Hospital cover, on your card', price: 'Under ₦100 a day, paid quarterly from your Care Purse', go: 'Get Gold', href: links.personal.start,
     has: ['Hospital stays, up to ₦400,000 a year', 'Outpatient care, up to ₦250,000 a year', 'Pharmacy, up to ₦50,000 a year, and doctor visits'] },
-  { metal: 'onyx', name: 'Onyx', line: 'Cover that comes with your job', price: 'Paid by your organisation', go: 'For employers', href: '/enterprise',
-    has: ['Hospital cover your employer pays for', 'Health savings in your Care Purse, every quarter', 'Yours to keep, as your plan says'] },
 ]
 
 const FAQS: QA[] = [
@@ -52,7 +50,7 @@ export default function Personal() {
         </div>
       </section>
 
-      <Showcase metals={TIERS} end={{ title: 'Your savings. Your cover.', line: 'One card. Start free with Silver, add hospital cover with Gold, or get Onyx through work.', go: 'Get Zome', href: links.personal.start }} />
+      <Showcase metals={TIERS} end={{ title: 'Your savings. Your cover.', line: 'One card. Start free with Silver, add hospital cover with Gold.', go: 'Get Zome', href: links.personal.start }} />
 
       <Compare />
 

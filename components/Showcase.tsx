@@ -5,7 +5,7 @@ import { Card, type Metal } from './Card'
 import { Film } from './Film'
 
 // The cards, as a product reveal under the Milky Way. The section is tall and its
-// stage stays pinned while you scroll: the three metals rise out of the dark, each
+// stage stays pinned while you scroll: the metals rise out of the dark, each
 // takes the centre in turn, then they settle side by side.
 //
 // To feel like objects rather than pictures, each has a metal edge you see as it
@@ -23,10 +23,11 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
 type Pose = { x: number; y: number; z: number; rx: number; ry: number; rz: number; o: number; b: number; zi: number }
 
-function pose(i: number, p: number, wide: boolean): Pose {
+function pose(i: number, n: number, p: number, wide: boolean): Pose {
+  const mid = (n - 1) / 2
   // 0 → .12: rise. .12 → .8: each card takes the centre. .8 → .95: side by side.
   const rise = ease(clamp(p / .12))
-  const t = clamp((p - .12) / .58) * 2
+  const t = clamp((p - .12) / .58) * (n - 1)
   const fan = ease(clamp((p - .8) / .15))
   const d = i - t, ad = Math.abs(d)
   const step = wide ? 58 : 70
@@ -34,9 +35,9 @@ function pose(i: number, p: number, wide: boolean): Pose {
   // they never overlap, and the one leaving sinks back before the next comes in.
   const part = ad < 1 ? Math.sin(ad * Math.PI) * (wide ? 24 : 18) * Math.sign(d) : 0
   const lx = d * step + part, lz = -ad * 320, lry = -d * 32, lb = clamp(1 - ad * .45, .4, 1)
-  const fx = wide ? (i - 1) * 74 : (i - 1) * 6
-  const fy = wide ? (i === 1 ? -4 : 2) : (i - 1) * 44
-  const fz = i === 1 ? 60 : -40, fry = wide ? (1 - i) * 6 : 0, frz = wide ? (i - 1) * 3 : (i - 1) * -5
+  const fx = wide ? (i - mid) * (n === 2 ? 108 : 74) : (i - mid) * 6
+  const fy = wide ? (i === 1 ? -4 : 2) : (i - mid) * (n === 2 ? 62 : 44)
+  const fz = i === 1 ? 60 : -40, fry = wide ? (mid - i) * 8 : 0, frz = wide ? (i - mid) * 3 : (i - mid) * -5
   return {
     x: mix(lx, fx, fan), y: mix(0, fy, fan) + (1 - rise) * 70 + i * (1 - rise) * 12, z: mix(lz, fz, fan),
     rx: (1 - rise) * 55, ry: mix(lry, fry, fan), rz: mix(0, frz, fan),
@@ -48,7 +49,7 @@ function pose(i: number, p: number, wide: boolean): Pose {
 // One card as an object: its face, a metal edge built from thin layers behind it,
 // a gloss that follows the light, and its shadow on the floor.
 const EDGE = 9
-function Slab({ metal }: { metal: Metal }) {
+export function Slab({ metal }: { metal: Metal }) {
   return (
     <div className="slab">
       {Array.from({ length: EDGE }, (_, k) => <i key={k} className={`slab-edge e-${metal}`} style={{ transform: `translateZ(${-(k + 1) * .55}px)` }} />)}
@@ -120,14 +121,15 @@ export function Showcase({ metals, end }: { metals: Metal3[]; end: { title: stri
     const rise = clamp(p / .12)
     if (kicker.current) kicker.current.style.opacity = String(1 - rise)
     if (glow.current) glow.current.style.opacity = String(rise)
-    for (let i = 0; i < 3; i++) {
+    const n = metals.length
+    for (let i = 0; i < n; i++) {
       const a = pos.current[i], b = tilt.current[i]
       if (!a || !b) continue
-      draw(a, b, shadow.current[i], pose(i, p, wide))
+      draw(a, b, shadow.current[i], pose(i, n, p, wide))
     }
   }).current
   const onP = useRef((p: number) => {
-    setAt(Math.round(clamp((p - .12) / .58) * 2))
+    setAt(Math.round(clamp((p - .12) / .58) * (metals.length - 1)))
     setDone(p > .82)
     setShown(clamp(p / .12) > .6)
   }).current
@@ -135,7 +137,7 @@ export function Showcase({ metals, end }: { metals: Metal3[]; end: { title: stri
 
   const m = metals[at]
   return (
-    <section ref={box} className="show" aria-label="The Zome card, in three metals">
+    <section ref={box} className="show" aria-label="The Zome card, in Silver and Gold">
       <div className="show-stage">
         <Film name="milky-way" className="show-film" />
         <div className="show-shade" />
