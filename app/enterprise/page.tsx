@@ -16,27 +16,19 @@ export const metadata: Metadata = {
 // savings, one price a quarter, paid each quarter or monthly), vesting of 0, 6
 // or 12 months, and an audit log (owner, 23 December 2026).
 
-const STEPS = [
-  { n: '01', h: 'Sign up and get verified', p: 'Tell us about your organisation. We check it the way a bank would, once.' },
-  { n: '02', h: 'Fund your pool', p: 'Send money by transfer to your pool’s own account number, whenever you like.' },
-  { n: '03', h: 'Invite your people', p: 'Each person gets an Onyx card: hospital cover and health savings.' },
-]
-
-const FEATURES = [
-  { h: 'One price a quarter', p: 'Each person costs the same each quarter. Pay it as each quarter starts, or a third every month.' },
-  { h: 'Cover and savings', p: 'Hospital cover renews from your pool, and part of each quarter lands in their Care Purse for care.' },
-  { h: 'Vesting, if you want it', p: 'Let savings vest over 6 or 12 months, or give them outright.' },
-  { h: 'Every change, written down', p: 'The audit log shows who did what, and when. Handy at year end.' },
+const PILLARS = [
+  { n: '01', h: 'Predictable monthly cash flow', p: 'Choose monthly direct debit and skip the quarterly lump sum. When a new hire joins, you fund their first quarter up front so they are covered within a week. After that, Zome collects one-third of their quarterly Onyx price plus the monthly seat fee each month, batched into at most one direct debit a day.' },
+  { n: '02', h: 'Zero cash-out leakage', p: 'Company-funded Care Purse money can only be spent with verified Zome care providers: clinics, pharmacies, labs and hospitals. You choose whether it is theirs at once or vests over 6 or 12 months. Every payment has a receipt.' },
+  { n: '03', h: 'Clean onboarding and offboarding', p: 'Invite staff in seconds; they complete their own identity check and hospital selection. If someone leaves, one click stops future charges. Their current quarter of cover runs to its end, and monthly amounts collected towards their next quarter stay in your company pool for the next hire.' },
 ]
 
 const WHO = ['Employers', 'Investors and accelerators', 'Schools and universities', 'Non-profits', 'Associations and unions', 'Cooperatives', 'Faith organisations']
 
 const FAQS: QA[] = [
-  ['Who is Zome for Teams for?', 'Anyone who wants to cover people’s care: an employer for its staff, an investor for the founders it backs, a school, a non-profit, a union or a cooperative. It all works the same way.'],
-  ['How do we pay?', 'Your pool has its own account number. Send money by bank transfer, any time. Each person’s quarter is taken when it starts, or a third every month if you prefer.'],
-  ['What do our people get?', 'An Onyx card with hospital cover, and health savings added to their Care Purse every quarter. They pay clinics, pharmacies and labs with their PIN.'],
-  ['What happens when someone leaves?', 'Their cover stops renewing and runs to the end of the period already paid. Their savings are theirs to keep, unless you turned on vesting.'],
-  ['Can more than one of us manage it?', 'Yes. Invite admins, and each signs in with a code sent to their email. The audit log keeps a record of every change.'],
+  ['How fast is a new hire covered?', 'Each member’s Care Purse works as soon as it is funded, and their Onyx hospital cover activates within a week (5 days from policy start). Some services have waiting periods.'],
+  ['How does billing work when several staff join in one day?', 'Zome uses what is in your company pool first, and rolls any first-quarter shortfall for new hires into at most one direct debit a day.'],
+  ['Can employees send company Care Purse money to their bank account?', 'No. Company-funded balances never pay out to personal bank accounts. They only clear with verified Zome care providers.'],
+  ['What happens when an employee leaves?', 'Removing a member stops all future renewals at once. Their active quarter finishes out, their Care Purse balance stays theirs (less anything unvested, if you turned on vesting), and monthly amounts set aside for their next quarter stay in your company pool.'],
 ]
 
 export default function Enterprise() {
@@ -46,13 +38,20 @@ export default function Enterprise() {
         <Film name="lagos" className="hero-film" />
         <div className="hero-shade" />
         <div className="hero-in">
-          <span className="chip glassy fade">Zome for Teams</span>
-          <h1 className="h1 rise"><span>Health cover your team</span><span>will <em>actually</em> use</span></h1>
-          <p className="lede fade">Hospital cover and health savings for everyone you look after, on one card, run from one calm dashboard.</p>
+          <p className="eyebrow hero-kicker fade">Zome for Teams · Onyx</p>
+          <h1 className="h1 long rise"><span>Upgrade your team from</span><span>decorative HMO <em>plastic</em>.</span></h1>
+          <p className="lede fade">Give your staff real hospital cover and clinic-locked health reserves on Onyx—funded through one predictable monthly direct debit with zero wasted cash allowances.</p>
           <div className="btns fade">
-            <a className="btn pink" href={links.teams.start}>Get started</a>
-            <a className="btn glass" href="#how">See how it works</a>
+            <a className="btn pink" href={links.teams.start}>Get Your Team Started</a>
+            <a className="btn glass" href={`mailto:${links.support}?subject=Zome%20for%20Teams`}>Talk to Us →</a>
           </div>
+        </div>
+      </section>
+
+      <section className="waste">
+        <div className="wrap">
+          <h2 className="h2 rise"><span>Stop paying cash allowances</span><span>that disappear before payday.</span></h2>
+          <p className="fade">Cash medical allowances get spent on everyday living expenses. Zome keeps care money for care: hospital cover comes from a licensed HMO, and health savings land in your employee’s Care Purse, locked to verified Zome care providers and hospitals.</p>
         </div>
       </section>
 
@@ -69,27 +68,21 @@ export default function Enterprise() {
 
       <section className="wrap sect" id="how">
         <div className="steps">
-          <h2 className="h2 rise"><span>Up and running</span><span>in an afternoon</span></h2>
-          <ol>{STEPS.map(s => <li key={s.n} className="fade"><span className="n">{s.n}</span><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}</ol>
+          <h2 className="h2 rise"><span>Built for finance</span><span>and HR</span></h2>
+          <ol>{PILLARS.map(s => <li key={s.n} className="fade"><span className="n">{s.n}</span><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}</ol>
         </div>
       </section>
 
       <Spotlight metal="onyx" film="moonrise">
         <p className="say-n">Onyx</p>
-        <h2 className="h2 rise"><span>Cover that comes</span><span>with the job</span></h2>
+        <h2 className="h2 rise"><span>Built for</span><span>Nigerian teams</span></h2>
         <ul className="spot-list">
-          <li>Hospital cover, on the card in their Zome app</li>
-          <li>Health savings, straight into their Care Purse</li>
-          <li>Pay clinics, pharmacies and labs with their PIN</li>
+          <li>Zencare hospital cover, active within a week. Some services have waiting periods</li>
+          <li>Anything saved from each quarter goes to the member’s Care Purse and rolls over</li>
+          <li>First quarter at joining, then ₦15,750 a member a month for standard seats (a third of the quarterly price, plus a ₦750 seat fee)</li>
         </ul>
-        <div className="btns"><a className="btn pink" href={links.teams.start}>Give your team Onyx</a></div>
+        <div className="btns"><a className="btn pink" href={links.teams.start}>Set Up Zome for Teams</a></div>
       </Spotlight>
-
-      <section className="wrap sect">
-        <div className="features">
-          {FEATURES.map(f => <article key={f.h} className="feature fade"><h3>{f.h}</h3><p>{f.p}</p></article>)}
-        </div>
-      </section>
 
       <section className="wrap sect who">
         <h2 className="h2 rise center"><span>Made for anyone</span><span>who looks after people</span></h2>

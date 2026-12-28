@@ -574,3 +574,26 @@ header.site.fit { background: rgba(250, 249, 246, .95); }
 /* The open menu is a solid, full screen, and scrolls on short phones */
 header.site.open { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 header.site.open .menu { height: calc(100vh - var(--head)); height: calc(100dvh - var(--head)); overflow-y: auto; overscroll-behavior: contain; }
+
+/* "Terms apply" and its Disclosure sheet. */
+.terms-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; background: none; border: 0; padding: 6px; color: inherit; opacity: .72; font: inherit; font-size: 13.5px; cursor: pointer; }
+.terms-link i { display: grid; place-items: center; width: 17px; height: 17px; border: 1px solid currentColor; border-radius: 50%; font: italic 600 11px/1 var(--sans); }
+.terms-sheet { width: min(720px, calc(100% - 24px)); max-height: 86svh; padding: 0; border: 0; border-radius: 0; background: #fff; color: var(--ink); text-align: left; overscroll-behavior: contain; }
+.terms-sheet::backdrop { background: rgba(0, 0, 0, .72); }
+.terms-in { position: relative; padding: clamp(28px, 6vw, 72px) clamp(22px, 8vw, 96px); }
+.terms-x { position: absolute; top: 18px; right: 20px; width: 40px; height: 40px; background: none; border: 0; font-size: 30px; line-height: 1; cursor: pointer; color: var(--ink); }
+.terms-sheet h2 { margin: 0 0 28px; font-size: 34px; font-weight: 500; letter-spacing: -.02em; }
+.terms-sheet h3 { margin: 28px 0 8px; font-size: 15px; font-weight: 700; }
+.terms-sheet p { margin: 0; font-size: 15px; line-height: 1.6; }
+.terms-sheet .terms-more { margin-top: 32px; }
+.terms-sheet a { text-decoration: underline; }
+
+/* The longer headline, the metals line above it, and the anti-waste section. */
+.h1.long { font-size: clamp(32px, 4.6vw, 62px); max-width: 22ch; margin-inline: auto; }
+.hero .hero-kicker { color: rgba(255, 255, 255, .7); letter-spacing: .24em; text-transform: uppercase; margin: 0 0 18px; }
+.waste { background: var(--night); color: #fff; text-align: center; padding: clamp(72px, 10vw, 140px) 0; }
+.waste .h2 { max-width: 24ch; margin-inline: auto; }
+.waste .h2 .dim { opacity: .55; }
+.waste p { max-width: 58ch; margin: 24px auto 0; color: rgba(255, 255, 255, .72); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; }
+.cta-short { display: none; }
+@media (max-width: 600px) { .cta-long { display: none; } .cta-short { display: inline; } }

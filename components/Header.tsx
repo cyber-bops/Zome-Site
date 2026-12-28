@@ -11,7 +11,7 @@ import { Pair } from './Stands'
 // Over a film it is white on nothing; once the page moves it settles into glass,
 // milk over the page and night over anything dark beneath it. On Enterprise the
 // buttons lead to Zome for Teams.
-const DARK = '.hero, .show, .swipe, .compare, .spot, .filmband, .last, .panel.night, .gold-band'
+const DARK = '.hero, .waste, .show, .swipe, .compare, .spot, .filmband, .last, .panel.night, .gold-band'
 
 export function Header() {
   const path = usePathname() || '/'
@@ -54,7 +54,7 @@ export function Header() {
   }, [fit])
 
   const film = dark && !open && !fit
-  const nav = [['/', 'Personal'], ['/enterprise', 'Enterprise'], ['/care-fund', 'Care Fund'], ['/help', 'Help']]
+  const nav = [['/', 'Personal'], ['/enterprise', 'Enterprise'], ['/#cards', 'Care Card'], ['/help', 'Help']]
   return (
     <header className={`site${film ? ' on-film' : ''}${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}${fit ? ' fit' : ''}`} onMouseLeave={() => setFit(false)}>
       <div className="bar">
@@ -69,7 +69,7 @@ export function Header() {
         </nav>
         <div className="end">
           <a className="plain" href={to.signIn}>Sign in</a>
-          <a className="btn pink sm" href={to.start}>{teams ? 'Get started' : 'Get Zome'}</a>
+          <a className="btn pink sm" href={to.start}><span className="cta-long">{teams ? 'Get Your Team Started' : 'Get Your Care Card'}</span><span className="cta-short">{teams ? 'Get started' : 'Get Card'}</span></a>
           <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close the menu' : 'Open the menu'} onClick={() => setOpen(o => !o)}>
             <span /><span />
           </button>
