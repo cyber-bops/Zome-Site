@@ -597,3 +597,7 @@ header.site.open .menu { height: calc(100vh - var(--head)); height: calc(100dvh 
 .waste p { max-width: 58ch; margin: 24px auto 0; color: rgba(255, 255, 255, .72); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; }
 .cta-short { display: none; }
 @media (max-width: 600px) { .cta-long { display: none; } .cta-short { display: inline; } }
+
+.records h2 { margin-bottom: 40px; }
+.records-note { margin-top: 24px; text-align: center; font-size: 13.5px; color: var(--ink-3); }
+@media (min-width: 900px) { .records .features { grid-template-columns: repeat(3, 1fr); } }

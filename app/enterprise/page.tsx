@@ -22,12 +22,19 @@ const PILLARS = [
   { n: '03', h: 'Clean onboarding and offboarding', p: 'Invite staff in seconds; they complete their own identity check and hospital selection. If someone leaves, one click stops future charges. Their current quarter of cover runs to its end, and monthly amounts collected towards their next quarter stay in your company pool for the next hire.' },
 ]
 
+const RECORDS = [
+  { h: 'Money stays for care', p: 'Cash allowances are taxed as pay and spent on anything. Zome money is kept for care.' },
+  { h: '0% VAT on care', p: 'Medicines and medical services are zero-rated under the Nigeria Tax Act 2025.' },
+  { h: 'Export anytime', p: 'Download your account’s audit log as a CSV file.' },
+]
+
 const WHO = ['Employers', 'Investors and accelerators', 'Schools and universities', 'Non-profits', 'Associations and unions', 'Cooperatives', 'Faith organisations']
 
 const FAQS: QA[] = [
   ['How fast is a new hire covered?', 'Each member’s Care Purse works as soon as it is funded, and their Onyx hospital cover activates within a week (5 days from policy start). Some services have waiting periods.'],
   ['How does billing work when several staff join in one day?', 'Zome uses what is in your company pool first, and rolls any first-quarter shortfall for new hires into at most one direct debit a day.'],
   ['Can employees send company Care Purse money to their bank account?', 'No. Company-funded balances never pay out to personal bank accounts. They only clear with verified Zome care providers.'],
+  ['Is it taxed like a cash allowance?', 'A cash allowance is taxed as salary. How company-funded cover and care money are taxed depends on your setup, so ask your tax adviser.'],
   ['What happens when an employee leaves?', 'Removing a member stops all future renewals at once. Their active quarter finishes out, their Care Purse balance stays theirs (less anything unvested, if you turned on vesting), and monthly amounts set aside for their next quarter stay in your company pool.'],
 ]
 
@@ -71,6 +78,14 @@ export default function Enterprise() {
           <h2 className="h2 rise"><span>Built for finance</span><span>and HR</span></h2>
           <ol>{PILLARS.map(s => <li key={s.n} className="fade"><span className="n">{s.n}</span><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}</ol>
         </div>
+      </section>
+
+      <section className="wrap sect records">
+        <h2 className="h2 rise center"><span>Built for clear records</span></h2>
+        <div className="features">
+          {RECORDS.map(f => <article key={f.h} className="feature fade"><h3>{f.h}</h3><p>{f.p}</p></article>)}
+        </div>
+        <p className="records-note fade">Ask your tax adviser how company-funded cover and care money are taxed.</p>
       </section>
 
       <Spotlight metal="onyx" film="moonrise">
