@@ -105,6 +105,43 @@ function useStage(box: React.RefObject<HTMLElement | null>, frame: (p: number) =
   }, [box, frame, onP])
 }
 
+// On phones the reveal gives way to a plain sideways swipe: the browser's own
+// scrolling with a snap on each card, so it behaves the way a thumb expects.
+function Swipe({ metals, end }: { metals: Metal3[]; end: { title: string; line: string; go: string; href: string } }) {
+  const track = useRef<HTMLDivElement>(null)
+  const [at, setAt] = useState(0)
+  const slides = () => Array.from(track.current?.children ?? []) as HTMLElement[]
+  const read = () => {
+    const t = track.current
+    if (!t) return
+    const mid = t.getBoundingClientRect().left + t.clientWidth / 2
+    const far = slides().map(el => { const r = el.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid) })
+    setAt(far.indexOf(Math.min(...far)))
+  }
+  const go = (i: number) => slides()[i]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+  return (
+    <section className="swipe" aria-label="The Zome card, in Silver and Gold">
+      <p className="swipe-kicker">The Zome Card</p>
+      <div ref={track} className="swipe-track" onScroll={read}>
+        {metals.map(x => (
+          <article key={x.metal} className={`slide s-${x.metal}`}>
+            <div className="slide-card"><Slab metal={x.metal} /></div>
+            <h3>{x.name}</h3>
+            <p className="slide-line">{x.line}</p>
+            <p className="slide-price">{x.price}</p>
+            <ul>{x.has.map(h => <li key={h}>{h}</li>)}</ul>
+            <a className="btn pink" href={x.href}>{x.go}</a>
+          </article>
+        ))}
+      </div>
+      <div className="swipe-dots">
+        {metals.map((x, i) => <button key={x.metal} type="button" aria-label={`Show ${x.name}`} aria-current={i === at} onClick={() => go(i)}><i /></button>)}
+      </div>
+      <div className="swipe-end"><h2 className="h2"><span>{end.title}</span></h2><p>{end.line}</p></div>
+    </section>
+  )
+}
+
 export function Showcase({ metals, end }: { metals: Metal3[]; end: { title: string; line: string; go: string; href: string } }) {
   const box = useRef<HTMLElement>(null)
   const pos = useRef<(HTMLDivElement | null)[]>([])
@@ -137,6 +174,9 @@ export function Showcase({ metals, end }: { metals: Metal3[]; end: { title: stri
 
   const m = metals[at]
   return (
+    <>
+    <span id="cards" />
+    <Swipe metals={metals} end={end} />
     <section ref={box} className="show" aria-label="The Zome card, in Silver and Gold">
       <div className="show-stage">
         <Film name="milky-way" className="show-film" />
@@ -176,6 +216,7 @@ export function Showcase({ metals, end }: { metals: Metal3[]; end: { title: stri
         ))}
       </div>
     </section>
+    </>
   )
 }
 

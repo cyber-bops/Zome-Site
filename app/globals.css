@@ -533,3 +533,44 @@ header.site.fit { background: rgba(250, 249, 246, .95); }
 .fit-list a:not(.fit-go):hover b { text-decoration: underline; text-underline-offset: 4px; }
 .fit-go { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14.5px; font-weight: 500; }
 @media (max-width: 919px) { .fit-panel { display: none; } }
+
+/* ── Phones: swipe the cards, no pinned scrolling ── */
+.swipe { display: none; }
+@media (max-width: 899px) {
+  .show { display: none; }
+  .swipe { display: block; background: var(--night); color: #fff; padding-block: 72px 24px; text-align: center; overflow: hidden; }
+  .swipe-kicker { font-size: 11.5px; letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
+  .swipe-track { display: flex; gap: 14px; margin-top: 28px; padding-inline: 11%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .swipe-track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; scroll-snap-align: center; scroll-snap-stop: always; }
+  .slide:first-child { margin-left: auto; }
+  .slide:last-child { margin-right: auto; }
+  .slide-card { position: relative; width: 100%; aspect-ratio: 1.586; container-type: inline-size; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .6)); }
+  .slide h3 { margin-top: 28px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1; }
+  .slide-line { margin-top: 10px; font-size: 16px; }
+  .slide-price { margin-top: 6px; font-size: 13.5px; color: rgba(255, 255, 255, .6); text-wrap: balance; }
+  .slide ul { width: 100%; margin: 20px 0 24px; list-style: none; padding: 0; text-align: left; }
+  .slide li { padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 14px; color: rgba(255, 255, 255, .78); }
+  .slide .btn { margin-top: auto; width: 100%; }
+  .swipe-dots { display: flex; justify-content: center; margin-top: 12px; }
+  .swipe-dots button { width: 44px; height: 44px; display: grid; place-items: center; }
+  .swipe-dots i { width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .25); transition: width .35s var(--e), background .35s; }
+  .swipe-dots button[aria-current='true'] i { width: 22px; background: #fff; }
+  .swipe-end { display: grid; gap: 10px; padding: 36px var(--gut) 0; }
+  .swipe-end h2 { font-family: var(--serif); font-style: italic; font-weight: 400; }
+  .swipe-end p { color: rgba(255, 255, 255, .65); max-width: 34ch; margin-inline: auto; }
+}
+/* Comparison on phones: each row's name sits above its two answers, under the right card */
+@media (max-width: 600px) {
+  .compare { padding-block: 64px; }
+  .heads { gap: 10px; }
+  .head { padding: 18px 8px 22px; border-radius: 20px; }
+  .head .btn { width: 100%; padding: 0 8px; }
+  .vs, .vs tbody { display: block; }
+  .vs tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  .vs tbody th { grid-column: 1 / -1; width: auto; text-align: center; font-size: 12.5px; padding: 0 0 8px; border: 0; }
+  .vs td { padding: 0; border: 0; font-size: 14px; }
+}
+/* The open menu is a solid, full screen, and scrolls on short phones */
+header.site.open { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+header.site.open .menu { height: calc(100vh - var(--head)); height: calc(100dvh - var(--head)); overflow-y: auto; overscroll-behavior: contain; }
