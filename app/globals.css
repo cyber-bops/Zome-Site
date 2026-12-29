@@ -601,3 +601,6 @@ header.site.open .menu { height: calc(100vh - var(--head)); height: calc(100dvh 
 .records h2 { margin-bottom: 40px; }
 .records-note { margin-top: 24px; text-align: center; font-size: 13.5px; color: var(--ink-3); }
 @media (min-width: 900px) { .records .features { grid-template-columns: repeat(3, 1fr); } }
+.spot-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-top: 16px; }
+.spot-facts b { display: block; font-size: clamp(30px, 3.6vw, 48px); font-weight: 340; letter-spacing: -.035em; line-height: 1.05; white-space: nowrap; }
+.spot-facts span { display: block; margin-top: 6px; font-size: 13.5px; color: rgba(255, 255, 255, .65); }

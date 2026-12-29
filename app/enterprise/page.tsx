@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 // or 12 months, and an audit log (owner, 23 December 2026).
 
 const PILLARS = [
-  { n: '01', h: 'Predictable monthly cash flow', p: 'Pay a new hire’s first quarter, then monthly by direct debit.' },
-  { n: '02', h: 'Zero cash-out leakage', p: 'Company money only pays verified care providers. Vesting is optional.' },
-  { n: '03', h: 'Clean onboarding and offboarding', p: 'Invite in seconds. Remove in one click to stop renewals.' },
+  { n: '01', h: 'Monthly', p: 'Pay by direct debit.' },
+  { n: '02', h: 'Care only', p: 'Company money can’t be cashed out.' },
+  { n: '03', h: 'One click', p: 'Remove someone and renewals stop.' },
 ]
 
 const RECORDS = [
@@ -77,7 +77,7 @@ export default function Enterprise() {
 
       <section className="wrap sect" id="how">
         <div className="steps">
-          <h2 className="h2 rise"><span>Easy on finance</span><span>and HR</span></h2>
+          <h2 className="h2 rise"><span>One debit.</span><span>No drama.</span></h2>
           <ol>{PILLARS.map(s => <li key={s.n} className="fade"><span className="n">{s.n}</span><div><h3>{s.h}</h3><p>{s.p}</p></div></li>)}</ol>
         </div>
       </section>
@@ -91,13 +91,13 @@ export default function Enterprise() {
       </section>
 
       <Spotlight metal="onyx" film="moonrise">
-        <p className="say-n">Onyx</p>
-        <h2 className="h2 rise"><span>Onyx goes</span><span>further</span></h2>
-        <ul className="spot-list">
-          <li>No limit on hospital stays, from month 2</li>
-          <li>₦500,000 outpatient care a year</li>
-          <li>CT scans, 2 days of ICU and a doctor chat at any hour</li>
-          <li>First quarter upfront, then ₦15,750 monthly per standard seat, fee included</li>
+        <p className="say-n">Zome for Teams</p>
+        <h2 className="h2 rise"><span>Onyx.</span></h2>
+        <ul className="spot-facts">
+          <li><b>No limit</b><span>hospital stays, from month 2</span></li>
+          <li><b>₦500,000</b><span>outpatient care a year</span></li>
+          <li><b>Any hour</b><span>chat with a doctor</span></li>
+          <li><b>₦15,750</b><span>a standard seat monthly, after the first quarter</span></li>
         </ul>
         <div className="btns"><a className="btn pink" href={links.teams.start}>Set Up Zome for Teams</a></div>
       </Spotlight>
