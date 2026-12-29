@@ -54,7 +54,7 @@ export function Header() {
   }, [fit])
 
   const film = dark && !open && !fit
-  const nav = [['/', 'Personal'], ['/enterprise', 'Enterprise'], ['/#cards', 'Care Card'], ['/help', 'Help']]
+  const nav = [['/', 'Personal'], ['/enterprise', 'Enterprise'], ['/help', 'Help']]
   return (
     <header className={`site${film ? ' on-film' : ''}${scrolled ? ' scrolled' : ''}${open ? ' open' : ''}${fit ? ' fit' : ''}`} onMouseLeave={() => setFit(false)}>
       <div className="bar">

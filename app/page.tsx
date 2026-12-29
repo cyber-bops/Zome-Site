@@ -21,7 +21,7 @@ const MOMENTS: Moment[] = [
 // Gold's cover is as the app's comparison screen states it (backend hmo.GoldBenefits).
 const TIERS: Metal3[] = [
   { metal: 'silver', name: 'Silver', line: 'Your private Care Purse', price: 'Free to open', go: 'Start Free on Silver', href: links.personal.start,
-    has: ['Keep health money apart from daily spending', 'Top up by transfer or direct debit', 'Pay verified clinics, pharmacies and labs with your PIN', 'Instant receipts'] },
+    has: ['Earns interest, counted daily', 'Top up by transfer or direct debit', 'Pay verified clinics, pharmacies and labs with your PIN', 'Instant receipts'] },
   { metal: 'gold', name: 'Gold', line: 'Hospital cover without the HMO wahala', price: '₦12,000 a quarter from your Care Purse. Turn renewal on or off anytime', go: 'Get Gold', href: links.personal.start,
     has: ['Hospital stays up to ₦400,000 a year (8 ward days, from month 2)', 'Outpatient care up to ₦250,000 a year (from day 1)', 'Pharmacy up to ₦50,000 a year, plus doctor visits'] },
 ]
@@ -43,8 +43,8 @@ export default function Personal() {
         <div className="hero-shade" />
         <div className="hero-in">
           <p className="eyebrow hero-kicker fade">Silver · Gold</p>
-          <h1 className="h1 long rise"><span>Your main bank account is for life.</span><span>Keep a separate card for <em>care</em>.</span></h1>
-          <p className="lede fade">Put health money aside in Care Purse before life tests you—and unlock real hospital cover on Gold right from the same Care Card.</p>
+          <h1 className="h1 long rise"><span>Built for the days you stay healthy.</span><span>Ready for the day you don’t.</span></h1>
+          <p className="lede fade">Health money that earns interest. Hospital cover on Gold.</p>
           <div className="btns fade">
             <a className="btn pink" href={links.personal.start}>Get Your Care Card</a>
             <Link className="btn glass" href="/enterprise">For Your Team →</Link>
@@ -55,8 +55,8 @@ export default function Personal() {
 
       <section className="waste">
         <div className="wrap">
-          <h2 className="h2 rise"><span>Traditional HMOs bet on you staying healthy so they keep your money.</span><span className="dim">Zome lets you keep yours.</span></h2>
-          <p className="fade">Pay ₦120,000 for a regular HMO, stay healthy all year, and every kobo vanishes when the year ends. On Zome, your Care Purse balance stays yours—rolling over until you actually need a clinic—while Gold sits right beside it for hospital stays and doctor visits.</p>
+          <h2 className="h2 rise"><span>HMOs keep your money.</span><span className="dim">Zome lets you keep yours.</span></h2>
+          <p className="fade">A ₦120,000 HMO ends with the year. Your Care Purse rolls over and earns interest.</p>
         </div>
       </section>
 
@@ -69,8 +69,8 @@ export default function Personal() {
           <p className="eyebrow fade">Care Purse</p>
           <p className="balance"><CountUp to={184500} cents /></p>
           <Moments items={MOMENTS} />
-          <h2 className="h2 rise"><span>Stop letting sudden clinic bills</span><span>touch your rent</span></h2>
-          <p className="lede fade">Set money aside on your own terms, let family top you up by link, and walk into a verified clinic ready to pay.</p>
+          <h2 className="h2 rise"><span>The bill comes.</span><span>Your wealth stays.</span></h2>
+          <p className="lede fade">Earn interest daily, get family top-ups and pay verified clinics.</p>
           <div className="btns fade"><a className="btn ink" href={links.personal.start}>Open a Care Purse</a></div>
         </div>
       </section>
@@ -79,7 +79,7 @@ export default function Personal() {
         <div className="panel night fund">
           <div className="fund-copy">
             <h2 className="h2 rise"><span>When the bill is</span><span className="dim">bigger than the purse</span></h2>
-            <p className="fade">Start a Care Fund and share one link. Family give from any bank app, and every naira goes straight to the hospital.</p>
+            <p className="fade">Share one link. Every naira family gives goes to the hospital.</p>
             <div className="btns fade"><Link className="btn milk" href="/care-fund">How Care Fund works</Link></div>
           </div>
           <div className="fund-figure">
@@ -101,7 +101,7 @@ export default function Personal() {
       <section className="wrap sect help-sect">
         <div className="help-copy">
           <h2 className="h2 rise"><span>Help from</span><span>a real person</span></h2>
-          <p className="fade">Stuck at a counter, or not sure what your cover includes? Message us and someone who knows Zome will work it out with you.</p>
+          <p className="fade">Stuck at a counter? Message us.</p>
           <div className="fade"><Link className="ulink" href="/help">Visit the help centre <Arrow /></Link></div>
         </div>
         <div className="chat fade" aria-hidden="true">
@@ -116,8 +116,8 @@ export default function Personal() {
           <div className="tp-shade" />
           <div className="tp-in">
             <span className="chip">Zome for Teams</span>
-            <h2 className="h2 rise"><span>Upgrade your team from</span><span>decorative HMO plastic</span></h2>
-            <p className="fade">Give your staff hospital cover and clinic-locked health reserves in one predictable monthly direct debit.</p>
+            <h2 className="h2 rise"><span>Health benefits that</span><span>don’t waste cash</span></h2>
+            <p className="fade">Hospital cover and care money, on one monthly debit.</p>
             <div className="btns center fade"><Link className="btn milk" href="/enterprise">Explore Zome for Teams →</Link></div>
           </div>
         </div>
