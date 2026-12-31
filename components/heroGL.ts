@@ -218,6 +218,8 @@ export function startCards(canvas: HTMLCanvasElement, fail: () => void) {
     CARDS.forEach((c, i) => {
       if (i < CARDS.length - 1 && s < SPLIT) return
       const p = pose(i, s)
+      // On a phone the cards sit closer, so they can be larger and all fit.
+      if (canvas.clientWidth < 600) p[0] *= .7
       p[4] += idle * (Math.sin(s * .55 + i) * 2 + lean * (7 + i))
       p[1] += idle * Math.sin(s * .7 + i * 1.7) * .006
       // Painted back to front, each with its own depth, so plates never cut through.
