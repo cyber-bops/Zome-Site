@@ -15,6 +15,7 @@
   --pink: #FF95E8;
   --dusk: linear-gradient(180deg, #1D1110 0%, #FF95E8 100%);
   --sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --head-font: 'Marcellus', ui-serif, Georgia, serif;
   --serif: 'Instrument Serif', ui-serif, Georgia, serif;
   --e: cubic-bezier(.22, 1, .36, 1);
   --head: 68px;
@@ -47,10 +48,10 @@ ul, ol { padding: 0; list-style: none; }
 .tight { padding-block: 12px; }
 
 /* ── Type: light and close-set, never shouting ── */
-.h1 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 340; line-height: 1.04; letter-spacing: -.038em; text-wrap: balance; }
-.h2 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 340; line-height: 1.08; letter-spacing: -.032em; text-wrap: balance; }
+.h1 { font-family: var(--head-font); font-size: clamp(36px, 4.8vw, 66px); font-weight: 400; line-height: 1.08; letter-spacing: -.018em; text-wrap: balance; }
+.h2 { font-family: var(--head-font); font-size: clamp(30px, 3.5vw, 48px); font-weight: 400; line-height: 1.12; letter-spacing: -.012em; text-wrap: balance; }
 .h1 > span, .h2 > span { display: block; }
-.h1 em, .h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; font-size: 1.1em; line-height: .9; }
+.h1 em, .h2 em { font-family: var(--head-font); font-style: normal; font-weight: 400; }
 .h2 .dim { opacity: .5; }
 .lede { font-size: clamp(16px, 1.25vw, 17.5px); line-height: 1.55; color: var(--ink-2); max-width: 46ch; text-wrap: pretty; }
 .eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--ink-3); }
@@ -590,6 +591,7 @@ header.site.open .menu { height: calc(100vh - var(--head)); height: calc(100dvh 
 
 /* The longer headline, the metals line above it, and the anti-waste section. */
 .h1.long { font-size: clamp(32px, 4.6vw, 62px); max-width: 22ch; margin-inline: auto; }
+@media (max-width: 599px) { .h1.long { font-size: clamp(25px, 7.5vw, 32px); } }
 .hero .hero-kicker { color: rgba(255, 255, 255, .7); letter-spacing: .24em; text-transform: uppercase; margin: 0 0 18px; }
 .waste { background: var(--night); color: #fff; text-align: center; padding: clamp(72px, 10vw, 140px) 0; }
 .waste .h2 { max-width: 24ch; margin-inline: auto; }
