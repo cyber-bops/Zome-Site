@@ -4,6 +4,7 @@ import { Showcase, type Metal3 } from '@/components/Showcase'
 import { Compare } from '@/components/Compare'
 import { Faq, type QA } from '@/components/Faq'
 import { Film } from '@/components/Film'
+import { HeroCards } from '@/components/HeroCards'
 import { Terms } from '@/components/Terms'
 import { CountUp, Moments, Rise, type Moment } from '@/components/Live'
 import { links } from '@/lib/links'
@@ -38,12 +39,9 @@ const FAQS: QA[] = [
 export default function Personal() {
   return (
     <main className="home">
-      <section className="hero">
-        <Film name="milky-way" className="hero-film" />
-        <div className="hero-shade" />
+      <section className="hero light">
         <div className="hero-in">
-          <p className="eyebrow hero-kicker fade">Silver · Gold</p>
-          <h1 className="h1 long rise"><span>Built for the days you stay healthy.</span><span>Ready for the day you don’t.</span></h1>
+          <h1 className="h1 long rise"><span>HMOs keep your money.</span><span>Zome lets you keep yours.</span></h1>
           <p className="lede fade">Health money that earns interest. Hospital cover on Gold.</p>
           <div className="btns fade">
             <a className="btn pink" href={links.personal.start}>Get Your Care Card</a>
@@ -51,11 +49,12 @@ export default function Personal() {
           </div>
           <Terms />
         </div>
+        <HeroCards />
       </section>
 
       <section className="waste">
         <div className="wrap">
-          <h2 className="h2 rise"><span>HMOs keep your money.</span><span className="dim">Zome lets you keep yours.</span></h2>
+          <h2 className="h2 rise"><span>Built for the days you stay healthy.</span><span className="dim">Ready for the day you don’t.</span></h2>
           <p className="fade">A ₦120,000 HMO ends with the year. Your Care Purse rolls over and earns interest.</p>
         </div>
       </section>

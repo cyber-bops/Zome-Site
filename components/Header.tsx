@@ -11,7 +11,7 @@ import { Pair } from './Stands'
 // Over a film it is white on nothing; once the page moves it settles into glass,
 // milk over the page and night over anything dark beneath it. On Enterprise the
 // buttons lead to Zome for Teams.
-const DARK = '.hero, .waste, .show, .swipe, .compare, .spot, .filmband, .last, .panel.night, .gold-band'
+const DARK = '.hero:not(.light), .waste, .show, .swipe, .compare, .spot, .filmband, .last, .panel.night, .gold-band'
 
 export function Header() {
   const path = usePathname() || '/'

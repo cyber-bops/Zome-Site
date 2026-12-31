@@ -604,3 +604,28 @@ header.site.open .menu { height: calc(100vh - var(--head)); height: calc(100dvh 
 .spot-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-top: 16px; }
 .spot-facts b { display: block; font-size: clamp(30px, 3.6vw, 48px); font-weight: 340; letter-spacing: -.035em; line-height: 1.05; white-space: nowrap; }
 .spot-facts span { display: block; margin-top: 6px; font-size: 13.5px; color: rgba(255, 255, 255, .65); }
+
+/* ── Hero: the three cards unfold (components/HeroCards.tsx) ── */
+.home .hero { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; color: var(--ink); background: #F6F3EF; }
+.home .hero .hero-in { margin-block: auto; padding-bottom: 0; }
+.home .hero .lede { color: rgba(20, 17, 19, .7); }
+.home .hero .btn.glass { background: rgba(20, 17, 19, .07); color: var(--ink); border-color: rgba(20, 17, 19, .12); }
+.home .hero .btn.glass:hover { background: rgba(20, 17, 19, .12); }
+.hc { --w: clamp(270px, 35vw, 600px); position: relative; flex: none; width: 100%; height: calc(var(--w) * .66); }
+.hc-card { position: absolute; top: calc(var(--w) * .09); left: calc(50% - var(--w) / 2); width: var(--w); aspect-ratio: 1.586; container-type: inline-size; }
+.hc-turn { position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: translate(calc(var(--w) * var(--x)), calc(var(--w) * var(--y))) perspective(calc(var(--w) * 3.2)) rotateZ(var(--rz)) rotateY(var(--ry)) rotateX(var(--rx)) scale(var(--s));
+  animation: hc-open 3.8s .25s backwards; }
+.hc-silver { z-index: 1; --x: -.46; --y: .21; --rz: -14.4deg; --ry: 28deg; --rx: 0deg; --s: .76; --from: -.024; }
+.hc-gold { z-index: 2; --x: -.093; --y: .11; --rz: -8.6deg; --ry: 29.5deg; --rx: 3.4deg; --s: .87; --from: -.012; }
+.hc-onyx { z-index: 3; --x: .361; --y: .026; --rz: -1deg; --ry: 22deg; --rx: 16deg; --s: 1.04; --from: 0; }
+.hc .slab > .purse-card { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.hc .slab > .slab-edge:nth-child(9) { box-shadow: -16px 24px 46px rgba(29, 17, 16, .26); }
+.hc .c-light { background-position: 0 0; animation: hc-light 7s ease-in-out 1.8s infinite backwards; }
+@keyframes hc-open {
+  0% { transform: translate(calc(var(--w) * var(--from)), calc(var(--w) * 1)) perspective(calc(var(--w) * 3.2)) rotateZ(0deg) rotateY(89.6deg) rotateX(0deg) scale(1); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  30% { transform: translate(calc(var(--w) * var(--from)), calc(var(--w) * .05)) perspective(calc(var(--w) * 3.2)) rotateZ(0deg) rotateY(86deg) rotateX(0deg) scale(1); animation-timing-function: cubic-bezier(.55, 0, .12, 1); }
+}
+@keyframes hc-light { 0% { background-position: 100% 0; } 50%, 100% { background-position: 0 0; } }
+@media (max-width: 599px) { .hc-silver { --x: -.34; } .hc-gold { --x: -.08; } .hc-onyx { --x: .2; } }
+@media (prefers-reduced-motion: reduce) { .hc-turn, .hc .c-light { animation: none; } }
