@@ -32,7 +32,7 @@ const FRAG = `#version 300 es
 precision highp float;
 in vec3 vp; in vec3 vn; in vec2 vuv; in vec3 loc; out vec4 o;
 uniform mat4 m; uniform sampler2D face;
-uniform vec3 edge, look; uniform float sweep, shift, shadow; uniform int part; // 0 face, 1 rim, 2 shadow
+uniform vec3 edge, look; uniform float sweep, shift, shadow, flash, run; uniform int part; // 0 face, 1 rim, 2 shadow
 
 float band(float x, float w) { return exp(-(x / w) * (x / w)); }
 // A studio seen in the metal: soft lamps and the dark between them.
@@ -53,6 +53,7 @@ void main() {
     float e = studio(reflect(-v, normalize(vn)));
     vec3 c = shift != 0. ? mix(edge, vec3(1.), .12 + .5 * smoothstep(.45, 1.05, e))
       : edge * (.35 + .95 * e) + pow(max(e - .6, 0.), 1.4) * 1.5;
+    if (shift == 0.) c += vec3(.86, .9, 1.) * (band(loc.y - .19, .05) * .85 + band(loc.y + .02, .022) * .65 + band(loc.y - .3, .018) + .12);
     o = vec4(c, 1.); return;
   }
   // The plate is very slightly bowed, so the light falls in broad moving bands.
@@ -74,6 +75,14 @@ void main() {
   float glint = band(d, .022) * .9 + band(d - .085, .006) * .7 + band(d, .17) * .35;
   float light = max(t - .6, 0.) * look.y + glint * look.z;
   c = 1. - (1. - clamp(c, 0., 1.)) * (1. - clamp(light, 0., 1.));
+
+  // Coming up and turning, Onyx flashes like polished steel: a wide sheet of
+  // light with a hard line beside it runs across the face, then settles.
+  if (shift == 0. && flash > 0.) {
+    float x = vuv.x + (vuv.y - .5) * .42 - run;
+    float sheet = band(x, .17) * .5 + band(x - .25, .022) * .75 + band(x + .36, .1) * .26 + .07;
+    c = 1. - (1. - c) * (1. - clamp(vec3(.74, .8, .92) * sheet * flash, 0., 1.));
+  }
 
   // A bright hairline where the face meets the rim.
   float rim = smoothstep(-.0075, -.001, box(loc.xy, vec2(.5, ${(H / 2).toFixed(4)}), ${R}));
@@ -119,22 +128,23 @@ const mix = (a: Pose, b: Pose, t: number) => a.map((v, i) => v + (b[i] - v) * t)
 const out = (t: number) => 1 - (1 - t) ** 3
 const swing = (t: number) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 
-// Where a card is, s seconds in. Onyx rises alone, edge-on, and turns to face
-// you; only then do Gold and Silver come out from behind it.
-const SPLIT = 1.55
+// Where a card is, s seconds in. Onyx comes up alone, edge-on, and is already
+// turning as it rises, so it never stops; Gold and Silver then slide out from
+// behind it.
+const SPLIT = 1.25
+const turned = (s: number) => swing(clamp((s - .12) / 1.45))
 function lead(s: number): Pose {
   const c = CARDS[CARDS.length - 1]
-  const low: Pose = [0, -.92, 0, 0, 89, 0]
-  if (s < .8) return mix(low, c.up, out(clamp(s / .8)))
-  if (s < 1.7) return mix(c.up, c.fan, swing(clamp((s - .8) / .9)))
-  return mix(c.fan, c.rest, out(clamp((s - 1.7) / 2.6)))
+  const p = mix(c.up, c.fan, turned(s))
+  p[1] = -.92 + (c.fan[1] + .92) * out(clamp(s / 1.25))
+  return mix(p, c.rest, swing(clamp((s - 1.25) / 2.9)))
 }
 function pose(i: number, s: number): Pose {
   if (i === CARDS.length - 1) return lead(s)
-  const c = CARDS[i], front = lead(SPLIT)
+  const c = CARDS[i], front = lead(s)
   const behind: Pose = [front[0], front[1] - .05, c.fan[2], front[3], front[4], front[5]]
   const open = mix(behind, c.fan, swing(clamp((s - SPLIT) / .85)))
-  return mix(open, c.rest, out(clamp((s - 2.2) / 2.3)))
+  return mix(open, c.rest, out(clamp((s - 1.9) / 2.3)))
 }
 
 export function startCards(canvas: HTMLCanvasElement, fail: () => void) {
@@ -164,7 +174,7 @@ export function startCards(canvas: HTMLCanvasElement, fail: () => void) {
   }
 
   const u = (n: string) => gl.getUniformLocation(prog, n)
-  const U = { m: u('m'), half: u('half_'), part: u('part'), edge: u('edge'), look: u('look'), sweep: u('sweep'), shift: u('shift'), shadow: u('shadow') }
+  const U = { m: u('m'), half: u('half_'), part: u('part'), edge: u('edge'), look: u('look'), sweep: u('sweep'), shift: u('shift'), shadow: u('shadow'), flash: u('flash'), run: u('run') }
   gl.uniform1i(u('face'), 0)
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
 
@@ -203,6 +213,8 @@ export function startCards(canvas: HTMLCanvasElement, fail: () => void) {
     lean += (leanTo - lean) * .05
     const idle = still ? 0 : clamp((s - 3) / 2)
 
+    gl!.uniform1f(U.flash, still ? 0 : 1 - clamp((s - 1.5) / .9))
+    gl!.uniform1f(U.run, -.15 + 1.35 * clamp((s - .1) / 1.9))
     CARDS.forEach((c, i) => {
       if (i < CARDS.length - 1 && s < SPLIT) return
       const p = pose(i, s)
@@ -216,7 +228,7 @@ export function startCards(canvas: HTMLCanvasElement, fail: () => void) {
       const pass = s < 4.4 ? -.75 + .95 * out(clamp((s - 1.2) / 3.2)) : .2 + .16 * Math.sin((s - 4.4) * .5) + lean * .3
       gl!.uniform1f(U.sweep, pass - (2 - i) * .1)
 
-      if (s > .75) {
+      if (s > .6) {
         const shade: Pose = [p[0] - .022, p[1] - .018, p[2] - .06, p[3], p[4], p[5]]
         gl!.disable(gl!.DEPTH_TEST)
         gl!.uniformMatrix4fv(U.m, false, matrix(shade)); gl!.uniform1i(U.part, 2)
@@ -229,7 +241,7 @@ export function startCards(canvas: HTMLCanvasElement, fail: () => void) {
     })
 
     // A touch of blur while the cards are turning fast.
-    const t = clamp((s - .8) / .9), blur = t > 0 && t < 1 ? Math.max(0, Math.sin(Math.PI * t) - .45) * 3.4 : 0
+    const t = clamp((s - .3) / 1.1), blur = t > 0 && t < 1 ? Math.max(0, Math.sin(Math.PI * t) - .45) * 3.4 : 0
     canvas.style.filter = blur > .05 ? `blur(${blur.toFixed(2)}px)` : ''
   }
 
