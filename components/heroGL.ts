@@ -147,7 +147,7 @@ function pose(i: number, s: number): Pose {
   return mix(open, c.rest, out(clamp((s - 1.9) / 2.3)))
 }
 
-export function startCards(canvas: HTMLCanvasElement, fail: () => void) {
+export function startCards(canvas: HTMLCanvasElement, fail: () => void, lose: () => void) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true })
   if (!gl) { fail(); return () => {} }
 
@@ -258,7 +258,8 @@ export function startCards(canvas: HTMLCanvasElement, fail: () => void) {
   watch.observe(canvas)
   const size = new ResizeObserver(() => wake()); size.observe(canvas)
   const move = (e: PointerEvent) => { if (e.pointerType === 'mouse') leanTo = e.clientX / window.innerWidth - .5 }
-  const lost = (e: Event) => { e.preventDefault(); fail() }
+  // Phones drop the drawing context to save memory; start again, not give up.
+  const lost = (e: Event) => { e.preventDefault(); lose() }
   window.addEventListener('pointermove', move, { passive: true })
   canvas.addEventListener('webglcontextlost', lost)
 
